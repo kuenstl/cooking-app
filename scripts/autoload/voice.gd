@@ -5,7 +5,7 @@ enum Source { NONE, FILE, TTS }
 
 const FOLDER := "res://audio/voice/"
 const EXTENSIONS: PackedStringArray = ["ogg", "mp3", "wav"]
-## The speech engine of the tablet starts in the background. Asking it can block for a moment, so ask rarely.
+## The speech engine of the tablet starts in the background, so it may need a few tries.
 const LOOKUP_ATTEMPTS := 5
 const LOOKUP_PAUSE := 1.5
 
@@ -17,6 +17,8 @@ var _retry: Timer
 var _tts_voice := ""
 var _attempts_left := LOOKUP_ATTEMPTS
 var _waiting_text := ""
+## Asking for voices blocks while the speech engine is not answering. In a thread the game just goes on.
+var _lookup: Thread
 
 
 func _ready() -> void:
@@ -35,7 +37,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		stop()
-	elif what == NOTIFICATION_APPLICATION_RESUMED and _retry != null and _tts_voice.is_empty():
+	elif what == NOTIFICATION_APPLICATION_RESUMED and _retry != null and _tts_voice.is_empty() and _lookup == null:
 		# Perhaps a German voice was installed in the meantime.
 		if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 			_attempts_left = LOOKUP_ATTEMPTS
@@ -86,8 +88,16 @@ func _find_file(file_name: String) -> AudioStream:
 
 
 func _look_for_voice() -> void:
+	if _lookup != null:
+		return
 	_attempts_left -= 1
-	var voices := DisplayServer.tts_get_voices()
+	_lookup = Thread.new()
+	_lookup.start(func() -> void: _use_voices.call_deferred(DisplayServer.tts_get_voices()))
+
+
+func _use_voices(voices: Array[Dictionary]) -> void:
+	_lookup.wait_to_finish()
+	_lookup = null
 	_tts_voice = pick_german_voice(voices)
 	if not _tts_voice.is_empty():
 		if not _waiting_text.is_empty():
