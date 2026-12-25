@@ -12,6 +12,7 @@ The developer works on Ubuntu.
 
 ## Design for age 7
 - All player-facing text is simple **Austrian** German (Erdäpfel, Schlagobers, Topfen, Pickerl).
+- The look is **Austrian, not Bavarian**: red-white-red, green and wood. No blue-and-white checks, cloths or dishes.
 - Every step has an icon and is read aloud.
 - Voice: a file from `audio/voice/` if present, otherwise German text-to-speech, otherwise silence. Never crash.
 - Touch targets at least 160 px. Generous gesture tolerance. Instant picture and sound feedback.

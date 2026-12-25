@@ -2,7 +2,7 @@
 <defs></defs>
 <g stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(74 34) rotate(-38 90 90) scale(.42) translate(360 0) scale(-1 1)"><g stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(360 0) scale(-1 1)"><path d="M262 130 C360 110 360 300 254 290" fill="none" stroke="#4b2a1e" stroke-width="44"/><path d="M262 130 C360 110 360 300 254 290" fill="none" stroke="#5cb3c9" stroke-width="20"/><path d="M24 60 L84 100 C50 200 50 320 90 384 H240 C284 310 280 190 256 92 L240 40 H90Z" fill="#5cb3c9" stroke="#4b2a1e" stroke-width="12"/><path d="M62 70 C110 44 200 44 236 60 C200 92 120 96 84 92Z" fill="#e8c75a" stroke="#4b2a1e" stroke-width="8"/><path d="M100 190 V310" stroke="#bfe6ef" stroke-width="16"/></g>
+<g transform="translate(360 0) scale(-1 1)"><path d="M262 130 C360 110 360 300 254 290" fill="none" stroke="#4b2a1e" stroke-width="44"/><path d="M262 130 C360 110 360 300 254 290" fill="none" stroke="#4f9a48" stroke-width="20"/><path d="M24 60 L84 100 C50 200 50 320 90 384 H240 C284 310 280 190 256 92 L240 40 H90Z" fill="#4f9a48" stroke="#4b2a1e" stroke-width="12"/><path d="M62 70 C110 44 200 44 236 60 C200 92 120 96 84 92Z" fill="#e8c75a" stroke="#4b2a1e" stroke-width="8"/><path d="M100 190 V310" stroke="#cfe8a0" stroke-width="16"/></g>
 </g>
 </g><path d="M50 120 V196" stroke="#b58f22" stroke-width="22"/><path d="M50 120 V196" stroke="#e8c75a" stroke-width="12"/><path d="M12 190 H168 C166 232 134 248 90 248 C46 248 14 232 12 190Z" fill="#f7f4ea" stroke="#4b2a1e" stroke-width="11"/>
 </g>
