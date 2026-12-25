@@ -1,0 +1,66 @@
+# Meine kleine Küche
+
+A private 2D cooking game for one 7-year-old girl. She learns real Austrian dishes with finger gestures.
+Godot 4.8, GDScript only (no C#). One target device: Samsung Galaxy Tab A11+ (11", 1920x1200, landscape, no S Pen).
+The developer works on Ubuntu.
+
+## Hard rules
+- No ads, in-app purchases, analytics, accounts, external links or third-party SDKs.
+- Fully offline. The Android export preset must not request INTERNET or any other permission.
+- No timers, no failing, no daily rewards or streaks. No scores or stars to compare either.
+- Original art only. No existing characters or brands.
+
+## Design for age 7
+- All player-facing text is simple **Austrian** German (Erdäpfel, Schlagobers, Topfen, Pickerl).
+- Every step has an icon and is read aloud.
+- Voice: a file from `audio/voice/` if present, otherwise German text-to-speech, otherwise silence. Never crash.
+- Touch targets at least 160 px. Generous gesture tolerance. Instant picture and sound feedback.
+- If she makes no progress for a few seconds, an animated hand shows the gesture.
+- `needs_adult` on a step shows the "Mit Erwachsenen" symbol. Use it for a sharp knife, stove or oven in real life.
+
+## Technical rules
+- Compatibility renderer, 1920x1200 viewport, stretch `canvas_items`, aspect `expand`.
+- Godot 4 syntax only. Check the 4.8 docs when unsure
+  (class docs: `https://raw.githubusercontent.com/godotengine/godot/4.8-stable/doc/classes/<Class>.xml`).
+- Statically typed GDScript, tabs, no script warnings.
+- Gestures read only `InputEventScreenTouch` / `InputEventScreenDrag`. The mouse is turned into touch by
+  `emulate_touch_from_mouse`, so everything can be tested on Ubuntu.
+- Progress is saved in `user://` only.
+
+## How it fits together
+- `scenes/main.gd` switches screens. Screens emit `navigate(screen, recipe)` and never load each other.
+- `data/recipes/*.tres` are `Recipe` resources made of `RecipeStep`s. `RecipeCatalog` finds them on its own.
+- `scenes/screens/cooking.gd` loads `scenes/gestures/<step.gesture>.tscn` for each step.
+- Every gesture extends `GestureBase`: `setup(step)`, `start()`, `show_hint()`, signals `progress(value)` and
+  `completed`. Subclasses override only the `_build`, `_touch_*`, `_hint_points` and `_play_finish` hooks.
+- Pictures are named without folder or extension (`"brot"` is `res://art/brot.png`) and loaded through `Art`.
+  Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
+- `FoodStack` draws layers on top of a base picture and clips them to its shape.
+
+## Adding a dish
+1. Add the pictures to `art/`.
+2. Copy a file in `data/recipes/` and edit it. Give it a new `id`.
+3. Only if a gesture is missing: add `scenes/gestures/<name>.gd` and `.tscn` extending `GestureBase`.
+4. Run the tests.
+
+Planned later, each with 1-2 new gestures. **Do not build one until asked:** Gurkensalat, Liptauer, Erdäpfelsalat,
+Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel,
+Vanillekipferl, Apfelstrudel.
+
+## Commands
+```bash
+godot --headless --import                                 # import, shows script errors
+godot --headless res://tests/run_tests.tscn               # all checks and a full play-through
+godot --headless --export-debug "Android" build/kueche.apk
+```
+
+## Android traps
+- Godot adds INTERNET by itself for one-click deploy with "Remote Debug". Install the exported APK with
+  `adb install -r` instead, and check it with `aapt2 dump permissions`.
+- `addons/android_manifest` adds the text-to-speech `<queries>` entry that Android 11+ asks for. It only works
+  with the Gradle build, so keep `use_gradle_build` on.
+- Network voices are skipped in `voice.gd`, because the tablet may be offline.
+
+## Working style
+- Commit in small steps. Stop after the agreed milestone.
+- Say plainly what could not be tested.
