@@ -37,11 +37,13 @@ The developer works on Ubuntu.
   `completed`. Subclasses override only the `_build`, `_touch_*`, `_hint_points` and `_play_finish` hooks.
 - Pictures are named without folder or extension (`"brot"` is `res://art/brot.png`) and loaded through `Art`.
   Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
-- Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`. Cutting and
+- Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`,
+  `crack`, `flip`, `roll`, `shape`. Cutting and
   peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
 - The character is Poldi, a bear (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
-  pictures share their heights. One-line names go through `FitText`, because names get long.
+  pictures share their heights. One-line names go through `FitText`, because names get long. With more
+  than six dishes the shelf is swiped, and a dish cut off at the edge shows it.
 - `FoodStack` draws layers on top of a base picture and clips them to its shape.
 
 ## Adding a dish
@@ -51,9 +53,9 @@ The developer works on Ubuntu.
 4. A new gesture also needs a case in `_play_step` in `tests/run_tests.gd`.
 5. Add the texts and pictures to the tables in `README.md`, then run the tests.
 
-Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat.
-Planned later, each with 1-2 new gestures. **Do not build one until asked:** Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel,
-Vanillekipferl, Apfelstrudel.
+Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe.
+Planned later, each with 1-2 new gestures. **Do not build one until asked:** Kaiserschmarrn, Kasnocken,
+Wiener Schnitzel, Marillenknödel, Vanillekipferl, Apfelstrudel.
 
 ## Design review
 `.impeccable/critique/` holds the last design critique with open points.
