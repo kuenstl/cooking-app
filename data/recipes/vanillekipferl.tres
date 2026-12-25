@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Mehl"
+image = "mehl"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Butter"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Nüsse"
+image = "nuesse"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Zucker"
+image = "schuessel_zucker"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Vanille"
+image = "vanille"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet den Teig!"
+voice = "vanillekipferl_schritt_1"
+icon = "symbol_kneten"
+ingredient_image = "muerbteig_broeselig"
+result_image = "muerbteig"
+card_images = PackedStringArray("muerbteig")
+card_text = "Knet Mehl, Butter, Nüsse und Zucker zu einem Teig."
+card_voice = "vanillekipferl_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "bend"
+text = "Bieg die Kipferl!"
+voice = "vanillekipferl_schritt_2"
+icon = "symbol_biegen"
+amount = 3
+ingredient_image = "teigrolle"
+card_images = PackedStringArray("kipferl_teig")
+card_text = "Roll kleine Stücke und bieg sie zu Kipferln."
+card_voice = "vanillekipferl_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Leg die Kipferl aufs Blech!"
+voice = "vanillekipferl_schritt_3"
+icon = "symbol_ziehen"
+amount = 4
+sound = "plumps"
+base_images = PackedStringArray("blech")
+ingredient_image = "kipferl_teig"
+result_image = "kipferl_am_blech"
+card_images = PackedStringArray("blech", "kipferl_am_blech")
+card_text = "Leg sie auf ein Blech mit Backpapier."
+card_voice = "vanillekipferl_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "bake"
+text = "Schieb das Blech ins Rohr!"
+voice = "vanillekipferl_schritt_4"
+icon = "symbol_backen"
+needs_adult = true
+base_images = PackedStringArray("rohr_offen", "rohr_zu")
+ingredient_image = "kipferl_blech_roh"
+result_image = "kipferl_blech_fertig"
+card_images = PackedStringArray("kipferl_blech_fertig")
+card_text = "Backt sie bei 175 Grad etwa zwölf Minuten."
+card_voice = "vanillekipferl_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu Vanillezucker drüber!"
+voice = "vanillekipferl_schritt_5"
+icon = "symbol_streuen"
+base_images = PackedStringArray("teller", "kipferl_am_teller")
+ingredient_image = "schuessel_zucker"
+tool_image = "zucker_prise"
+piece_image = "zuckerstaub"
+result_image = "zucker_am_teller"
+card_images = PackedStringArray("teller", "kipferl_am_teller", "zucker_am_teller")
+card_text = "Streu Vanillezucker drüber, solange sie warm sind."
+card_voice = "vanillekipferl_karte_5"
+
+[resource]
+script = ExtResource("1")
+id = "vanillekipferl"
+title = "Vanillekipferl"
+order = 120
+dish_images = PackedStringArray("teller", "kipferl_am_teller", "zucker_am_teller")
+in_bowl = true
+sticker_image = "pickerl_vanillekipferl"
+finish_text = "Mahlzeit! Poldi isst deine Vanillekipferl."
+finish_voice = "vanillekipferl_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="890" viewBox="0 0 1240 890">
+<defs></defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path fill-rule="evenodd" d="M90 240 A44 44 0 0 1 134 196 H1106 A44 44 0 0 1 1150 240 V772 A44 44 0 0 1 1106 816 H134 A44 44 0 0 1 90 772Z M200 330 V730 A30 30 0 0 0 230 760 H1010 A30 30 0 0 0 1040 730 V330 A30 30 0 0 0 1010 300 H230 A30 30 0 0 0 200 330Z" fill="#fffaf0" stroke="#4b2a1e" stroke-width="13"/><rect x="200" y="300" width="840" height="460" rx="30" fill="#ff9a2e" opacity=".22"/><path d="M270 420 L390 330M270 500 L500 330" stroke="#fff" stroke-width="16" opacity=".55"/><rect x="300" y="226" width="640" height="40" rx="20" fill="#d8453b" stroke="#4b2a1e" stroke-width="10"/>
+</g>
+</svg>

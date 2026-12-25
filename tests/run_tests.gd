@@ -438,6 +438,82 @@ func _test_new_gestures() -> void:
 	_check(coated[0] == 1, "covered with everything")
 	coat.queue_free()
 
+	# Wrap: a short pull is not enough, two fingers may work at the same time.
+	var wrap := await _open_gesture("wrap", steps["wrap"])
+	var wrapped := _count_completed(wrap)
+	var edges: PackedVector2Array = []
+	for i in 5:
+		edges.append(food + Vector2.from_angle(wrap.call("_angle", i) as float) * 280.0)
+	_swipe([edges[0], edges[0].lerp(food, 0.15)])
+	await _wait(0.3)
+	_check((wrap.get("_closed") as PackedFloat32Array)[0] == 0.0, "a flap falls open again after a tiny pull")
+	_touch(0, edges[1], true)
+	_touch(1, edges[2], true)
+	_drag(0, food)
+	_drag(1, food)
+	_touch(0, food, false)
+	_touch(1, food, false)
+	_check((wrap.get("_closed") as PackedFloat32Array).count(1.0) == 2, "two fingers close two flaps")
+	for i: int in [0, 3, 4]:
+		_swipe([edges[i], food])
+	await _wait(1.6)
+	_check(wrapped[0] == 1, "wrapped up")
+	wrap.queue_free()
+
+	# Knead: pressing alone also works.
+	var knead := await _open_gesture("knead", steps["knead"])
+	var kneaded := _count_completed(knead)
+	_swipe([Vector2(150, 1000)])
+	_check((knead.get("_worked") as float) == 0.0, "pressing the table does nothing")
+	for i in 23:
+		_swipe([food])
+	await _wait(1.2)
+	_check(kneaded[0] == 1, "only pressing also kneads")
+	knead.queue_free()
+
+	# Bend: both ends of every roll, one after the other.
+	var bend := await _open_gesture("bend", steps["bend"])
+	var bent := _count_completed(bend)
+	var ends := (bend.get("_bent") as PackedFloat32Array).size()
+	var first_end := bend.call("_end", 0) as Vector2
+	_swipe([first_end, first_end + Vector2(0, 160)])
+	_check((bend.get("_bent") as PackedFloat32Array)[0] == 1.0, "one pull bends one end")
+	_check((bend.get("_bent") as PackedFloat32Array).count(0.0) == ends - 1, "the other ends stay straight")
+	for i in range(1, ends):
+		var end := bend.call("_end", i) as Vector2
+		_swipe([end, end + Vector2(0, 160)])
+	await _wait(1.1)
+	_check(bent[0] == 1, "all ends are bent")
+	bend.queue_free()
+
+	# Stretch: pushing together does nothing, both directions are needed.
+	var stretch := await _open_gesture("stretch", steps["stretch"])
+	var stretched := _count_completed(stretch)
+	_swipe([food + Vector2(350, 200), food])
+	_check((stretch.get("_pulled") as Vector2) == Vector2.ZERO, "pushing together does not stretch")
+	for i in 5:
+		_swipe([food, food + Vector2(300, 0)])
+	_check(stretch.is_running, "sideways alone is not enough")
+	var hint := stretch.call("_hint_points") as PackedVector2Array
+	_check(hint[1].y > hint[0].y, "the hand shows the missing direction")
+	for i in 5:
+		_swipe([food, food + Vector2(0, 250)])
+	await _wait(1.0)
+	_check(stretched[0] == 1, "stretched thin")
+	stretch.queue_free()
+
+	# Bake: beside the oven the tray goes back.
+	var bake := await _open_gesture("bake", steps["bake"])
+	var baked := _count_completed(bake)
+	_swipe([source, source + Vector2(60, 250)])
+	await _wait(0.5)
+	_check(bake.is_running, "beside the oven nothing bakes")
+	_check((bake.get("_tray") as Control).get_rect().get_center().distance_to(source) < 1.0, "the tray goes back")
+	_swipe([source, food])
+	await _wait(5.0)
+	_check(baked[0] == 1, "baked and out again")
+	bake.queue_free()
+
 	# Put in: two at once, one falls beside and comes back.
 	var drag := await _open_gesture("drag_into", steps["drag_into"])
 	var homes := drag.get("_homes") as PackedVector2Array
@@ -599,6 +675,10 @@ func _play_step(step: RecipeStep, index: int) -> void:
 			await _shot(middle)
 			await _path([food + Vector2(320, 0)])
 			await _mouse_up()
+			# Wide things need another stroke.
+			await _mouse_down(food - Vector2(300, 0))
+			await _path([food + Vector2(320, 0)])
+			await _mouse_up()
 		"shape":
 			for i in 3:
 				var lump := _gesture().call("_centre", i) as Vector2
@@ -644,6 +724,44 @@ func _play_step(step: RecipeStep, index: int) -> void:
 				if i == 1:
 					await _shot(middle)
 			await _mouse_up()
+		"wrap":
+			for i in 5:
+				var edge := food + Vector2.from_angle(_gesture().call("_angle", i) as float) * 290.0
+				await _mouse_down(edge)
+				await _path([food])
+				await _mouse_up()
+				if i == 2:
+					await _wait(0.3)
+					await _shot(middle)
+		"knead":
+			await _mouse_down(food)
+			for i in 14:
+				await _path([food + Vector2(150, 60 * (i % 3) - 60), food - Vector2(150, 40)])
+				if i == 5:
+					await _shot(middle)
+			await _mouse_up()
+		"bend":
+			for i in 2 * step.amount:
+				var end := _gesture().call("_end", i) as Vector2
+				await _mouse_down(end)
+				await _path([end + Vector2(0, 190)])
+				await _mouse_up()
+				if i == 2:
+					await _shot(middle)
+		"stretch":
+			for i in 5:
+				for way: Vector2 in [Vector2(300, 0), Vector2(0, 220), Vector2(-300, 0), Vector2(0, -220)]:
+					await _mouse_down(food)
+					await _path([food + way])
+					await _mouse_up()
+				if i == 1:
+					await _shot(middle)
+		"bake":
+			await _mouse_down(source)
+			await _path([food])
+			await _mouse_up()
+			await _wait(1.6)
+			await _shot(middle)
 		"sprinkle":
 			await _mouse_down(source)
 			await _path([Vector2(900, 600), Vector2(1200, 640)])
