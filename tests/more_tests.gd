@@ -226,6 +226,8 @@ func _test_sounds() -> void:
 func _test_voice() -> void:
 	var keys: Array[String] = []
 	keys.assign(Phrases.TEXTS.keys())
+	# Only shown, never spoken.
+	keys.erase("du_brauchst")
 	for recipe in RecipeCatalog.load_all():
 		keys.append(recipe.finish_voice)
 		for step in recipe.steps:
@@ -235,7 +237,7 @@ func _test_voice() -> void:
 		Voice.say("Test", key)
 		if Voice.last_source != Voice.Source.FILE:
 			missing += 1
-	_note("%d of %d texts have no recording, the tablet reads them" % [missing, keys.size()])
+	_check(missing == 0, "every text has a voice file (%d of %d are missing, see tools/make_voices.py)" % [missing, keys.size()])
 
 	Voice.set("_tts_voice", "")
 	Voice.set("_attempts_left", 0)
@@ -277,8 +279,12 @@ func _test_voice() -> void:
 	await _wait(0.3)
 
 	# One dish without any voice at all.
+	var folder := Voice.folder
+	Voice.folder = "res://audio/gibt_es_nicht/"
 	await _play_dish(RecipeCatalog.load_all()[0])
 	_check(SaveGame.has_sticker(RecipeCatalog.load_all()[0].id), "a dish can be cooked in silence")
+	_check(Voice.last_source == Voice.Source.NONE, "nothing was read aloud")
+	Voice.folder = folder
 
 
 # --- Every gesture with touches ---
@@ -888,11 +894,11 @@ func _test_quitting(recipe: Recipe) -> void:
 		_game.propagate_notification(NOTIFICATION_APPLICATION_RESUMED)
 		await _play_step(recipe.steps[i], i)
 	await _wait_for_screen(&"finish")
-	# Leaves while Poldi is still eating: the sticker is hers.
+	# Leaves while Resi is still eating: the sticker is saved.
 	await _click_button(home.call() as Button)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
-	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Poldi early" % recipe.id)
+	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Resi early" % recipe.id)
 	await _start_dish(recipe)
 	_game.queue_free()
 	await get_tree().process_frame
