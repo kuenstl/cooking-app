@@ -114,6 +114,9 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
 | `schuessel_dille`, `dille_prise`, `dille_zweigerl` | Schüssel, Prise, ein Zweigerl | |
 | `kochloeffel` | Kochlöffel | Löffel nach oben |
+| `schaeler` | Sparschäler | Klinge nach oben |
+| `regal` | Regal in der Küche | Quer. Die Gerichte stehen auf der Oberkante |
+| `buch_offen`, `pickerl_platz` | offenes Kochbuch, leerer Platz für ein Pickerl | |
 | `krug` | Krug mit Marinade | Ausguss nach rechts |
 | `baer_froh`, `baer_offen`, `baer_kaut` | Bär Poldi | Drei Bilder in gleicher Größe, damit nichts hüpft |
 | `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
@@ -134,6 +137,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `pickerl_bekommen` | Du hast ein Pickerl für dein Kochbuch bekommen! |
 | `karte_einleitung` | So machst du es in echt. Hol dir einen Erwachsenen dazu! |
 | `kochbuch_offen` | Das ist dein Kochbuch! |
+| `mit_erwachsenen` | Mit Erwachsenen |
 | `schnittlauchbrot_schritt_1` | Leg das Brot aufs Brett! |
 | `schnittlauchbrot_schritt_2` | Streich die Butter aufs Brot! |
 | `schnittlauchbrot_schritt_3` | Schneid den Schnittlauch klein! |

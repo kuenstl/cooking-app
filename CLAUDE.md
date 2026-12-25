@@ -13,7 +13,8 @@ The developer works on Ubuntu.
 ## Design for age 7
 - All player-facing text is simple **Austrian** German (Erdäpfel, Schlagobers, Topfen, Pickerl).
 - The look is **Austrian, not Bavarian**: red-white-red, green and wood. No blue-and-white checks, cloths or dishes.
-- Every step has an icon and is read aloud.
+- Everything she can tap has a thick lower edge or is yellow (`BigButton`, `SignLabel`). Plain boxes have a thin border.
+- Every step has an icon and is read aloud. Step icons show the movement and never one certain ingredient.
 - Voice: a file from `audio/voice/` if present, otherwise German text-to-speech, otherwise silence. Never crash.
 - Touch targets at least 160 px. Generous gesture tolerance. Instant picture and sound feedback.
 - If she makes no progress for a few seconds, an animated hand shows the gesture.
@@ -39,6 +40,8 @@ The developer works on Ubuntu.
 - Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`. Cutting and
   peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
 - The character is Poldi, a bear (`baer_*`).
+- The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
+  pictures share their heights. One-line names go through `FitText`, because names get long.
 - `FoodStack` draws layers on top of a base picture and clips them to its shape.
 
 ## Adding a dish
@@ -51,6 +54,9 @@ The developer works on Ubuntu.
 Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat.
 Planned later, each with 1-2 new gestures. **Do not build one until asked:** Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel,
 Vanillekipferl, Apfelstrudel.
+
+## Design review
+`.impeccable/critique/` holds the last design critique with open points.
 
 ## Commands
 ```bash
