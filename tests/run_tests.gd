@@ -48,7 +48,17 @@ func _ready() -> void:
 	if _print_texts:
 		print("\n".join(_texts.keys()))
 	print("%s: %d checks, %d failed" % [_part if not _part.is_empty() else "all", _checks, _failures])
+	await _fall_silent()
 	get_tree().quit(1 if _failures > 0 else 0)
+
+
+## Ends the sentence that is being read. The audio thread needs a moment to let go of it, otherwise Godot reports it
+## as still in use.
+func _fall_silent() -> void:
+	Voice.stop()
+	for i in 3:
+		OS.delay_msec(60)
+		await get_tree().process_frame
 
 
 func _check(condition: bool, what: String) -> void:

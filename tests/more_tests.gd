@@ -94,6 +94,7 @@ func _ready() -> void:
 		OS.delay_msec(30)
 		await get_tree().process_frame
 	print("%s: %d checks, %d failed" % [_part, _checks, _failures])
+	await _fall_silent()
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
