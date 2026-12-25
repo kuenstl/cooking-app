@@ -11,7 +11,7 @@ func _ready() -> void:
 	%Title.text = recipe.title
 	%Home.pressed.connect(go.bind(&"kitchen"))
 	%Speaker.pressed.connect(Voice.say_phrase.bind("karte_einleitung"))
-	%Cookbook.pressed.connect(go.bind(&"cookbook"))
+	%Cookbook.pressed.connect(go.bind(&"cookbook", recipe))
 	%Again.pressed.connect(go.bind(&"cooking", recipe))
 	%Ingredients.add_child(_make_label(Phrases.text("du_brauchst"), 44))
 	for ingredient in recipe.ingredients:

@@ -25,6 +25,11 @@ func _initialize() -> void:
 				printerr("FAILED: card pictures got lost: ", step.get("text"))
 			pictures.append_array(card)
 			pictures.append_array(step.get("base_images"))
+			var stages: PackedStringArray = step.get("stage_images")
+			if stages.is_empty() and step.get("gesture") == "coat":
+				problems += 1
+				printerr("FAILED: stage pictures got lost: ", step.get("text"))
+			pictures.append_array(stages)
 		for picture in pictures:
 			if not ResourceLoader.exists("res://art/%s.png" % picture):
 				problems += 1

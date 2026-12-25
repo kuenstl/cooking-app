@@ -4,7 +4,7 @@ Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte österreichische Ge
 Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 
 Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat,
-Palatschinken, Frittatensuppe** und **Grießnockerlsuppe**. Gegessen wird mit Bär Poldi.
+Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken** und **Wiener Schnitzel**. Gegessen wird mit Bär Poldi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -103,13 +103,13 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `schuessel_schnittlauch`, `schnittlauch_prise`, `schnittlauch_ringerl` | Schüssel, Prise, ein Ringerl | |
 | `messer`, `buttermesser` | Messer | Spitze nach oben |
 | `brett` | Schneidbrett | Quer |
-| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess` | Zutaten | |
+| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone` | Zutaten | |
 | `schuessel`, `topf`, `suppentopf`, `teller` | Schüssel, Töpfe, Teller | Genau von oben gezeichnet |
 | `..._in_schuessel`, `..._im_topf`, `palatschinken_am_teller` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
 | `gurke`, `erdapfel` | ganz, mit Schale | Quer liegend |
 | `gurke_geschaelt`, `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
 | `gurkerl`, `gurkerl_geschnitten` | Essiggurkerl ganz und geschnitten | Beide in gleicher Bildgröße |
-| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `teigtropfen`, `suppentropfen` | kleine Teile, die fallen | |
+| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl` | kleine Teile, die fallen | |
 | `gurke_stueck`, `hobel` | halbe Gurke, Gurkenhobel | Hochkant |
 | `liptauer` | Aufstrich auf dem Brot | Gleiche Bildgröße wie `brot` |
 | `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
@@ -123,6 +123,13 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `pfanne`, `palatschinke_hell`, `palatschinke`, `marmelade_gestrichen` | Pfanne und was darin oder darauf liegt | Alle vier in gleicher Bildgröße, damit alles übereinander passt |
 | `rolle_hoch`, `palatschinke_rolle`, `palatschinke_rolle_marmelade` | gerollte Palatschinke | `rolle_hoch` hochkant, die anderen quer |
 | `frittaten_geschnitten`, `frittaten` | geschnittene Rolle, ein Häufchen Frittaten | `frittaten_geschnitten` in gleicher Bildgröße wie `palatschinke_rolle` |
+| `schmarrn_hell`, `schmarrn_ganz`, `schmarrn_stuecke` | Schmarrn hell, gebacken, zerrissen | Gleiche Bildgröße wie `pfanne`, in der Mitte |
+| `nocken_in_pfanne`, `zwiebel_hell_in_pfanne`, `zwiebel_in_pfanne`, `schmalz_in_pfanne`, `schnitzel_hell_in_pfanne`, `schnitzel_in_pfanne`, `kaese_auf_nocken`, `zwiebel_auf_nocken` | Was in der Pfanne liegt | Gleiche Bildgröße wie `pfanne` |
+| `schnitzel_dick`, `schnitzel_roh`, `schnitzel_mehl`, `schnitzel_ei`, `schnitzel_paniert`, `schnitzel_fertig` | Schnitzel vom Fleisch bis zum fertigen Schnitzel | Alle in gleicher Bildgröße |
+| `teller_mehl`, `teller_ei`, `teller_broesel` | drei Teller zum Panieren | Alle in gleicher Bildgröße |
+| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft | Gleiche Bildgröße wie `teller` |
+| `nockenteig`, `nockenhobel`, `reibe` | Teigkugel, Hobel für Nocken, Käsereibe | Hobel und Reibe hochkant |
+| `schneebesen`, `gabel`, `fleischklopfer` | Werkzeuge | Kopf nach oben |
 | `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
 | `loeffel` | Löffel | Löffel nach oben |
 | `baer_froh`, `baer_offen`, `baer_kaut` | Bär Poldi | Drei Bilder in gleicher Größe, damit nichts hüpft |
@@ -230,6 +237,43 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `griessnockerlsuppe_karte_4` | Form mit zwei Löffeln kleine Nockerl. |
 | `griessnockerlsuppe_karte_5` | Lasst sie in heißer Suppe ziehen, bis sie weich sind. |
 | `griessnockerlsuppe_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
+| `kaiserschmarrn_schritt_1` | Schlag das Eiklar zu Schnee! |
+| `kaiserschmarrn_schritt_2` | Rühr den Schnee in den Teig! |
+| `kaiserschmarrn_schritt_3` | Gieß den Teig in die Pfanne! |
+| `kaiserschmarrn_schritt_4` | Wirf den Schmarrn hoch! |
+| `kaiserschmarrn_schritt_5` | Reiß den Schmarrn in Stücke! |
+| `kaiserschmarrn_schritt_6` | Streu Staubzucker drüber! |
+| `kaiserschmarrn_fertig` | Mahlzeit! Poldi isst deinen Kaiserschmarrn. |
+| `kaiserschmarrn_karte_1` | Trenn die Eier. Schlag das Eiklar zu Schnee. |
+| `kaiserschmarrn_karte_2` | Misch Dotter, Mehl, Milch und Zucker. Rühr den Schnee dazu. |
+| `kaiserschmarrn_karte_3` | Gießt den Teig in die heiße Pfanne mit Butter. |
+| `kaiserschmarrn_karte_4` | Wendet ihn zusammen und backt ihn goldbraun. |
+| `kaiserschmarrn_karte_5` | Reißt ihn mit zwei Gabeln in Stücke. |
+| `kaiserschmarrn_karte_6` | Streu Staubzucker drüber. Mahlzeit! |
+| `kasnocken_schritt_1` | Rühr den Nockenteig! |
+| `kasnocken_schritt_2` | Hoble die Nocken ins Wasser! |
+| `kasnocken_schritt_3` | Rüttel die Pfanne! |
+| `kasnocken_schritt_4` | Gib die Nocken in die Pfanne! |
+| `kasnocken_schritt_5` | Reib den Käse drüber! |
+| `kasnocken_schritt_6` | Streu die Zwiebel drüber! |
+| `kasnocken_fertig` | Mahlzeit! Poldi isst deine Kasnocken. |
+| `kasnocken_karte_1` | Rühr Mehl, Eier, Milch und Salz zu einem dicken Teig. |
+| `kasnocken_karte_2` | Hobelt den Teig in kochendes Salzwasser. |
+| `kasnocken_karte_3` | Röstet die Zwiebel in Butter goldbraun. |
+| `kasnocken_karte_4` | Gebt die Nocken mit Butter in die Pfanne. |
+| `kasnocken_karte_5` | Reibt würzigen Käse drüber und lasst ihn schmelzen. |
+| `kasnocken_karte_6` | Streu die Zwiebel drüber. Mahlzeit! |
+| `wiener_schnitzel_schritt_1` | Klopf das Fleisch flach! |
+| `wiener_schnitzel_schritt_2` | Zieh es durch Mehl, Ei und Brösel! |
+| `wiener_schnitzel_schritt_3` | Schwenk die Pfanne! |
+| `wiener_schnitzel_schritt_4` | Leg das Schnitzel auf den Teller! |
+| `wiener_schnitzel_schritt_5` | Tropf Zitrone drauf! |
+| `wiener_schnitzel_fertig` | Mahlzeit! Poldi isst dein Wiener Schnitzel. |
+| `wiener_schnitzel_karte_1` | Klopf das Kalbfleisch dünn. Salz es. |
+| `wiener_schnitzel_karte_2` | Zieh es zuerst durch Mehl, dann durch Ei, dann durch Brösel. |
+| `wiener_schnitzel_karte_3` | Backt es in viel heißem Butterschmalz goldbraun. |
+| `wiener_schnitzel_karte_4` | Lass es abtropfen. Dazu passen Erdäpfel. |
+| `wiener_schnitzel_karte_5` | Tropf Zitrone drauf. Mahlzeit! |
 
 Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recipes/`, die übrigen in `scripts/data/phrases.gd`.
 
@@ -255,6 +299,11 @@ Vorhandene Gesten:
 | `flip` | in der Pfanne wenden: nach oben wischen |
 | `roll` | einrollen: nach rechts wischen |
 | `shape` | Nockerl formen: über jeden Teigpatzen reiben, die Anzahl steht in `amount` |
+| `whisk` | Schnee schlagen: hin und her wischen |
+| `tear` | in Stücke reißen: ziehen |
+| `shake` | die Pfanne rütteln: festhalten und hin und her bewegen |
+| `pound` | Fleisch klopfen: oft antippen |
+| `coat` | panieren: der Reihe nach durch die Teller in `base_images` ziehen, `stage_images` zeigt das Schnitzel nach jedem Teller |
 
 Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
 

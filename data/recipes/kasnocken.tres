@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Mehl"
+image = "mehl"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Eier"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Milch"
+image = "milch"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Käse"
+image = "kaese"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Zwiebel"
+image = "zwiebel"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr den Nockenteig!"
+voice = "kasnocken_schritt_1"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "nockenteig_in_schuessel"
+card_images = PackedStringArray("schuessel", "nockenteig_in_schuessel")
+card_text = "Rühr Mehl, Eier, Milch und Salz zu einem dicken Teig."
+card_voice = "kasnocken_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "grate"
+text = "Hoble die Nocken ins Wasser!"
+voice = "kasnocken_schritt_2"
+icon = "symbol_hobeln"
+needs_adult = true
+base_images = PackedStringArray("topf")
+ingredient_image = "nockenteig"
+tool_image = "nockenhobel"
+piece_image = "nocke"
+result_image = "nocken_im_topf"
+card_images = PackedStringArray("topf", "nocken_im_topf")
+card_text = "Hobelt den Teig in kochendes Salzwasser."
+card_voice = "kasnocken_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "shake"
+text = "Rüttel die Pfanne!"
+voice = "kasnocken_schritt_3"
+icon = "symbol_ruetteln"
+needs_adult = true
+base_images = PackedStringArray("pfanne")
+ingredient_image = "zwiebel_hell_in_pfanne"
+result_image = "zwiebel_in_pfanne"
+card_images = PackedStringArray("pfanne", "zwiebel_in_pfanne")
+card_text = "Röstet die Zwiebel in Butter goldbraun."
+card_voice = "kasnocken_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib die Nocken in die Pfanne!"
+voice = "kasnocken_schritt_4"
+icon = "symbol_tippen"
+needs_adult = true
+base_images = PackedStringArray("pfanne")
+ingredient_image = "nocken"
+result_image = "nocken_in_pfanne"
+card_images = PackedStringArray("pfanne", "nocken_in_pfanne")
+card_text = "Gebt die Nocken mit Butter in die Pfanne."
+card_voice = "kasnocken_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "grate"
+text = "Reib den Käse drüber!"
+voice = "kasnocken_schritt_5"
+icon = "symbol_hobeln"
+needs_adult = true
+base_images = PackedStringArray("pfanne", "nocken_in_pfanne")
+ingredient_image = "kaese"
+tool_image = "reibe"
+piece_image = "kaesefaden"
+result_image = "kaese_auf_nocken"
+card_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken")
+card_text = "Reibt würzigen Käse drüber und lasst ihn schmelzen."
+card_voice = "kasnocken_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu die Zwiebel drüber!"
+voice = "kasnocken_schritt_6"
+icon = "symbol_streuen"
+base_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken")
+ingredient_image = "schuessel_zwiebel"
+tool_image = "zwiebel_prise"
+piece_image = "zwiebelringerl"
+result_image = "zwiebel_auf_nocken"
+card_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken", "zwiebel_auf_nocken")
+card_text = "Streu die Zwiebel drüber. Mahlzeit!"
+card_voice = "kasnocken_karte_6"
+
+[resource]
+script = ExtResource("1")
+id = "kasnocken"
+title = "Kasnocken"
+order = 90
+dish_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken", "zwiebel_auf_nocken")
+in_bowl = true
+sticker_image = "pickerl_kasnocken"
+finish_text = "Mahlzeit! Poldi isst deine Kasnocken."
+finish_voice = "kasnocken_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
