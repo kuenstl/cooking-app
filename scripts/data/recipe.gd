@@ -9,6 +9,8 @@ extends Resource
 @export var order := 0
 ## The finished dish, from bottom to top.
 @export var dish_images: PackedStringArray
+## The first picture is a bowl or plate that must not be eaten.
+@export var in_bowl := false
 @export var sticker_image := ""
 @export_multiline var finish_text := ""
 @export var finish_voice := ""

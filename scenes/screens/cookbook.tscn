@@ -60,6 +60,7 @@ offset_bottom = 1160.0
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_scroll_mode = 0
+scroll_deadzone = 30
 vertical_scroll_mode = 3
 
 [node name="Stickers" type="GridContainer" parent="Stage/Page/PageScroll"]

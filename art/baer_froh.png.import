@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bph7r0stmcnd"
-path="res://.godot/imported/murmel_offen.png-50b6c161a1a40f150106a6123f851528.ctex"
+uid="uid://dy1mco5g4ffqa"
+path="res://.godot/imported/baer_froh.png-aa3108f7f4b79e22bb788ee320c6cad7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/murmel_offen.png"
-dest_files=["res://.godot/imported/murmel_offen.png-50b6c161a1a40f150106a6123f851528.ctex"]
+source_file="res://art/baer_froh.png"
+dest_files=["res://.godot/imported/baer_froh.png-aa3108f7f4b79e22bb788ee320c6cad7.ctex"]
 
 [params]
 

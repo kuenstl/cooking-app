@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r10ux4amc62p"
-path="res://.godot/imported/murmel_kaut.png-b04457c1931b046af20678a014ac32a2.ctex"
+uid="uid://cb0ljqvmmiaj5"
+path="res://.godot/imported/baer_kaut.png-f8744b9275cec0385ae871c2a9d72321.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/murmel_kaut.png"
-dest_files=["res://.godot/imported/murmel_kaut.png-b04457c1931b046af20678a014ac32a2.ctex"]
+source_file="res://art/baer_kaut.png"
+dest_files=["res://.godot/imported/baer_kaut.png-f8744b9275cec0385ae871c2a9d72321.ctex"]
 
 [params]
 

@@ -13,6 +13,9 @@ var _layers: Array[TextureRect] = []
 var _shape: Image
 var _bites: PackedVector3Array = []
 
+## Layers below this one are never bitten, for example a bowl.
+var first_bite_layer := 0
+
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -52,6 +55,11 @@ func add_picture(picture: String, paint: Texture2D = null) -> TextureRect:
 	_layers.append(layer)
 	_fit_layers()
 	return layer
+
+
+## All layers from the given one upwards.
+func layers_from(first: int) -> Array[TextureRect]:
+	return _layers.slice(first)
 
 
 ## The area the food really covers inside this control.
@@ -95,7 +103,7 @@ func bite(centre: Vector2, radius: float) -> void:
 	_bites.append(Vector3(centre.x, centre.y, radius))
 	var filled := _bites.duplicate()
 	filled.resize(MAX_BITES)
-	for layer in _layers:
+	for layer in _layers.slice(first_bite_layer):
 		var shader_material := layer.material as ShaderMaterial
 		shader_material.set_shader_parameter("bites", filled)
 		shader_material.set_shader_parameter("bite_count", _bites.size())

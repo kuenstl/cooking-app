@@ -2,7 +2,7 @@ class_name RecipeStep
 extends Resource
 ## One step of a recipe. Pictures are file names from res://art/ without folder and extension.
 
-## Name of the gesture scene in res://scenes/gestures/, e.g. "tap_place", "spread", "cut_swipe", "sprinkle".
+## Name of the gesture scene in res://scenes/gestures/, e.g. "tap_place" or "spread".
 @export var gesture := ""
 ## Instruction shown on screen and read aloud.
 @export_multiline var text := ""
@@ -10,6 +10,8 @@ extends Resource
 @export var voice := ""
 ## Icon next to the text.
 @export var icon := ""
+## How many things to move, for gestures that count. 0 uses the default of the gesture.
+@export_range(0, 8) var amount := 0
 ## Shows "Mit Erwachsenen": sharp knife, stove or oven in real life.
 @export var needs_adult := false
 
@@ -20,9 +22,9 @@ extends Resource
 @export var ingredient_image := ""
 ## What moves with the finger (knife, pinch of chives). Optional.
 @export var tool_image := ""
-## A single falling bit. Only for "sprinkle".
+## A single small bit: falling chives, a drop, a slice, a piece of peel. Optional.
 @export var piece_image := ""
-## What the ingredient looks like afterwards. Used by "cut_swipe" and "sprinkle".
+## What it looks like afterwards: the cut ingredient, or a new layer on the food.
 @export var result_image := ""
 
 @export_group("Recipe card")
