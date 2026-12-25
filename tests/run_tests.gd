@@ -406,6 +406,25 @@ func _test_new_gestures() -> void:
 	_check(cracked[0] == 1, "all eggs are open")
 	crack.queue_free()
 
+	# Separate: the yolk moves only when the egg is open, and only sideways.
+	var separate := await _open_gesture("separate", steps["separate"])
+	var separated := _count_completed(separate)
+	_swipe([source - Vector2(150, 0), source + Vector2(150, 0)])
+	_check((separate.get("_tips") as int) == 0, "a closed egg cannot be separated")
+	for i in 2:
+		_swipe([source])
+	await _wait(0.6)
+	_check(separate.get("_is_tipping") as bool, "three taps open the egg")
+	_swipe([source, source + Vector2(0, 200)])
+	_check((separate.get("_tips") as int) == 0, "swiping down does not tip the yolk")
+	for i in 3:
+		_swipe([source - Vector2(90, 0), source + Vector2(90, 0)])
+		await _wait(0.8)
+	await _wait(1.2)
+	_check((separate.get("_current") as int) == 1 and not separated[0], "the yolk is in the bowl and the next egg comes")
+	_check(((separate.get("_white") as TextureRect).scale.x) > 0.5, "the white is in the small bowl")
+	separate.queue_free()
+
 	# Flip: only upwards.
 	var flip := await _open_gesture("flip", steps["flip"])
 	_swipe([food, food + Vector2(300, 20)])
@@ -745,6 +764,17 @@ func _play_step(step: RecipeStep, index: int) -> void:
 				if i == 1:
 					await _wait(0.3)
 					await _shot(middle)
+		"separate":
+			for i in maxi(step.amount, 1):
+				for k in 3:
+					await _click(source)
+					await _wait(0.1)
+				await _until_ready()
+				for k in 3:
+					await _mouse_down(source - Vector2(90, 0))
+					await _path([source + Vector2(90, 0)])
+					await _mouse_up()
+					await _until_ready()
 		"crack":
 			for i in 3 * maxi(step.amount, 1):
 				await _click(source)
@@ -869,6 +899,14 @@ func _play_step(step: RecipeStep, index: int) -> void:
 
 
 ## Moves on through the points, but stops when the step is finished.
+## Waits until an egg is open, the yolk has landed or the next egg has come.
+func _until_ready() -> void:
+	for i in 60:
+		if _gesture() == null or not _gesture().get("_is_opening"):
+			return
+		await _wait(0.05)
+
+
 func _path(points: PackedVector2Array) -> void:
 	for point in points:
 		if _gesture() == null or not _gesture().is_running:

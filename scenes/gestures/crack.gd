@@ -30,6 +30,11 @@ func _build() -> void:
 		_eggs.append(egg)
 
 
+## Where the egg is that gets cracked.
+func _egg_place() -> Vector2:
+	return EGG_PLACE
+
+
 func _waiting_place(index: int) -> Vector2:
 	return EGG_PLACE if index == 0 else Vector2(60 + 180 * index, 1010)
 
@@ -42,12 +47,21 @@ func _touch_down(_finger: int, at: Vector2) -> void:
 		return
 	_taps += 1
 	Sfx.play("knacks", 0.08)
-	_set_progress((_current * needed_taps + _taps) / float(_eggs.size() * needed_taps) * 0.999)
+	_set_progress(_done(_taps))
 	if _taps < needed_taps:
 		_eggs[_current].texture = Art.texture(CRACKED)
 		_wiggle(_eggs[_current])
 	else:
 		_open_egg()
+
+
+func _actions_per_egg() -> int:
+	return needed_taps
+
+
+## Progress after so many actions on the current egg. The last bit belongs to the closing animation.
+func _done(actions: int) -> float:
+	return (_current * _actions_per_egg() + actions) / float(_eggs.size() * _actions_per_egg()) * 0.999
 
 
 func _open_egg() -> void:
@@ -63,6 +77,10 @@ func _open_egg() -> void:
 	tween.tween_interval(0.3)
 	tween.tween_property(egg, "modulate:a", 0.0, 0.25)
 	await tween.finished
+	_next_egg()
+
+
+func _next_egg() -> void:
 	_current += 1
 	_taps = 0
 	if _current >= _eggs.size():
@@ -70,7 +88,7 @@ func _open_egg() -> void:
 		return
 	var next := _eggs[_current]
 	var come := create_tween().set_parallel()
-	come.tween_property(next, "position", EGG_PLACE - next.size / 2.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	come.tween_property(next, "position", _egg_place() - next.size / 2.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	come.tween_property(next, "scale", Vector2.ONE, 0.3)
 	await come.finished
 	_is_opening = false
@@ -91,7 +109,7 @@ func _drop_yolk(egg: TextureRect, above: Vector2, target: Vector2) -> void:
 
 
 func _hint_points() -> PackedVector2Array:
-	return [EGG_PLACE]
+	return [_egg_place()]
 
 
 func _play_finish() -> void:

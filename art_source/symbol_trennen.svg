@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs></defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(40 66) scale(.5)"><circle cx="64" cy="64" r="54" fill="#ffb92e" stroke="#d98a14" stroke-width="8"/><path d="M38 48 Q54 28 76 33" fill="none" stroke="#ffe08a" stroke-width="10"/></g><g transform="translate(8 82) scale(.46)"><path d="M24 96 L56 118 L84 84 L116 120 L146 84 L176 118 L204 84 L236 96 C240 184 196 240 130 240 C64 240 20 184 24 96Z" fill="#f3c9a0" stroke="#4b2a1e" stroke-width="13"/><path d="M52 156 C60 186 78 204 98 212" fill="none" stroke="#fde6cf" stroke-width="15"/></g><g transform="translate(128 82) scale(.46)"><path d="M24 96 L56 118 L84 84 L116 120 L146 84 L176 118 L204 84 L236 96 C240 184 196 240 130 240 C64 240 20 184 24 96Z" fill="#f3c9a0" stroke="#4b2a1e" stroke-width="13"/><path d="M52 156 C60 186 78 204 98 212" fill="none" stroke="#fde6cf" stroke-width="15"/></g><path d="M74 48 C98 14 158 14 184 52M188 22 L186 56 L154 48" fill="none" stroke="#d8453b" stroke-width="15"/><path d="M128 188 C134 206 146 212 146 226 C146 238 138 244 128 244 C118 244 110 238 110 226 C110 212 122 206 128 188Z" fill="#fffdf6" stroke="#4b2a1e" stroke-width="9"/>
+</g>
+</svg>

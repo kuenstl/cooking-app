@@ -40,7 +40,7 @@ The developer works on Ubuntu.
 - Pictures are named without folder or extension (`"brot"` is `res://art/brot.png`) and loaded through `Art`.
   Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
 - Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`,
-  `crack`, `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
+  `crack`, `separate` (extends `crack`), `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
   `wrap`, `knead`, `bend`, `stretch`, `bake`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
 - The character is Resi, a female bear with a headscarf and an apron (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the

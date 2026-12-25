@@ -122,6 +122,8 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `buch_offen`, `pickerl_platz` | offenes Kochbuch, leerer Platz für ein Pickerl | |
 | `krug`, `krug_teig`, `krug_suppe` | Krüge | Ausguss nach rechts |
 | `ei`, `ei_sprung`, `ei_offen`, `dotter` | Ei ganz, angeschlagen, offen, Dotter | `ei` und `ei_sprung` in gleicher Bildgröße |
+| `schuessel_rot`, `schuessel_teig` | Zweite Schüssel fürs Eiklar, Schüssel mit Teig | Rot, damit man die beiden nicht verwechselt |
+| `ei_haelfte`, `dotter_rein`, `eiklartropfen` | Halbe Eierschale, Dotter ohne Eiklar, Tropfen | Zum Eiertrennen. Die Schale ist oben offen |
 | `pfanne`, `palatschinke_hell`, `palatschinke`, `marmelade_gestrichen` | Pfanne und was darin oder darauf liegt | Alle vier in gleicher Bildgröße, damit alles übereinander passt |
 | `rolle_hoch`, `palatschinke_rolle`, `palatschinke_rolle_marmelade` | gerollte Palatschinke | `rolle_hoch` hochkant, die anderen quer |
 | `frittaten_geschnitten`, `frittaten` | geschnittene Rolle, ein Häufchen Frittaten | `frittaten_geschnitten` in gleicher Bildgröße wie `palatschinke_rolle` |
@@ -279,7 +281,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `griessnockerlsuppe_karte_7` | Streu Schnittlauch drüber. Mahlzeit! |
 | `kaiserschmarrn_schritt_1` | Gib das Mehl in die Schüssel! |
 | `kaiserschmarrn_schritt_2` | Gieß die Milch dazu! |
-| `kaiserschmarrn_schritt_3` | Gib die Dotter dazu! |
+| `kaiserschmarrn_schritt_3` | Trenn die Eier! |
 | `kaiserschmarrn_schritt_4` | Rühr den Teig glatt! |
 | `kaiserschmarrn_schritt_5` | Schlag das Eiklar zu Schnee! |
 | `kaiserschmarrn_schritt_6` | Heb den Schnee in den Teig! |
@@ -408,9 +410,10 @@ Vorhandene Gesten:
 | `peel` | schälen: der Länge nach wischen |
 | `grate` | hobeln: auf und ab reiben |
 | `pour` | gießen: den Krug über die Schüssel halten |
-| `stir` | rühren |
+| `stir` | rühren, `ingredient_image` zeigt auf Wunsch eine zweite Schüssel daneben |
 | `sprinkle` | streuen |
 | `crack` | Eier aufschlagen: dreimal antippen, die Anzahl steht in `amount` |
+| `separate` | Eier trennen: dreimal antippen, dann den Dotter hin und her kippen, die Anzahl steht in `amount` |
 | `flip` | in der Pfanne wenden: nach oben wischen |
 | `roll` | einrollen: nach rechts wischen |
 | `shape` | Nockerl formen: über jeden Teigpatzen reiben, die Anzahl steht in `amount` |
@@ -446,5 +449,5 @@ die App deinstalliert werden, und die Pickerl wären weg.
 ## Lizenz der Schrift
 
 Die Schrift Andika von SIL International ist für Leseanfänger gemacht und steht unter der Open Font License (`fonts/OFL.txt`).
-Alle Bilder und Geräusche wurden eigens für dieses Spiel gemacht. Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der
-gemeinfreien Aufnahme [Lip smack](https://commons.wikimedia.org/wiki/File:Lip_smack.ogg) von mastermesh (PDSounds) geschnitten.
+Alle Bilder und Geräusche wurden eigens für dieses Spiel gemacht. Ausnahme ist das Essen (`mampfen_1` bis `mampfen_4`): Das
+sind Aufnahmen aus [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) von Virtual Nomad und Tito (CC0).

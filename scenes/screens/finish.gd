@@ -36,10 +36,10 @@ func _play() -> void:
 	var mouth := rest - Vector2(0, 110)
 	var tween := create_tween()
 	tween.tween_interval(1.0)
-	for bite in BITES:
+	for i in BITES.size():
 		tween.tween_callback(_show_bear.bind("baer_offen"))
 		tween.tween_property(_dish, "position", mouth, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_callback(_take_bite.bind(bite))
+		tween.tween_callback(_take_bite.bind(i))
 		tween.tween_interval(0.15)
 		tween.tween_property(_dish, "position", rest, 0.3)
 		tween.tween_interval(0.55)
@@ -54,7 +54,7 @@ func _play() -> void:
 	else:
 		tween.tween_property(_dish, "scale", Vector2.ZERO, 0.25)
 	tween.tween_callback(_show_bear.bind("baer_kaut"))
-	tween.tween_callback(Sfx.play.bind("mampfen"))
+	tween.tween_callback(Sfx.play.bind("mampfen_%d" % (BITES.size() + 1)))
 	tween.tween_property(_dish, "position", rest, 0.3)
 	tween.tween_interval(0.4)
 	tween.tween_callback(_show_bear.bind("baer_froh"))
@@ -67,10 +67,12 @@ func _show_bear(picture: String) -> void:
 	_bear.texture = Art.texture(picture)
 
 
-func _take_bite(bite: Vector3) -> void:
+func _take_bite(index: int) -> void:
+	var bite := BITES[index]
 	_show_bear("baer_kaut")
 	_dish.bite(Vector2(bite.x, bite.y), bite.z)
-	Sfx.play("mampfen", 0.08)
+	# Every bite sounds different.
+	Sfx.play("mampfen_%d" % (index + 1))
 
 
 func _hop() -> void:
