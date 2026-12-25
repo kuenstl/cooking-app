@@ -66,7 +66,7 @@ base_images = PackedStringArray("pfanne", "schmalz_in_pfanne")
 ingredient_image = "schnitzel_hell_in_pfanne"
 result_image = "schnitzel_in_pfanne"
 card_images = PackedStringArray("pfanne", "schmalz_in_pfanne", "schnitzel_in_pfanne")
-card_text = "Backt es in viel heißem Butterschmalz goldbraun."
+card_text = "Backt es in viel heißem Butterschmalz goldbraun. Wendet es nur einmal."
 card_voice = "wiener_schnitzel_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -79,7 +79,7 @@ base_images = PackedStringArray("teller")
 ingredient_image = "schnitzel_fertig"
 result_image = "schnitzel_am_teller"
 card_images = PackedStringArray("teller", "schnitzel_am_teller")
-card_text = "Lass es abtropfen. Dazu passen Erdäpfel."
+card_text = "Lass es auf Küchenpapier abtropfen. Dazu passen Erdäpfel."
 card_voice = "wiener_schnitzel_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]

@@ -67,7 +67,7 @@ base_images = PackedStringArray("schuessel", "butter_in_schuessel", "ei_in_schue
 tool_image = "kochloeffel"
 result_image = "griessmasse_in_schuessel"
 card_images = PackedStringArray("schuessel", "griessmasse_in_schuessel")
-card_text = "Rühr um und lass den Teig rasten."
+card_text = "Rühr um. Lass den Teig eine Viertelstunde kühl rasten."
 card_voice = "griessnockerlsuppe_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -81,7 +81,7 @@ ingredient_image = "nockerl_teig"
 tool_image = "loeffel"
 result_image = "nockerl"
 card_images = PackedStringArray("nockerl")
-card_text = "Form mit zwei Löffeln kleine Nockerl."
+card_text = "Form mit zwei nassen Löffeln kleine Nockerl."
 card_voice = "griessnockerlsuppe_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]
@@ -96,7 +96,7 @@ base_images = PackedStringArray("suppentopf")
 ingredient_image = "nockerl"
 result_image = "nockerl_im_topf"
 card_images = PackedStringArray("suppentopf", "nockerl_im_topf")
-card_text = "Lasst sie in heißer Suppe ziehen, bis sie weich sind."
+card_text = "Kocht sie vier Minuten in Suppe. Dann zehn Minuten zugedeckt ziehen lassen."
 card_voice = "griessnockerlsuppe_karte_5"
 
 [sub_resource type="Resource" id="schritt_6"]

@@ -39,7 +39,7 @@ base_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in
 tool_image = "kochloeffel"
 result_image = "nockenteig_in_schuessel"
 card_images = PackedStringArray("schuessel", "nockenteig_in_schuessel")
-card_text = "Rühr Mehl, Eier, Milch und Salz zu einem dicken Teig."
+card_text = "Rühr Mehl, Eier, Milch und Salz zu einem Teig. Lass ihn zehn Minuten rasten."
 card_voice = "kasnocken_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]

@@ -30,7 +30,7 @@ base_images = PackedStringArray("pfanne")
 ingredient_image = "palatschinke_hell"
 result_image = "palatschinke"
 card_images = PackedStringArray("pfanne", "palatschinke")
-card_text = "Backt zusammen dünne Palatschinken."
+card_text = "Backt dünne Palatschinken. In den Teig kommt kein Zucker."
 card_voice = "frittatensuppe_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
