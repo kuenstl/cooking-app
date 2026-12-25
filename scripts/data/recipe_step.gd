@@ -12,6 +12,8 @@ extends Resource
 @export var icon := ""
 ## How many things to move, for gestures that count. 0 uses the default of the gesture.
 @export_range(0, 8) var amount := 0
+## Sound when something lands, only for "drag_into". Empty: a splash.
+@export var sound := ""
 ## Shows "Mit Erwachsenen": sharp knife, stove or oven in real life.
 @export var needs_adult := false
 

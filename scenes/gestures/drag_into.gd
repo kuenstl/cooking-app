@@ -68,7 +68,7 @@ func _move_item(index: int, at: Vector2) -> void:
 
 func _put_in(index: int) -> void:
 	_waiting.erase(index)
-	Sfx.play("platsch", 0.08)
+	Sfx.play("platsch" if step.sound.is_empty() else step.sound, 0.08)
 	_items[index].z_index = 0
 	var place := FOOD_RECT.get_center() + Vector2.from_angle(TAU * index / _items.size() + 0.7) * 130.0
 	var tween := _items[index].create_tween().set_parallel()
