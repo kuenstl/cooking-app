@@ -61,10 +61,10 @@ The developer works on Ubuntu.
    and never commit photos of the book.
 7. Add the texts and pictures to the tables in `README.md`, then run the tests.
 
-Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe,
+Done: Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe,
 Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch,
 Mohnnudeln, Stephaniebraten, Blechpizza, Spaghetti Bolognese, Lasagne.
-This was the whole list. **Do not build another dish until asked.**
+This was the whole list. Schnittlauchbrot and Gurkensalat were removed on purpose. **Do not build another dish until asked.**
 
 ## Design review
 `.impeccable/critique/` holds the last design critique with open points.

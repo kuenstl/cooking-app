@@ -46,7 +46,7 @@ tool_image = "schneebesen"
 piece_image = "schaumblase"
 result_image = "weisse_sauce_im_topf"
 card_images = PackedStringArray("topf_leer", "weisse_sauce_im_topf")
-card_text = "Schmelzt Butter und rührt Mehl ein. Rührt mit Milch, bis es dick ist."
+card_text = "Rührt Butter, Mehl und Milch, bis es dick ist."
 card_voice = "lasagne_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]

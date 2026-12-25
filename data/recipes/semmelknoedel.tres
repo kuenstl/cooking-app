@@ -72,7 +72,7 @@ base_images = PackedStringArray("schuessel", "semmelwuerfel_in_schuessel", "eier
 tool_image = "kochloeffel"
 result_image = "semmelmasse_in_schuessel"
 card_images = PackedStringArray("schuessel", "semmelmasse_in_schuessel")
-card_text = "Misch geröstete Zwiebel, Petersilie und Mehl dazu. Lass alles rasten."
+card_text = "Misch Zwiebel, Petersilie und Mehl dazu. Lass alles rasten."
 card_voice = "semmelknoedel_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -101,7 +101,7 @@ base_images = PackedStringArray("topf")
 ingredient_image = "semmelknoedel_roh"
 result_image = "semmelknoedel_im_topf"
 card_images = PackedStringArray("topf", "semmelknoedel_im_topf")
-card_text = "Kocht sie zwölf Minuten in Salzwasser. Es soll nur leicht blubbern."
+card_text = "Kocht sie zwölf Minuten ganz sanft in Salzwasser."
 card_voice = "semmelknoedel_karte_5"
 
 [sub_resource type="Resource" id="schritt_6"]

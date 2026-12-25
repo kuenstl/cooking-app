@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -14,11 +14,6 @@ script = ExtResource("3")
 text = "Suppe"
 image = "suppe"
 
-[sub_resource type="Resource" id="zutat_3"]
-script = ExtResource("3")
-text = "Schnittlauch"
-image = "schnittlauch"
-
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
 gesture = "flip"
@@ -30,7 +25,7 @@ base_images = PackedStringArray("pfanne")
 ingredient_image = "palatschinke_hell"
 result_image = "palatschinke"
 card_images = PackedStringArray("pfanne", "palatschinke")
-card_text = "Backt dünne Palatschinken. In den Teig kommt kein Zucker."
+card_text = "Backt dünne Palatschinken ohne Zucker."
 card_voice = "frittatensuppe_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -85,33 +80,18 @@ ingredient_image = "krug_suppe"
 piece_image = "suppentropfen"
 result_image = "suppe_in_schuessel"
 card_images = PackedStringArray("schuessel", "frittaten_in_schuessel", "suppe_in_schuessel")
-card_text = "Gießt zusammen heiße Suppe drüber."
+card_text = "Gießt heiße Suppe drüber. Mahlzeit!"
 card_voice = "frittatensuppe_karte_5"
-
-[sub_resource type="Resource" id="schritt_6"]
-script = ExtResource("2")
-gesture = "sprinkle"
-text = "Streu den Schnittlauch drüber!"
-voice = "frittatensuppe_schritt_6"
-icon = "symbol_streuen"
-base_images = PackedStringArray("schuessel", "frittaten_in_schuessel", "suppe_in_schuessel")
-ingredient_image = "schuessel_schnittlauch"
-tool_image = "schnittlauch_prise"
-piece_image = "schnittlauch_ringerl"
-result_image = "schnittlauch_in_schuessel"
-card_images = PackedStringArray("schuessel", "frittaten_in_schuessel", "suppe_in_schuessel", "schnittlauch_in_schuessel")
-card_text = "Streu Schnittlauch drüber. Mahlzeit!"
-card_voice = "frittatensuppe_karte_6"
 
 [resource]
 script = ExtResource("1")
 id = "frittatensuppe"
 title = "Frittatensuppe"
 order = 60
-dish_images = PackedStringArray("schuessel", "frittaten_in_schuessel", "suppe_in_schuessel", "schnittlauch_in_schuessel")
+dish_images = PackedStringArray("schuessel", "frittaten_in_schuessel", "suppe_in_schuessel")
 in_bowl = true
 sticker_image = "pickerl_frittatensuppe"
 finish_text = "Mahlzeit! Poldi isst deine Frittatensuppe."
 finish_voice = "frittatensuppe_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])

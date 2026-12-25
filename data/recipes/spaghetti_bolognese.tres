@@ -45,7 +45,7 @@ ingredient_image = "karotten"
 tool_image = "messer"
 result_image = "karotten_geschnitten"
 card_images = PackedStringArray("karotten_geschnitten")
-card_text = "Schält Karotten, Zwiebel und Sellerie. Schneidet alles klein."
+card_text = "Schneidet Karotten, Zwiebel und Sellerie klein."
 card_voice = "spaghetti_bolognese_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -59,7 +59,7 @@ base_images = PackedStringArray("topf_leer", "gemuese_im_topf", "faschiertes_im_
 tool_image = "kochloeffel"
 result_image = "faschiertes_braun_im_topf"
 card_images = PackedStringArray("topf_leer", "faschiertes_braun_im_topf")
-card_text = "Röstet das Gemüse in Öl. Dann röstet das Faschierte mit."
+card_text = "Röstet das Gemüse in Öl, dann das Faschierte."
 card_voice = "spaghetti_bolognese_karte_2"
 
 [sub_resource type="Resource" id="schritt_3"]
@@ -74,7 +74,7 @@ ingredient_image = "krug_paradeiser"
 piece_image = "paradeistropfen"
 result_image = "sugo_im_topf"
 card_images = PackedStringArray("topf_leer", "sugo_im_topf")
-card_text = "Gießt Paradeiser aus der Dose dazu. Dünstet das Sugo 30 Minuten."
+card_text = "Paradeiser dazu. Eine halbe Stunde dünsten."
 card_voice = "spaghetti_bolognese_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]

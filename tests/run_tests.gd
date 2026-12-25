@@ -1,7 +1,7 @@
 extends Node
 ## Checks the building blocks and plays the whole dish with a simulated mouse.
 ## godot --headless res://tests/run_tests.tscn
-## Parts can run at the same time: -- --part=units   or the id of one recipe: -- --part=schnittlauchbrot
+## Parts can run at the same time: -- --part=units   or the id of one recipe: -- --part=liptauer
 ## With pictures: godot res://tests/run_tests.tscn -- --shots=/some/folder
 
 const GAME := preload("res://scenes/main.tscn")
@@ -95,7 +95,7 @@ func _test_save() -> void:
 		file.store_string(broken)
 		file.close()
 		SaveGame.load_progress()
-		_check(not SaveGame.has_sticker("schnittlauchbrot"), "damaged save file: " + broken)
+		_check(not SaveGame.has_sticker("liptauer"), "damaged save file: " + broken)
 	_check(SaveGame.has_sticker("a"), "good entries survive")
 	_remove_save()
 	SaveGame.load_progress()

@@ -75,7 +75,7 @@ tool_image = "paprika_prise"
 piece_image = "paprika_stauberl"
 result_image = "paprika_in_schuessel"
 card_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "paprika_in_schuessel")
-card_text = "Nehmt den Topf vom Herd. Rührt Paprika und etwas Essig ein."
+card_text = "Weg vom Herd! Rührt Paprika und Essig ein."
 card_voice = "gulasch_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -91,7 +91,7 @@ base_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "paprika_i
 ingredient_image = "fleischwuerfel"
 result_image = "fleisch_im_topf"
 card_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "fleisch_im_topf")
-card_text = "Gebt Rindfleisch, Paradeismark, Salz und Majoran dazu."
+card_text = "Gebt Fleisch, Paradeismark und Majoran dazu."
 card_voice = "gulasch_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]
@@ -106,7 +106,7 @@ ingredient_image = "krug_suppe"
 piece_image = "suppentropfen"
 result_image = "gulasch_im_topf"
 card_images = PackedStringArray("topf_leer", "gulasch_im_topf")
-card_text = "Gießt Suppe drauf. Lasst alles zwei Stunden zugedeckt dünsten."
+card_text = "Suppe und Salz dazu. Zwei Stunden dünsten."
 card_voice = "gulasch_karte_5"
 
 [sub_resource type="Resource" id="schritt_6"]

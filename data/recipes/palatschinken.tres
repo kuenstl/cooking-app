@@ -69,7 +69,7 @@ ingredient_image = "krug_teig"
 piece_image = "teigtropfen"
 result_image = "palatschinke_hell"
 card_images = PackedStringArray("pfanne", "palatschinke_hell")
-card_text = "Gießt etwas Teig in die heiße Butter. Dreht die Pfanne, bis er dünn ist."
+card_text = "Gießt etwas Teig in heiße Butter. Dreht die Pfanne."
 card_voice = "palatschinken_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]

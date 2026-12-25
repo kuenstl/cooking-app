@@ -4,7 +4,7 @@ Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte Gerichte aus Öster
 ein paar aus Italien, die bei uns genauso auf den Tisch kommen, mit Fingergesten.
 Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 
-Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat,
+Diese Gerichte sind fertig: **Liptauer, Erdäpfelsalat,
 Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel,
 Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch, Mohnnudeln, Stephaniebraten,
 Blechpizza, Spaghetti Bolognese** und **Lasagne**. Gegessen wird mit Bär Poldi.
@@ -99,24 +99,20 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 
 | Datei | Was es ist | Gut zu wissen |
 |---|---|---|
-| `brot` | Brotscheibe | Ihre Form bestimmt, wo Butter hinkommt |
-| `butter`, `schnittlauch_gestreut` | Belag | Liegt genau auf dem Brot. Bitte gleiche Bildgröße wie `brot`, mit durchsichtigem Rand |
+| `brot` | Brotscheibe | Ihre Form bestimmt, wo der Liptauer hinkommt |
 | `schnittlauch` | ganzer Bund | Quer liegend |
-| `schnittlauch_geschnitten` | geschnittener Bund | Gleiche Bildgröße wie `schnittlauch`, überall gleichmäßig verteilt |
 | `schuessel_schnittlauch`, `schnittlauch_prise`, `schnittlauch_ringerl` | Schüssel, Prise, ein Ringerl | |
 | `messer`, `buttermesser` | Messer | Spitze nach oben |
 | `brett` | Schneidbrett | Quer |
-| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone`, `marille`, `nuesse`, `vanille`, `apfel`, `zimt`, `semmel`, `petersilie`, `mohn`, `germ`, `paradeiser`, `karotte`, `parmesan`, `faschiertes_teller`, `sugo_schuessel` | Zutaten | |
+| `butterstueck`, `topfen`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone`, `marille`, `nuesse`, `vanille`, `apfel`, `zimt`, `semmel`, `petersilie`, `mohn`, `germ`, `paradeiser`, `karotte`, `parmesan`, `faschiertes_teller`, `sugo_schuessel` | Zutaten | |
 | `schuessel`, `topf`, `suppentopf`, `teller` | Schüssel, Töpfe, Teller | Genau von oben gezeichnet |
 | `..._in_schuessel`, `..._im_topf`, `palatschinken_am_teller` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
-| `gurke`, `erdapfel` | ganz, mit Schale | Quer liegend |
-| `gurke_geschaelt`, `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
+| `erdapfel` | ganz, mit Schale | Quer liegend |
+| `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
 | `gurkerl`, `gurkerl_geschnitten` | Essiggurkerl ganz und geschnitten | Beide in gleicher Bildgröße |
-| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl`, `apfelstueck` | kleine Teile, die fallen | |
-| `gurke_stueck`, `hobel` | halbe Gurke, Gurkenhobel | Hochkant |
+| `erdapfelschale`, `tropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl`, `apfelstueck` | kleine Teile, die fallen | |
 | `liptauer` | Aufstrich auf dem Brot | Gleiche Bildgröße wie `brot` |
 | `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
-| `schuessel_dille`, `dille_prise`, `dille_zweigerl` | Schüssel, Prise, ein Zweigerl | |
 | `kochloeffel` | Kochlöffel | Löffel nach oben |
 | `schaeler` | Sparschäler | Klinge nach oben |
 | `regal` | Regal in der Küche | Quer. Die Gerichte stehen auf der Oberkante |
@@ -168,7 +164,7 @@ Die Originale der Platzhalter liegen als SVG in `art_source/`. Geräusche tausch
 
 Eine Aufnahme mit dem richtigen Namen in `audio/voice/` legen (`.ogg`, `.mp3` oder `.wav`). Fehlt eine Datei, liest die
 deutsche Stimme des Geräts vor. Gibt es auch die nicht, bleibt es still und das Spiel läuft trotzdem.
-Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln: `ffmpeg -i aufnahme.m4a schnittlauchbrot_schritt_1.ogg`
+Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln: `ffmpeg -i aufnahme.m4a liptauer_schritt_1.ogg`
 
 | Dateiname | Text |
 |---|---|
@@ -177,26 +173,6 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `karte_einleitung` | So machst du es in echt. Hol dir einen Erwachsenen dazu! |
 | `kochbuch_offen` | Das ist dein Kochbuch! |
 | `mit_erwachsenen` | Mit Erwachsenen |
-| `schnittlauchbrot_schritt_1` | Leg das Brot aufs Brett! |
-| `schnittlauchbrot_schritt_2` | Streich die Butter aufs Brot! |
-| `schnittlauchbrot_schritt_3` | Schneid den Schnittlauch klein! |
-| `schnittlauchbrot_schritt_4` | Streu den Schnittlauch aufs Brot! |
-| `schnittlauchbrot_fertig` | Mahlzeit! Poldi isst dein Schnittlauchbrot. |
-| `schnittlauchbrot_karte_1` | Leg ein Stück Schwarzbrot aufs Brett. |
-| `schnittlauchbrot_karte_2` | Streich Butter aufs Brot. |
-| `schnittlauchbrot_karte_3` | Schneidet den Schnittlauch zusammen klein. |
-| `schnittlauchbrot_karte_4` | Streu den Schnittlauch drauf. Mahlzeit! |
-| `gurkensalat_schritt_1` | Schäl die Gurke! |
-| `gurkensalat_schritt_2` | Hoble die Gurke in die Schüssel! |
-| `gurkensalat_schritt_3` | Gib den Sauerrahm dazu! |
-| `gurkensalat_schritt_4` | Rühr alles gut um! |
-| `gurkensalat_schritt_5` | Streu die Dille drüber! |
-| `gurkensalat_fertig` | Mahlzeit! Poldi isst deinen Gurkensalat. |
-| `gurkensalat_karte_1` | Schält die Gurke zusammen. |
-| `gurkensalat_karte_2` | Hobelt sie zusammen in dünne Scheiben. |
-| `gurkensalat_karte_3` | Gib Sauerrahm, Essig und etwas Salz dazu. |
-| `gurkensalat_karte_4` | Rühr alles gut um. |
-| `gurkensalat_karte_5` | Streu Dille drüber. Mahlzeit! |
 | `liptauer_schritt_1` | Gib den Topfen in die Schüssel! |
 | `liptauer_schritt_2` | Gib die Butter dazu! |
 | `liptauer_schritt_3` | Schneid das Gurkerl klein! |
@@ -232,7 +208,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `palatschinken_fertig` | Mahlzeit! Poldi isst deine Palatschinken. |
 | `palatschinken_karte_1` | Verrühr Mehl, Milch und etwas Salz. Gib zwei Eier und einen Dotter dazu. |
 | `palatschinken_karte_2` | Rühr den Teig glatt. Lass ihn eine halbe Stunde rasten. |
-| `palatschinken_karte_3` | Gießt etwas Teig in die heiße Butter. Dreht die Pfanne, bis er dünn ist. |
+| `palatschinken_karte_3` | Gießt etwas Teig in heiße Butter. Dreht die Pfanne. |
 | `palatschinken_karte_4` | Wendet sie zusammen und backt sie goldbraun. |
 | `palatschinken_karte_5` | Streich Marmelade drauf. |
 | `palatschinken_karte_6` | Roll sie ein. Staubzucker drauf. Mahlzeit! |
@@ -241,27 +217,23 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `frittatensuppe_schritt_3` | Schneid dünne Streifen! |
 | `frittatensuppe_schritt_4` | Gib die Frittaten in die Schüssel! |
 | `frittatensuppe_schritt_5` | Gieß die Suppe drüber! |
-| `frittatensuppe_schritt_6` | Streu den Schnittlauch drüber! |
 | `frittatensuppe_fertig` | Mahlzeit! Poldi isst deine Frittatensuppe. |
-| `frittatensuppe_karte_1` | Backt dünne Palatschinken. In den Teig kommt kein Zucker. |
+| `frittatensuppe_karte_1` | Backt dünne Palatschinken ohne Zucker. |
 | `frittatensuppe_karte_2` | Lass sie auskühlen und roll sie ein. |
 | `frittatensuppe_karte_3` | Schneidet dünne Streifen. Das sind die Frittaten. |
 | `frittatensuppe_karte_4` | Gib die Frittaten in eine Schüssel. |
-| `frittatensuppe_karte_5` | Gießt zusammen heiße Suppe drüber. |
-| `frittatensuppe_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
+| `frittatensuppe_karte_5` | Gießt heiße Suppe drüber. Mahlzeit! |
 | `griessnockerlsuppe_schritt_1` | Schlag das Ei auf! |
 | `griessnockerlsuppe_schritt_2` | Gib den Grieß dazu! |
 | `griessnockerlsuppe_schritt_3` | Rühr alles gut um! |
 | `griessnockerlsuppe_schritt_4` | Form die Nockerl! |
 | `griessnockerlsuppe_schritt_5` | Gib die Nockerl in die Suppe! |
-| `griessnockerlsuppe_schritt_6` | Streu den Schnittlauch drüber! |
 | `griessnockerlsuppe_fertig` | Mahlzeit! Poldi isst deine Grießnockerlsuppe. |
 | `griessnockerlsuppe_karte_1` | Rühr weiche Butter schaumig. Dann kommt das Ei dazu. |
 | `griessnockerlsuppe_karte_2` | Gib den Grieß und etwas Salz dazu. |
 | `griessnockerlsuppe_karte_3` | Rühr um. Lass den Teig eine Viertelstunde kühl rasten. |
 | `griessnockerlsuppe_karte_4` | Form mit zwei nassen Löffeln kleine Nockerl. |
-| `griessnockerlsuppe_karte_5` | Kocht sie vier Minuten in Suppe. Dann zehn Minuten zugedeckt ziehen lassen. |
-| `griessnockerlsuppe_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
+| `griessnockerlsuppe_karte_5` | Kocht sie vier Minuten. Lasst sie zehn Minuten ziehen. |
 | `kaiserschmarrn_schritt_1` | Schlag das Eiklar zu Schnee! |
 | `kaiserschmarrn_schritt_2` | Rühr den Schnee in den Teig! |
 | `kaiserschmarrn_schritt_3` | Gieß den Teig in die Pfanne! |
@@ -271,7 +243,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `kaiserschmarrn_fertig` | Mahlzeit! Poldi isst deinen Kaiserschmarrn. |
 | `kaiserschmarrn_karte_1` | Trenn die Eier. Schlag das Eiklar zu Schnee. |
 | `kaiserschmarrn_karte_2` | Misch Dotter, Mehl, Milch und Zucker. Rühr den Schnee dazu. |
-| `kaiserschmarrn_karte_3` | Gießt den Teig in die heiße Butter. Wer mag, streut Rosinen drauf. |
+| `kaiserschmarrn_karte_3` | Gießt den Teig in heiße Butter, gern mit Rosinen. |
 | `kaiserschmarrn_karte_4` | Wendet ihn zusammen und backt ihn goldbraun. |
 | `kaiserschmarrn_karte_5` | Reißt ihn mit zwei Gabeln in Stücke. |
 | `kaiserschmarrn_karte_6` | Streu Staubzucker drüber. Mahlzeit! |
@@ -296,7 +268,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `wiener_schnitzel_fertig` | Mahlzeit! Poldi isst dein Wiener Schnitzel. |
 | `wiener_schnitzel_karte_1` | Klopf das Kalbfleisch dünn. Salz es. |
 | `wiener_schnitzel_karte_2` | Zieh es zuerst durch Mehl, dann durch Ei, dann durch Brösel. |
-| `wiener_schnitzel_karte_3` | Backt es in viel heißem Butterschmalz goldbraun. Wendet es nur einmal. |
+| `wiener_schnitzel_karte_3` | Backt es in viel Butterschmalz. Wendet es nur einmal. |
 | `wiener_schnitzel_karte_4` | Lass es auf Küchenpapier abtropfen. Dazu passen Erdäpfel. |
 | `wiener_schnitzel_karte_5` | Tropf Zitrone drauf. Mahlzeit! |
 | `marillenknoedel_schritt_1` | Rühr den Topfenteig! |
@@ -345,9 +317,9 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `semmelknoedel_fertig` | Mahlzeit! Poldi isst deine Semmelknödel. |
 | `semmelknoedel_karte_1` | Schneidet Semmeln von gestern in kleine Würfel. |
 | `semmelknoedel_karte_2` | Verrühr Eier, Milch und Salz. Gieß die Eiermilch drüber. |
-| `semmelknoedel_karte_3` | Misch geröstete Zwiebel, Petersilie und Mehl dazu. Lass alles rasten. |
+| `semmelknoedel_karte_3` | Misch Zwiebel, Petersilie und Mehl dazu. Lass alles rasten. |
 | `semmelknoedel_karte_4` | Mach die Hände nass. Form runde Knödel. |
-| `semmelknoedel_karte_5` | Kocht sie zwölf Minuten in Salzwasser. Es soll nur leicht blubbern. |
+| `semmelknoedel_karte_5` | Kocht sie zwölf Minuten ganz sanft in Salzwasser. |
 | `semmelknoedel_karte_6` | Streu Petersilie drüber. Mahlzeit! |
 | `gulasch_schritt_1` | Schneid die Zwiebeln! |
 | `gulasch_schritt_2` | Rühr die Zwiebeln braun! |
@@ -358,9 +330,9 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `gulasch_fertig` | Mahlzeit! Poldi isst dein Gulasch. |
 | `gulasch_karte_1` | Schält viele Zwiebeln und schneidet sie fein. |
 | `gulasch_karte_2` | Röstet die Zwiebeln in Öl braun. Rührt immer um. |
-| `gulasch_karte_3` | Nehmt den Topf vom Herd. Rührt Paprika und etwas Essig ein. |
-| `gulasch_karte_4` | Gebt Rindfleisch, Paradeismark, Salz und Majoran dazu. |
-| `gulasch_karte_5` | Gießt Suppe drauf. Lasst alles zwei Stunden zugedeckt dünsten. |
+| `gulasch_karte_3` | Weg vom Herd! Rührt Paprika und Essig ein. |
+| `gulasch_karte_4` | Gebt Fleisch, Paradeismark und Majoran dazu. |
+| `gulasch_karte_5` | Suppe und Salz dazu. Zwei Stunden dünsten. |
 | `gulasch_karte_6` | Leg eine Semmel dazu. Mahlzeit! |
 | `mohnnudeln_schritt_1` | Knet den Erdäpfelteig! |
 | `mohnnudeln_schritt_2` | Teil die Teigrolle! |
@@ -408,9 +380,9 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `spaghetti_bolognese_schritt_5` | Gib das Sugo drauf! |
 | `spaghetti_bolognese_schritt_6` | Reib Parmesan drüber! |
 | `spaghetti_bolognese_fertig` | Mahlzeit! Poldi isst deine Spaghetti. |
-| `spaghetti_bolognese_karte_1` | Schält Karotten, Zwiebel und Sellerie. Schneidet alles klein. |
-| `spaghetti_bolognese_karte_2` | Röstet das Gemüse in Öl. Dann röstet das Faschierte mit. |
-| `spaghetti_bolognese_karte_3` | Gießt Paradeiser aus der Dose dazu. Dünstet das Sugo 30 Minuten. |
+| `spaghetti_bolognese_karte_1` | Schneidet Karotten, Zwiebel und Sellerie klein. |
+| `spaghetti_bolognese_karte_2` | Röstet das Gemüse in Öl, dann das Faschierte. |
+| `spaghetti_bolognese_karte_3` | Paradeiser dazu. Eine halbe Stunde dünsten. |
 | `spaghetti_bolognese_karte_4` | Kocht die Spaghetti in viel Salzwasser. |
 | `spaghetti_bolognese_karte_5` | Gib Spaghetti auf den Teller und Sugo drauf. |
 | `spaghetti_bolognese_karte_6` | Reib Parmesan drüber. Pass auf deine Finger auf! Mahlzeit! |
@@ -421,7 +393,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `lasagne_schritt_5` | Reib Parmesan drüber! |
 | `lasagne_schritt_6` | Schieb die Lasagne ins Rohr! |
 | `lasagne_fertig` | Mahlzeit! Poldi isst deine Lasagne. |
-| `lasagne_karte_1` | Schmelzt Butter und rührt Mehl ein. Rührt mit Milch, bis es dick ist. |
+| `lasagne_karte_1` | Rührt Butter, Mehl und Milch, bis es dick ist. |
 | `lasagne_karte_2` | Koch ein Sugo wie bei den Spaghetti. Streich etwas in die Form. |
 | `lasagne_karte_3` | Leg Nudelblätter drauf. Dann wieder Sugo, Sauce und Blätter. |
 | `lasagne_karte_4` | Oben sind Nudelblätter. Gieß die weiße Sauce drüber. |
@@ -432,7 +404,7 @@ Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recip
 
 ## 6. Neues Gericht
 
-Mit vorhandenen Gesten braucht es keinen Code: Bilder nach `art/` legen, `data/recipes/schnittlauchbrot.tres` in Godot
+Mit vorhandenen Gesten braucht es keinen Code: Bilder nach `art/` legen, `data/recipes/liptauer.tres` in Godot
 duplizieren und im Inspektor ändern. Wichtig ist eine eigene `id`. Das Gericht erscheint von selbst in der Küche.
 
 Vorhandene Gesten:

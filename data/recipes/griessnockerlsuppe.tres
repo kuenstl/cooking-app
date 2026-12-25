@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -23,11 +23,6 @@ image = "griess"
 script = ExtResource("3")
 text = "Suppe"
 image = "suppe"
-
-[sub_resource type="Resource" id="zutat_5"]
-script = ExtResource("3")
-text = "Schnittlauch"
-image = "schnittlauch"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
@@ -96,33 +91,18 @@ base_images = PackedStringArray("suppentopf")
 ingredient_image = "nockerl"
 result_image = "nockerl_im_topf"
 card_images = PackedStringArray("suppentopf", "nockerl_im_topf")
-card_text = "Kocht sie vier Minuten in Suppe. Dann zehn Minuten zugedeckt ziehen lassen."
+card_text = "Kocht sie vier Minuten. Lasst sie zehn Minuten ziehen."
 card_voice = "griessnockerlsuppe_karte_5"
-
-[sub_resource type="Resource" id="schritt_6"]
-script = ExtResource("2")
-gesture = "sprinkle"
-text = "Streu den Schnittlauch drüber!"
-voice = "griessnockerlsuppe_schritt_6"
-icon = "symbol_streuen"
-base_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel")
-ingredient_image = "schuessel_schnittlauch"
-tool_image = "schnittlauch_prise"
-piece_image = "schnittlauch_ringerl"
-result_image = "schnittlauch_in_schuessel"
-card_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel", "schnittlauch_in_schuessel")
-card_text = "Streu Schnittlauch drüber. Mahlzeit!"
-card_voice = "griessnockerlsuppe_karte_6"
 
 [resource]
 script = ExtResource("1")
 id = "griessnockerlsuppe"
 title = "Grießnockerlsuppe"
 order = 70
-dish_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel", "schnittlauch_in_schuessel")
+dish_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel")
 in_bowl = true
 sticker_image = "pickerl_griessnockerlsuppe"
 finish_text = "Mahlzeit! Poldi isst deine Grießnockerlsuppe."
 finish_voice = "griessnockerlsuppe_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])
