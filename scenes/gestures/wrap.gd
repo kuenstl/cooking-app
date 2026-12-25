@@ -17,8 +17,11 @@ var _view: Control
 var _dough: Texture2D
 var _on_top: FoodStack
 var _flaps: Control
-## 0.0 is open, 1.0 is closed.
+## 0.0 is open, 1.0 is closed. This is what counts.
 var _closed: PackedFloat32Array = []
+## The same as it looks right now. It runs behind while a flap closes or opens by itself.
+var _shown: PackedFloat32Array = []
+var _flap_tweens: Dictionary[int, Tween] = {}
 var _held: Dictionary[int, int] = {}
 var _radius := 0.0
 ## Where the dough really ends inside its picture.
@@ -31,6 +34,7 @@ func _build() -> void:
 	var used := Art.pixels(_dough, Vector2i(96, 96)).get_used_rect()
 	_edge = _radius * (used.size.x / 96.0 if used.has_area() else 1.0) * 0.98
 	_closed.resize(FLAPS)
+	_shown.resize(FLAPS)
 	_view = _add_canvas(_draw_middle)
 	_on_top = _add_food(step.base_images.slice(1), FOOD_RECT)
 	_flaps = _add_canvas(_draw_flaps)
@@ -61,7 +65,7 @@ func _draw_middle() -> void:
 ## The open flaps lie flat, the closed ones are mirrored at the fold.
 func _draw_flaps() -> void:
 	var order := range(FLAPS)
-	order.sort_custom(func(a: int, b: int) -> bool: return _closed[a] < _closed[b])
+	order.sort_custom(func(a: int, b: int) -> bool: return _shown[a] < _shown[b])
 	for i: int in order:
 		var out := Vector2.from_angle(_angle(i))
 		var side := out.orthogonal()
@@ -71,7 +75,7 @@ func _draw_flaps() -> void:
 		for k in range(8, -9, -1):
 			flat.append(out.rotated(-PI / FLAPS * k / 8.0) * _radius)
 		var folded: PackedVector2Array = []
-		var turn := lerpf(1.0, -1.0, _closed[i])
+		var turn := lerpf(1.0, -1.0, _shown[i])
 		for point in flat:
 			var along := point.dot(out)
 			folded.append(point + out * ((along - fold) * (turn - 1.0)))
@@ -92,9 +96,9 @@ func _draw_outline(index: int, turn: float) -> void:
 		var to := along * _edge
 		to += out * ((to.dot(out) - fold) * (turn - 1.0))
 		corners.append(from)
-		if _closed[index] > 0.0 or _closed[posmod(index + side, FLAPS)] > 0.0:
+		if _shown[index] > 0.0 or _shown[posmod(index + side, FLAPS)] > 0.0:
 			_draw_line(from, to)
-	if _closed[index] > 0.0:
+	if _shown[index] > 0.0:
 		_draw_line(corners[0], corners[1])
 
 
@@ -123,10 +127,14 @@ func _touch_move(finger: int, from: Vector2, to: Vector2) -> void:
 	if not _held.has(finger):
 		return
 	var index := _held[finger]
+	if _flap_tweens.has(index):
+		# Taken again while it was still falling open: go on from there.
+		_stop_flap(index)
+		_closed[index] = _shown[index]
 	var centre := FOOD_RECT.get_center()
 	var way := from.distance_to(centre) - to.distance_to(centre)
 	_closed[index] = clampf(_closed[index] + way / (_radius * 0.75), 0.0, 1.0)
-	_flaps.queue_redraw()
+	_show_flap(_closed[index], index)
 	if _closed[index] >= 1.0:
 		_held.erase(finger)
 		_flap_done()
@@ -138,16 +146,25 @@ func _touch_up(finger: int, _at: Vector2) -> void:
 	var index := _held[finger]
 	_held.erase(finger)
 	var closes := _closed[index] >= ENOUGH
+	_closed[index] = 1.0 if closes else 0.0
+	_stop_flap(index)
 	var tween := create_tween()
-	tween.tween_method(_show_flap.bind(index), _closed[index], 1.0 if closes else 0.0, 0.18)
-	# Counted when it really is closed. Before that, another flap could be the last one and miss this one.
+	tween.tween_method(_show_flap.bind(index), _shown[index], _closed[index], 0.18)
+	tween.tween_callback(_stop_flap.bind(index))
+	_flap_tweens[index] = tween
 	if closes:
-		tween.tween_callback(_flap_done)
+		_flap_done()
 
 
 func _show_flap(value: float, index: int) -> void:
-	_closed[index] = value
+	_shown[index] = value
 	_flaps.queue_redraw()
+
+
+func _stop_flap(index: int) -> void:
+	if _flap_tweens.has(index):
+		_flap_tweens[index].kill()
+		_flap_tweens.erase(index)
 
 
 ## The open flap that is closest to the finger.

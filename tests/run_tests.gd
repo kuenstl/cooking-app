@@ -538,15 +538,21 @@ func _test_new_gestures() -> void:
 	_check(wrapped[0] == 1, "wrapped up")
 	wrap.queue_free()
 
-	# The first flap is let go early and still closes by itself while the others are pulled shut.
-	var hasty := await _open_gesture("wrap", steps["wrap"])
-	var hasty_done := _count_completed(hasty)
-	_swipe([edges[0], food + (edges[0] - food) * 0.5])
-	for i in range(1, 5):
+	# The last two flaps with two fingers. The second one lets go while the first flap still falls shut.
+	wrap = await _open_gesture("wrap", steps["wrap"])
+	wrapped = _count_completed(wrap)
+	for i in 3:
 		_swipe([edges[i], food])
-	await _wait(2.0)
-	_check(hasty_done[0] == 1, "wrapping ends although the first flap closed by itself")
-	hasty.queue_free()
+	_touch(0, edges[3], true)
+	_touch(1, edges[4], true)
+	_drag(0, edges[3].lerp(food, 0.6))
+	_drag(1, edges[4].lerp(food, 0.6))
+	_touch(0, edges[3].lerp(food, 0.6), false)
+	await _wait(0.08)
+	_touch(1, edges[4].lerp(food, 0.6), false)
+	await _wait(1.6)
+	_check(wrapped[0] == 1, "wrapped up, although the last two flaps close one shortly after the other")
+	wrap.queue_free()
 
 	# Knead: pressing alone also works.
 	var knead := await _open_gesture("knead", steps["knead"])
