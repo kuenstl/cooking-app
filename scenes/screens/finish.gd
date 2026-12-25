@@ -3,6 +3,9 @@ extends Screen
 
 const BITES: PackedVector3Array = [Vector3(0.3, 0.08, 0.34), Vector3(0.7, 0.06, 0.36), Vector3(0.5, 0.42, 0.36)]
 
+## A new sticker opens the next dish, if there is one left.
+var _opens_dish := false
+
 @onready var _bear: TextureRect = %Baer
 @onready var _dish: FoodStack = %Dish
 @onready var _sticker: TextureRect = %Sticker
@@ -12,7 +15,10 @@ const BITES: PackedVector3Array = [Vector3(0.3, 0.08, 0.34), Vector3(0.7, 0.06, 
 
 func _ready() -> void:
 	# Saved first: the sticker is hers even if she leaves early.
+	var dishes := RecipeCatalog.load_all()
+	var open_before := RecipeCatalog.open_dishes(dishes).size()
 	SaveGame.add_sticker(recipe.id)
+	_opens_dish = RecipeCatalog.open_dishes(dishes).size() > open_before
 	%Home.pressed.connect(go.bind(&"kitchen"))
 	%Speaker.pressed.connect(func() -> void: Voice.say(recipe.finish_text, recipe.finish_voice))
 	_next.pressed.connect(go.bind(&"recipe_card", recipe))
@@ -77,8 +83,9 @@ func _hop() -> void:
 
 func _show_sticker() -> void:
 	Sfx.play("pickerl")
-	_text.text = Phrases.text("pickerl_bekommen")
-	Voice.say_phrase("pickerl_bekommen")
+	var phrase := "pickerl_und_rezept" if _opens_dish else "pickerl_bekommen"
+	_text.text = Phrases.text(phrase)
+	Voice.say_phrase(phrase)
 	_sticker.visible = true
 	_sticker.pivot_offset = _sticker.size / 2.0
 	_sticker.scale = Vector2(2.2, 2.2)

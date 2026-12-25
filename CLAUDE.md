@@ -42,9 +42,11 @@ The developer works on Ubuntu.
   `wrap`, `knead`, `bend`, `stretch`, `bake`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
 - The character is Poldi, a bear (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
-  pictures share their heights. One-line names go through `FitText`, because names get long. With more
-  than six dishes the shelf is swiped, and a dish cut off at the edge shows it. The cookbook
-  page does the same upwards with more than eight.
+  pictures share their heights. One-line names go through `FitText`, because names get long.
+- Nothing is ever cut off at an edge. Kitchen (6 dishes), cookbook (8) and recipe card (6 steps) have pages with arrows.
+- Dishes open one after the other: `RecipeCatalog.open_dishes` keeps three uncooked ones open, and every new sticker
+  opens the next. The next dish waits under a cover (`glocke`). A dish with a sticker is never covered again.
+- A dish starts with its raw ingredients. No dough or cut onion appears ready-made.
 - `FoodStack` draws layers on top of a base picture and clips them to its shape.
 
 ## Adding a dish

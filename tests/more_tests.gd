@@ -825,13 +825,14 @@ func _start_game() -> void:
 
 
 func _start_dish(recipe: Recipe) -> void:
-	await _click_button(_find_button(recipe.title))
+	await _click_dish(recipe)
 	await _wait_for_screen(&"cooking")
 	await _wait_for_step(0)
 	_check(_step() == 0 and is_zero_approx(_gesture().get("_value") as float), "%s: starts from the beginning" % recipe.id)
 
 
 func _play_dish(recipe: Recipe) -> void:
+	_open_dish(recipe)
 	await _start_game()
 	await _start_dish(recipe)
 	for i in recipe.steps.size():
@@ -852,6 +853,7 @@ func _check_kitchen(recipe: Recipe, how: String) -> void:
 
 ## Leaves after every step in another way, starts again, and cooks it to the end.
 func _test_quitting(recipe: Recipe) -> void:
+	_open_dish(recipe)
 	await _start_game()
 	var home := func() -> Button: return _game.get("current").get_node("%Home") as Button
 	for stop in recipe.steps.size():
@@ -913,6 +915,7 @@ func _test_quitting(recipe: Recipe) -> void:
 func _play_until_killed(recipe: Recipe) -> void:
 	SaveGame.path = "user://test_abbruch_%s.json" % recipe.id
 	SaveGame.add_sticker("frueher")
+	_open_dish(recipe)
 	await _start_game()
 	await _start_dish(recipe)
 	await _play_step(recipe.steps[0], 0)
@@ -938,23 +941,40 @@ func _test_layout() -> void:
 			await _shot_as("%s_%d_%s" % [recipe.id, i + 1, recipe.steps[i].gesture])
 			await _close_step()
 	await _start_game()
-	for state: String in ["kitchen", "cookbook_empty", "cookbook_full"]:
-		if state == "cookbook_full":
+	for state: String in ["kitchen", "cookbook_empty", "kitchen_half", "cookbook_half", "kitchen_full", "cookbook_full"]:
+		if state == "kitchen_half":
+			_open_dish(RecipeCatalog.load_all()[5])
+		elif state == "kitchen_full":
 			for recipe in RecipeCatalog.load_all():
 				SaveGame.add_sticker(recipe.id)
-		_game.call("show_screen", &"kitchen" if state == "kitchen" else &"cookbook")
+		_game.call("show_screen", &"kitchen" if state.begins_with("kitchen") else &"cookbook")
 		await _wait(1.0)
-		_check_targets(state)
-		_check_labels(state)
-		await _shot_as("bild_" + state)
+		await _check_pages(state)
 	for recipe in RecipeCatalog.load_all():
 		for screen: StringName in [&"finish", &"recipe_card"]:
 			_game.call("show_screen", screen, recipe)
 			await _wait(1.0)
-			_check_targets("%s %s" % [recipe.id, screen])
-			_check_labels("%s %s" % [recipe.id, screen])
-			await _shot_as("bild_%s_%s" % [recipe.id, screen])
+			await _check_pages("%s_%s" % [recipe.id, screen])
 	_game.queue_free()
+
+
+## Kitchen, cookbook and recipe card can have several pages.
+func _check_pages(name_of: String) -> void:
+	var screen := _game.get("current") as Control
+	var back := screen.get_node_or_null("%Back") as Button
+	var forward := screen.get_node_or_null("%Forward") as Button
+	while back != null and back.visible:
+		back.pressed.emit()
+	for page in 5:
+		await _wait(0.2)
+		var page_name := "%s_%d" % [name_of, page + 1]
+		_check_targets(page_name)
+		_check_labels(page_name)
+		await _shot_as("bild_" + page_name)
+		if forward == null or not forward.visible:
+			return
+		forward.pressed.emit()
+	_check(false, name_of + ": the pages end")
 
 
 func _shot_as(shot_name: String) -> void:

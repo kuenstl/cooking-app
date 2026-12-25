@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -31,33 +31,72 @@ image = "vanille"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
-gesture = "knead"
-text = "Knet den Teig!"
+gesture = "tap_place"
+text = "Gib das Mehl in die Schüssel!"
 voice = "vanillekipferl_schritt_1"
-icon = "symbol_kneten"
-ingredient_image = "muerbteig_broeselig"
-result_image = "muerbteig"
-card_images = PackedStringArray("muerbteig")
-card_text = "Knet Mehl, Butter, Nüsse und Zucker zu einem Teig."
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "mehl"
+result_image = "mehl_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+card_text = "Gib Mehl und Zucker in eine Schüssel."
 card_voice = "vanillekipferl_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
 script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib die Butter dazu!"
+voice = "vanillekipferl_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+ingredient_image = "butterstueck"
+result_image = "butter_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel", "butter_in_schuessel")
+card_text = "Gib kalte Butter in kleinen Stücken dazu."
+card_voice = "vanillekipferl_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib die Nüsse dazu!"
+voice = "vanillekipferl_schritt_3"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel", "butter_in_schuessel")
+ingredient_image = "nuesse"
+result_image = "nuesse_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel", "butter_in_schuessel", "nuesse_in_schuessel")
+card_text = "Gib geriebene Nüsse dazu."
+card_voice = "vanillekipferl_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet den Teig!"
+voice = "vanillekipferl_schritt_4"
+icon = "symbol_kneten"
+ingredient_image = "muerbteig_broeselig"
+result_image = "muerbteig"
+card_images = PackedStringArray("muerbteig")
+card_text = "Knet alles zu einem Teig. Lass ihn kalt rasten."
+card_voice = "vanillekipferl_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
 gesture = "bend"
 text = "Bieg die Kipferl!"
-voice = "vanillekipferl_schritt_2"
+voice = "vanillekipferl_schritt_5"
 icon = "symbol_biegen"
 amount = 3
 ingredient_image = "teigrolle"
 card_images = PackedStringArray("kipferl_teig")
 card_text = "Roll kleine Stücke und bieg sie zu Kipferln."
-card_voice = "vanillekipferl_karte_2"
+card_voice = "vanillekipferl_karte_5"
 
-[sub_resource type="Resource" id="schritt_3"]
+[sub_resource type="Resource" id="schritt_6"]
 script = ExtResource("2")
 gesture = "drag_into"
 text = "Leg die Kipferl aufs Blech!"
-voice = "vanillekipferl_schritt_3"
+voice = "vanillekipferl_schritt_6"
 icon = "symbol_ziehen"
 amount = 4
 sound = "plumps"
@@ -66,13 +105,13 @@ ingredient_image = "kipferl_teig"
 result_image = "kipferl_am_blech"
 card_images = PackedStringArray("blech", "kipferl_am_blech")
 card_text = "Leg sie auf ein Blech mit Backpapier."
-card_voice = "vanillekipferl_karte_3"
+card_voice = "vanillekipferl_karte_6"
 
-[sub_resource type="Resource" id="schritt_4"]
+[sub_resource type="Resource" id="schritt_7"]
 script = ExtResource("2")
 gesture = "bake"
 text = "Schieb das Blech ins Rohr!"
-voice = "vanillekipferl_schritt_4"
+voice = "vanillekipferl_schritt_7"
 icon = "symbol_backen"
 needs_adult = true
 base_images = PackedStringArray("rohr_offen", "rohr_zu")
@@ -80,13 +119,13 @@ ingredient_image = "kipferl_blech_roh"
 result_image = "kipferl_blech_fertig"
 card_images = PackedStringArray("kipferl_blech_fertig")
 card_text = "Backt sie bei 175 Grad etwa zwölf Minuten."
-card_voice = "vanillekipferl_karte_4"
+card_voice = "vanillekipferl_karte_7"
 
-[sub_resource type="Resource" id="schritt_5"]
+[sub_resource type="Resource" id="schritt_8"]
 script = ExtResource("2")
 gesture = "sprinkle"
 text = "Streu Vanillezucker drüber!"
-voice = "vanillekipferl_schritt_5"
+voice = "vanillekipferl_schritt_8"
 icon = "symbol_streuen"
 base_images = PackedStringArray("teller", "kipferl_am_teller")
 ingredient_image = "schuessel_zucker"
@@ -95,7 +134,7 @@ piece_image = "zuckerstaub"
 result_image = "zucker_am_teller"
 card_images = PackedStringArray("teller", "kipferl_am_teller", "zucker_am_teller")
 card_text = "Streu Vanillezucker drüber, solange sie warm sind."
-card_voice = "vanillekipferl_karte_5"
+card_voice = "vanillekipferl_karte_8"
 
 [resource]
 script = ExtResource("1")
@@ -108,4 +147,4 @@ sticker_image = "pickerl_vanillekipferl"
 finish_text = "Mahlzeit! Poldi isst deine Vanillekipferl."
 finish_voice = "vanillekipferl_fertig"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8")])

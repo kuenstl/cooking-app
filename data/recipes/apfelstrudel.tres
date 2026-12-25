@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -31,22 +31,61 @@ image = "schuessel_zucker"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Mehl in die Schüssel!"
+voice = "apfelstrudel_schritt_1"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "mehl"
+result_image = "mehl_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+card_text = "Gib Mehl und etwas Salz in eine Schüssel."
+card_voice = "apfelstrudel_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß Öl und Wasser dazu!"
+voice = "apfelstrudel_schritt_2"
+icon = "symbol_giessen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+ingredient_image = "oel"
+piece_image = "tropfen"
+result_image = "oel_wasser_in_schuessel"
+card_images = PackedStringArray("schuessel", "oel_wasser_in_schuessel")
+card_text = "Gieß Öl und lauwarmes Wasser dazu."
+card_voice = "apfelstrudel_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet den Teig!"
+voice = "apfelstrudel_schritt_3"
+icon = "symbol_kneten"
+ingredient_image = "strudelteig_broeselig"
+result_image = "strudelteig_kugel"
+card_images = PackedStringArray("strudelteig_kugel")
+card_text = "Knet den Teig glatt und lass ihn rasten."
+card_voice = "apfelstrudel_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
 gesture = "stretch"
 text = "Zieh den Teig ganz dünn!"
-voice = "apfelstrudel_schritt_1"
+voice = "apfelstrudel_schritt_4"
 icon = "symbol_ausziehen"
 base_images = PackedStringArray("strudeltuch")
 ingredient_image = "strudelteig_dick"
 result_image = "strudelteig_duenn"
 card_images = PackedStringArray("strudeltuch", "strudelteig_duenn")
 card_text = "Zieh den Strudelteig auf einem Tuch ganz dünn."
-card_voice = "apfelstrudel_karte_1"
+card_voice = "apfelstrudel_karte_4"
 
-[sub_resource type="Resource" id="schritt_2"]
+[sub_resource type="Resource" id="schritt_5"]
 script = ExtResource("2")
 gesture = "cut_swipe"
 text = "Schneid die Äpfel!"
-voice = "apfelstrudel_schritt_2"
+voice = "apfelstrudel_schritt_5"
 icon = "symbol_schneiden"
 needs_adult = true
 ingredient_image = "aepfel_geschaelt"
@@ -54,13 +93,13 @@ tool_image = "messer"
 result_image = "aepfel_geschnitten"
 card_images = PackedStringArray("aepfel_geschnitten")
 card_text = "Schält die Äpfel und schneidet sie dünn."
-card_voice = "apfelstrudel_karte_2"
+card_voice = "apfelstrudel_karte_5"
 
-[sub_resource type="Resource" id="schritt_3"]
+[sub_resource type="Resource" id="schritt_6"]
 script = ExtResource("2")
 gesture = "sprinkle"
 text = "Streu die Äpfel auf den Teig!"
-voice = "apfelstrudel_schritt_3"
+voice = "apfelstrudel_schritt_6"
 icon = "symbol_streuen"
 base_images = PackedStringArray("strudeltuch", "strudelteig_duenn")
 ingredient_image = "schuessel_aepfel"
@@ -69,26 +108,26 @@ piece_image = "apfelstueck"
 result_image = "apfelfuelle"
 card_images = PackedStringArray("strudeltuch", "strudelteig_duenn", "apfelfuelle")
 card_text = "Misch Äpfel, Zimt, Zucker, Rosinen und Brösel. Streu sie drauf."
-card_voice = "apfelstrudel_karte_3"
+card_voice = "apfelstrudel_karte_6"
 
-[sub_resource type="Resource" id="schritt_4"]
+[sub_resource type="Resource" id="schritt_7"]
 script = ExtResource("2")
 gesture = "roll"
 text = "Roll den Strudel ein!"
-voice = "apfelstrudel_schritt_4"
+voice = "apfelstrudel_schritt_7"
 icon = "symbol_rollen"
 base_images = PackedStringArray("strudelteig_duenn", "apfelfuelle")
 piece_image = "strudel_hoch"
 result_image = "strudel_roh"
 card_images = PackedStringArray("strudel_roh")
 card_text = "Heb das Tuch und roll den Strudel ein."
-card_voice = "apfelstrudel_karte_4"
+card_voice = "apfelstrudel_karte_7"
 
-[sub_resource type="Resource" id="schritt_5"]
+[sub_resource type="Resource" id="schritt_8"]
 script = ExtResource("2")
 gesture = "bake"
 text = "Schieb den Strudel ins Rohr!"
-voice = "apfelstrudel_schritt_5"
+voice = "apfelstrudel_schritt_8"
 icon = "symbol_backen"
 needs_adult = true
 base_images = PackedStringArray("rohr_offen", "rohr_zu")
@@ -96,13 +135,13 @@ ingredient_image = "strudel_blech_roh"
 result_image = "strudel_blech_fertig"
 card_images = PackedStringArray("strudel_blech_fertig")
 card_text = "Bestreicht ihn mit Butter und backt ihn goldbraun."
-card_voice = "apfelstrudel_karte_5"
+card_voice = "apfelstrudel_karte_8"
 
-[sub_resource type="Resource" id="schritt_6"]
+[sub_resource type="Resource" id="schritt_9"]
 script = ExtResource("2")
 gesture = "sprinkle"
 text = "Streu Staubzucker drüber!"
-voice = "apfelstrudel_schritt_6"
+voice = "apfelstrudel_schritt_9"
 icon = "symbol_streuen"
 base_images = PackedStringArray("teller", "strudel_am_teller")
 ingredient_image = "schuessel_zucker"
@@ -111,7 +150,7 @@ piece_image = "zuckerstaub"
 result_image = "zucker_am_teller"
 card_images = PackedStringArray("teller", "strudel_am_teller", "zucker_am_teller")
 card_text = "Streu Staubzucker drüber. Mahlzeit!"
-card_voice = "apfelstrudel_karte_6"
+card_voice = "apfelstrudel_karte_9"
 
 [resource]
 script = ExtResource("1")
@@ -124,4 +163,4 @@ sticker_image = "pickerl_apfelstrudel"
 finish_text = "Mahlzeit! Poldi isst deinen Apfelstrudel."
 finish_voice = "apfelstrudel_fertig"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9")])
