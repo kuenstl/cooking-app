@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Erdäpfel"
+image = "erdapfel"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Suppe"
+image = "suppe"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Essig"
+image = "essig"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Öl"
+image = "oel"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Schnittlauch"
+image = "schnittlauch"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Gib die Erdäpfel in den Topf!"
+voice = "erdaepfelsalat_schritt_1"
+icon = "symbol_ziehen"
+needs_adult = true
+amount = 4
+base_images = PackedStringArray("topf")
+ingredient_image = "erdapfel"
+result_image = "erdaepfel_im_topf"
+card_images = PackedStringArray("topf", "erdaepfel_im_topf")
+card_text = "Kocht die Erdäpfel zusammen weich."
+card_voice = "erdaepfelsalat_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "peel"
+text = "Schäl den Erdapfel!"
+voice = "erdaepfelsalat_schritt_2"
+icon = "symbol_schaelen"
+needs_adult = true
+ingredient_image = "erdapfel"
+result_image = "erdapfel_geschaelt"
+piece_image = "erdapfelschale"
+card_images = PackedStringArray("erdapfel_geschaelt")
+card_text = "Lasst sie auskühlen und schält sie."
+card_voice = "erdaepfelsalat_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid den Erdapfel in Scheiben!"
+voice = "erdaepfelsalat_schritt_3"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "erdapfel_geschaelt"
+tool_image = "messer"
+result_image = "erdapfel_scheiben"
+card_images = PackedStringArray("erdapfel_scheiben")
+card_text = "Schneidet sie zusammen in Scheiben."
+card_voice = "erdaepfelsalat_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die Marinade drüber!"
+voice = "erdaepfelsalat_schritt_4"
+icon = "symbol_giessen"
+base_images = PackedStringArray("schuessel", "erdaepfel_in_schuessel")
+ingredient_image = "krug"
+piece_image = "tropfen"
+result_image = "marinade_in_schuessel"
+card_images = PackedStringArray("schuessel", "erdaepfel_in_schuessel", "marinade_in_schuessel")
+card_text = "Gieß warme Suppe, Essig, Öl und Salz drüber."
+card_voice = "erdaepfelsalat_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr alles vorsichtig um!"
+voice = "erdaepfelsalat_schritt_5"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "erdaepfel_in_schuessel", "marinade_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "erdaepfelsalat_in_schuessel"
+card_images = PackedStringArray("schuessel", "erdaepfelsalat_in_schuessel")
+card_text = "Rühr alles vorsichtig um."
+card_voice = "erdaepfelsalat_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu den Schnittlauch drüber!"
+voice = "erdaepfelsalat_schritt_6"
+icon = "symbol_streuen"
+base_images = PackedStringArray("schuessel", "erdaepfelsalat_in_schuessel")
+ingredient_image = "schuessel_schnittlauch"
+tool_image = "schnittlauch_prise"
+piece_image = "schnittlauch_ringerl"
+result_image = "schnittlauch_in_schuessel"
+card_images = PackedStringArray("schuessel", "erdaepfelsalat_in_schuessel", "schnittlauch_in_schuessel")
+card_text = "Streu Schnittlauch drüber. Mahlzeit!"
+card_voice = "erdaepfelsalat_karte_6"
+
+[resource]
+script = ExtResource("1")
+id = "erdaepfelsalat"
+title = "Erdäpfelsalat"
+order = 40
+dish_images = PackedStringArray("schuessel", "erdaepfelsalat_in_schuessel", "schnittlauch_in_schuessel")
+in_bowl = true
+sticker_image = "pickerl_erdaepfelsalat"
+finish_text = "Mahlzeit! Poldi isst deinen Erdäpfelsalat."
+finish_voice = "erdaepfelsalat_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

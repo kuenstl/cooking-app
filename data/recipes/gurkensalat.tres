@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Gurke"
+image = "gurke"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Sauerrahm"
+image = "rahm"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Essig"
+image = "essig"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Dille"
+image = "schuessel_dille"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "peel"
+text = "Schäl die Gurke!"
+voice = "gurkensalat_schritt_1"
+icon = "symbol_schaelen"
+needs_adult = true
+ingredient_image = "gurke"
+result_image = "gurke_geschaelt"
+piece_image = "gurkenschale"
+card_images = PackedStringArray("gurke_geschaelt")
+card_text = "Schält die Gurke zusammen."
+card_voice = "gurkensalat_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "grate"
+text = "Hoble die Gurke in die Schüssel!"
+voice = "gurkensalat_schritt_2"
+icon = "symbol_hobeln"
+needs_adult = true
+base_images = PackedStringArray("schuessel")
+ingredient_image = "gurke_stueck"
+tool_image = "hobel"
+piece_image = "gurkenscheibe"
+result_image = "gurken_in_schuessel"
+card_images = PackedStringArray("schuessel", "gurken_in_schuessel")
+card_text = "Hobelt sie zusammen in dünne Scheiben."
+card_voice = "gurkensalat_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib den Sauerrahm dazu!"
+voice = "gurkensalat_schritt_3"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "gurken_in_schuessel")
+ingredient_image = "rahm"
+result_image = "rahm_in_schuessel"
+card_images = PackedStringArray("schuessel", "gurken_in_schuessel", "rahm_in_schuessel")
+card_text = "Gib Sauerrahm, Essig und etwas Salz dazu."
+card_voice = "gurkensalat_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr alles gut um!"
+voice = "gurkensalat_schritt_4"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "gurken_in_schuessel", "rahm_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "gurkensalat_in_schuessel"
+card_images = PackedStringArray("schuessel", "gurkensalat_in_schuessel")
+card_text = "Rühr alles gut um."
+card_voice = "gurkensalat_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu die Dille drüber!"
+voice = "gurkensalat_schritt_5"
+icon = "symbol_streuen"
+base_images = PackedStringArray("schuessel", "gurkensalat_in_schuessel")
+ingredient_image = "schuessel_dille"
+tool_image = "dille_prise"
+piece_image = "dille_zweigerl"
+result_image = "dille_in_schuessel"
+card_images = PackedStringArray("schuessel", "gurkensalat_in_schuessel", "dille_in_schuessel")
+card_text = "Streu Dille drüber. Mahlzeit!"
+card_voice = "gurkensalat_karte_5"
+
+[resource]
+script = ExtResource("1")
+id = "gurkensalat"
+title = "Gurkensalat"
+order = 20
+dish_images = PackedStringArray("schuessel", "gurkensalat_in_schuessel", "dille_in_schuessel")
+in_bowl = true
+sticker_image = "pickerl_gurkensalat"
+finish_text = "Mahlzeit! Poldi isst deinen Gurkensalat."
+finish_voice = "gurkensalat_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])
