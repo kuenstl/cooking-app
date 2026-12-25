@@ -98,6 +98,12 @@ func _test_voice_choice() -> void:
 	Voice.say("Test", "gibt_es_nicht")
 	_check(Voice.last_source != Voice.Source.FILE, "missing voice file does not crash")
 	Voice.stop()
+	# The website has no threads, so the orders have to be done at once.
+	Voice.set("_has_threads", false)
+	Voice.set("_job_look", true)
+	Voice.call("_order_speech", "")
+	_check(not Voice.get("_job_speak") and not Voice.get("_job_look"), "speech also works without threads")
+	Voice.set("_has_threads", OS.has_feature("threads"))
 
 
 ## Only a part of the file fits on it.
