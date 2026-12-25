@@ -52,6 +52,7 @@ voice = "erdaepfelsalat_schritt_2"
 icon = "symbol_schaelen"
 needs_adult = true
 ingredient_image = "erdapfel"
+tool_image = "schaeler"
 result_image = "erdapfel_geschaelt"
 piece_image = "erdapfelschale"
 card_images = PackedStringArray("erdapfel_geschaelt")

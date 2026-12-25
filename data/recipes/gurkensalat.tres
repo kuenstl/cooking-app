@@ -32,6 +32,7 @@ voice = "gurkensalat_schritt_1"
 icon = "symbol_schaelen"
 needs_adult = true
 ingredient_image = "gurke"
+tool_image = "schaeler"
 result_image = "gurke_geschaelt"
 piece_image = "gurkenschale"
 card_images = PackedStringArray("gurke_geschaelt")
