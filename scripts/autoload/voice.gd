@@ -3,7 +3,6 @@ extends Node
 
 enum Source { NONE, FILE, TTS }
 
-const FOLDER := "res://audio/voice/"
 const EXTENSIONS: PackedStringArray = ["ogg", "mp3", "wav"]
 ## The speech engine of the tablet starts in the background, so it may need a few tries.
 const LOOKUP_ATTEMPTS := 5
@@ -11,6 +10,8 @@ const LOOKUP_PAUSE := 1.5
 
 ## How the last text was read. Used by the tests.
 var last_source := Source.NONE
+## The tests look into an empty folder to play without any voice.
+var folder := "res://audio/voice/"
 
 var _player: AudioStreamPlayer
 var _retry: Timer
@@ -91,7 +92,7 @@ func _find_file(file_name: String) -> AudioStream:
 	if file_name.is_empty():
 		return null
 	for extension in EXTENSIONS:
-		var path := "%s%s.%s" % [FOLDER, file_name, extension]
+		var path := "%s%s.%s" % [folder, file_name, extension]
 		if ResourceLoader.exists(path):
 			return ResourceLoader.load(path) as AudioStream
 	return null

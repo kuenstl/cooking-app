@@ -38,6 +38,7 @@ func _ready() -> void:
 		_test_voice_choice()
 		_test_save()
 		_test_recipes()
+		await _test_opening()
 		await _test_foreign_pictures()
 		await _test_gestures()
 	for recipe in RecipeCatalog.load_all():
@@ -47,7 +48,17 @@ func _ready() -> void:
 	if _print_texts:
 		print("\n".join(_texts.keys()))
 	print("%s: %d checks, %d failed" % [_part if not _part.is_empty() else "all", _checks, _failures])
+	await _fall_silent()
 	get_tree().quit(1 if _failures > 0 else 0)
+
+
+## Ends the sentence that is being read. The audio thread needs a moment to let go of it, otherwise Godot reports it
+## as still in use.
+func _fall_silent() -> void:
+	Voice.stop()
+	for i in 3:
+		OS.delay_msec(60)
+		await get_tree().process_frame
 
 
 func _check(condition: bool, what: String) -> void:
@@ -127,6 +138,55 @@ func _test_recipes() -> void:
 			pictures.append_array(step.card_images)
 		for picture in pictures:
 			_check(picture.is_empty() or ResourceLoader.exists("res://art/%s.png" % picture), "picture exists: " + picture)
+
+
+## Every sticker opens the next dish. Nothing that was earned is ever covered again.
+func _test_opening() -> void:
+	var all := RecipeCatalog.load_all()
+	var start := RecipeCatalog.open_dishes(all)
+	_check(start == all.slice(0, RecipeCatalog.OPEN_UNCOOKED), "at the start the first dishes are open")
+	SaveGame.add_sticker(all[0].id)
+	_check(RecipeCatalog.open_dishes(all) == all.slice(0, RecipeCatalog.OPEN_UNCOOKED + 1), "a sticker opens the next dish")
+	SaveGame.add_sticker(all[0].id)
+	_check(RecipeCatalog.open_dishes(all).size() == RecipeCatalog.OPEN_UNCOOKED + 1, "the same dish again opens nothing")
+	SaveGame.add_sticker(all[-1].id)
+	_check(RecipeCatalog.open_dishes(all).has(all[-1]), "an earlier sticker keeps its dish open")
+	for cooked in all.size() + 1:
+		_remove_save()
+		SaveGame.load_progress()
+		for i in cooked:
+			SaveGame.add_sticker(all[i].id)
+		var open := RecipeCatalog.open_dishes(all)
+		_check(open.size() == mini(cooked + RecipeCatalog.OPEN_UNCOOKED, all.size()), "%d cooked: the right number is open" % cooked)
+		var game := GAME.instantiate() as Control
+		add_child(game)
+		await get_tree().process_frame
+		var kitchen := game.get("current") as Control
+		var back := kitchen.get_node("%Back") as Button
+		var forward := kitchen.get_node("%Forward") as Button
+		while back.visible:
+			back.pressed.emit()
+		var titles: Array[String] = []
+		var places := 0
+		while true:
+			var shown := kitchen.get_node("%Dishes").get_children()
+			_check(shown.size() >= 1 and shown.size() <= 6, "%d cooked: no page is empty or too full" % cooked)
+			places += shown.size()
+			for place in shown:
+				for label: Label in place.find_children("*", "Label", true, false):
+					titles.append(label.text)
+			if not forward.visible:
+				break
+			forward.pressed.emit()
+		var wanted: Array[String] = []
+		for dish in open:
+			wanted.append(dish.title)
+		_check(titles == wanted, "%d cooked: every open dish is on a page" % cooked)
+		_check(places == open.size() + (1 if open.size() < all.size() else 0), "%d cooked: one cover for the next dish" % cooked)
+		game.queue_free()
+		await get_tree().process_frame
+	_remove_save()
+	SaveGame.load_progress()
 
 
 ## Scanned drawings have other sizes and proportions, or may be missing.
@@ -552,14 +612,22 @@ func _swipe(points: PackedVector2Array) -> void:
 
 # --- The whole game with the mouse ---
 
+## Earlier dishes are cooked, as in a real game, so that this one is no longer under its cover.
+func _open_dish(recipe: Recipe) -> void:
+	for other in RecipeCatalog.load_all():
+		if other.order < recipe.order:
+			SaveGame.add_sticker(other.id)
+
+
 func _test_play_through(recipe: Recipe) -> void:
+	_open_dish(recipe)
 	_game = GAME.instantiate() as Control
 	add_child(_game)
 	await _wait(0.6)
 	_origin = (_game.get("current").get_node("%Stage") as Control).global_position
 	_check_screen("kitchen")
 	await _shot("0_kueche")
-	await _click_button(_find_button(recipe.title))
+	await _click_dish(recipe)
 	await _wait_for_screen(&"cooking")
 	for i in recipe.steps.size():
 		await _wait_for_step(i)
@@ -583,18 +651,38 @@ func _test_play_through(recipe: Recipe) -> void:
 	await _click_button(next)
 	await _wait_for_screen(&"recipe_card")
 	await _shot("8_rezeptkarte")
-	_check_screen("recipe_card")
+	await _check_all_steps(recipe)
 	await _click_button(_game.get("current").get_node("%Cookbook") as Button)
 	await _wait_for_screen(&"cookbook")
 	await _shot("9_kochbuch")
 	_check_screen("cookbook")
-	var page := _game.get("current").get_node("%PageScroll") as ScrollContainer
-	_check(page.get_global_rect().grow(1.0).encloses(_find_button(recipe.title).get_global_rect()), "the new sticker is in view")
+	_check(_find_button(recipe.title) != null, "the new sticker is in view")
 	_game.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
 	_check(SaveGame.has_sticker(recipe.id), "sticker survives a restart")
 	_game.queue_free()
+
+
+## Every step is on one page of the recipe card.
+func _check_all_steps(recipe: Recipe) -> void:
+	var card := _game.get("current") as Control
+	var forward := card.get_node("%Forward") as Button
+	var numbers: Array[String] = []
+	for page in 5:
+		_check_screen("recipe_card")
+		for label: Label in card.get_node("%Steps").find_children("*", "Label", true, false):
+			if label.text.trim_suffix(".").is_valid_int():
+				numbers.append(label.text)
+		if not forward.visible:
+			break
+		await _click_button(forward)
+		await _wait(0.2)
+		await _shot("8_rezeptkarte_%d" % (page + 2))
+	var wanted: Array[String] = []
+	for i in recipe.steps.size():
+		wanted.append("%d." % (i + 1))
+	_check(numbers == wanted, "the recipe card shows every step once: %s" % [numbers])
 
 
 ## Plays one step the way a child would. Takes a picture in the middle.
@@ -863,39 +951,23 @@ func _click(at: Vector2) -> void:
 	await _mouse_up()
 
 
+## Turns the pages of the kitchen from the first one until the dish is there.
+func _click_dish(recipe: Recipe) -> void:
+	var kitchen := _game.get("current") as Control
+	for way: String in ["%Back", "%Forward"]:
+		for i in 5:
+			var turn := kitchen.get_node(way) as Button
+			if _find_button(recipe.title) != null or not turn.visible:
+				break
+			await _click_button(turn)
+			await _wait(0.2)
+	await _click_button(_find_button(recipe.title))
+
+
 func _click_button(button: Button) -> void:
 	_check(button != null, "button exists")
 	if button != null:
-		await _swipe_into_view(button)
 		await _click(button.get_global_rect().get_center() - _origin)
-
-
-## Swipes until the dish is in view. The first swipe is a fast flick that may go too far,
-## the next ones are slow and go wherever the dish is, as a child would do it.
-func _swipe_into_view(button: Button) -> void:
-	var scroll := button.get_parent().get_parent() as ScrollContainer
-	if scroll == null:
-		return
-	var view := scroll.get_global_rect()
-	# The kitchen shelf goes sideways, the cookbook page up and down.
-	var sideways := scroll.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED
-	for i in 6:
-		if view.grow(5.0).encloses(button.get_global_rect()):
-			return
-		var middle := view.get_center() - _origin
-		var name_before := _game.get("current_name") as StringName
-		var way := (button.get_global_rect().get_center() - view.get_center()).limit_length(500.0) / 2.0
-		way = Vector2(way.x, 0) if sideways else Vector2(0, way.y)
-		await _mouse_down(middle + way)
-		await _path_free([middle - way])
-		if i > 0:
-			# Holding still before letting go stops the swing.
-			await _wait(0.2)
-		await _mouse_up()
-		await _wait(0.6)
-		_check(_game.get("current_name") as StringName == name_before, "swiping does not open a dish")
-		await _shot("0_gewischt_" + name_before)
-	_check(view.grow(5.0).encloses(button.get_global_rect()), "the dish can be reached by swiping")
 
 
 func _path_free(points: PackedVector2Array) -> void:
@@ -933,12 +1005,7 @@ func _check_screen(screen: String) -> void:
 	for button in _buttons():
 		var smallest := minf(button.size.x, button.size.y)
 		_check(smallest >= MIN_TOUCH, "%s: %s is large enough (%d px)" % [screen, button.name, smallest])
-		if button.get_parent() is GridContainer:
-			# The rest can be reached by swiping.
-			var view := button.get_parent().get_parent() as ScrollContainer
-			_check(button.size.y <= view.size.y and button.size.x <= view.size.x, "%s: tile fits into the view" % screen)
-		else:
-			_check(area.encloses(button.get_global_rect()), "%s: %s is on the screen" % [screen, button.name])
+		_check(area.encloses(button.get_global_rect()), "%s: %s is on the screen" % [screen, button.name])
 
 
 func _shot(shot_name: String) -> void:
