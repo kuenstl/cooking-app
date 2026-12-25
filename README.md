@@ -31,7 +31,7 @@ spd-say -l de "Servus!"      # Hörprobe
 
 Die Stimme klingt blechern. Am Tablet klingt sie besser, am schönsten sind eigene Aufnahmen (Punkt 5).
 
-**Automatische Prüfung** (spielt jedes Gericht einmal ganz durch, dauert etwa eine halbe Minute):
+**Automatische Prüfung** (prüft Dateien und jede Geste und spielt jedes Gericht durch, dauert etwa eine Minute):
 
 ```bash
 tests/run_all.sh /pfad/zu/godot
@@ -306,6 +306,22 @@ Vorhandene Gesten:
 | `coat` | panieren: der Reihe nach durch die Teller in `base_images` ziehen, `stage_images` zeigt das Schnitzel nach jedem Teller |
 
 Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
+
+## 7. Automatisch getestet und veröffentlicht
+
+Nach jedem Push auf `main` testet GitHub das Spiel (**Actions > Testen und veröffentlichen**). Nur wenn alles besteht:
+
+- **Browser:** https://kuenstl.github.io/cooking-app/
+- **APK fürs Tablet:** im Lauf ganz unten unter **Artifacts** die Datei `kueche-apk` laden und entpacken.
+- **Bilder von jedem Schritt und Protokolle:** daneben in `tests-und-bilder`, auch wenn ein Test durchfällt.
+
+**Repo, Website und Artifacts sind öffentlich.** Deshalb stoppt `tests/check_private.sh`, sobald eine Aufnahme in `audio/voice/`
+liegt oder ein Bild oder Geräusch neu oder geändert ist. Neue Dateien zuerst selbst anschauen, dann erlauben mit
+`tests/check_private.sh --allow`. Im GitHub-Secret `PRIVATE_WORDS` können Wörter stehen (eines pro Zeile, etwa ein Name),
+die nirgends vorkommen dürfen.
+
+Alle APKs sind mit demselben Schlüssel aus dem GitHub-Secret `ANDROID_DEBUG_KEYSTORE` signiert. Mit einem anderen Schlüssel müsste
+die App deinstalliert werden, und die Pickerl wären weg.
 
 ## Lizenz der Schrift
 

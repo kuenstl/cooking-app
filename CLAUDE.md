@@ -51,8 +51,11 @@ The developer works on Ubuntu.
 1. Add the pictures to `art/`.
 2. Copy a file in `data/recipes/` and edit it. Give it a new `id`.
 3. Only if a gesture is missing: add `scenes/gestures/<name>.gd` and `.tscn` extending `GestureBase`.
-4. A new gesture also needs a case in `_play_step` in `tests/run_tests.gd`.
-5. Add the texts and pictures to the tables in `README.md`, then run the tests.
+4. A new gesture also needs a case in `_play_step` in `tests/run_tests.gd`, and in `NEEDS`, `_do_right`, `_do_sloppy` and
+   `_do_wrong` in `tests/more_tests.gd`.
+5. New pictures and sounds block publishing until the developer has looked at them: `tests/check_private.sh --allow`.
+   Never run this for scanned drawings or recordings without asking, because repo and website are public.
+6. Add the texts and pictures to the tables in `README.md`, then run the tests.
 
 Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe,
 Kaiserschmarrn, Kasnocken, Wiener Schnitzel.
@@ -65,8 +68,12 @@ Planned later, each with 1-2 new gestures. **Do not build one until asked:** Mar
 ```bash
 godot --headless --import                                 # import, shows script errors
 tests/run_all.sh /path/to/godot                           # all checks, a full play-through, and the exported pack
+godot --headless --fixed-fps 60 res://tests/more_tests.tscn -- --part=touch:liptauer   # one part, see more_tests.gd
 godot --headless --export-debug "Android" build/kueche.apk
+godot --headless --export-release "Web" build/web/index.html
 ```
+`.github/workflows/build.yml` tests every push to `main`, then publishes the web build and builds the signed APK.
+Never weaken a test to make it pass.
 
 ## Android and export traps
 - Godot adds INTERNET by itself for one-click deploy with "Remote Debug". Install the exported APK with
