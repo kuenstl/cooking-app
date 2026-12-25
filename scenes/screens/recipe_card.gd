@@ -1,8 +1,8 @@
 extends Screen
 ## Picture recipe for making the dish for real, together with a parent. Every step can be tapped to hear it.
 
-const TALL_SIZE := Vector2(445, 570)
-const WIDE_SIZE := Vector2(605, 284)
+const TALL_SIZE := Vector2(445, 770)
+const WIDE_SIZE := Vector2(605, 376)
 ## Up to four steps stand side by side, more steps go into two rows.
 const MAX_TALL := 4
 
@@ -18,9 +18,15 @@ func _ready() -> void:
 		%Ingredients.add_child(_make_ingredient(ingredient))
 	var count := recipe.steps.size()
 	var tall := count <= MAX_TALL
-	%Steps.columns = count if tall else maxi(3, ceili(count / 2.0))
+	var in_a_row := count if tall else maxi(3, ceili(count / 2.0))
+	var row: HBoxContainer
 	for i in count:
-		%Steps.add_child(_make_step(i + 1, recipe.steps[i], tall))
+		if i % in_a_row == 0:
+			row = HBoxContainer.new()
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			row.add_theme_constant_override("separation", 18)
+			%Steps.add_child(row)
+		row.add_child(_make_step(i + 1, recipe.steps[i], tall))
 	Voice.say_phrase("karte_einleitung")
 
 
@@ -28,10 +34,10 @@ func _make_ingredient(ingredient: RecipeIngredient) -> Control:
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var picture := FoodStack.new()
-	picture.custom_minimum_size = Vector2(200, 120)
+	picture.custom_minimum_size = Vector2(200, 130)
 	box.add_child(picture)
 	picture.set_pictures([ingredient.image])
-	box.add_child(_make_label(ingredient.text, 36))
+	box.add_child(_make_label(ingredient.text, 38))
 	return box
 
 
@@ -43,39 +49,39 @@ func _make_step(number: int, step: RecipeStep, tall: bool) -> BigButton:
 	tile.custom_minimum_size = tile_size
 	tile.mouse_filter = Control.MOUSE_FILTER_PASS
 	tile.pressed.connect(Voice.say.bind(words, step.card_voice))
-	var counter := _make_label("%d." % number, 56 if tall else 46)
+	var counter := _make_label("%d." % number, 64 if tall else 56)
 	counter.position = Vector2(30, 14) if tall else Vector2(24, 8)
 	tile.add_child(counter)
 	# Tall tiles: picture above the text. Wide tiles: picture beside the text.
 	var picture := FoodStack.new()
-	picture.position = Vector2(35, 125) if tall else Vector2(24, 78)
-	picture.size = Vector2(tile_size.x - 70, 235) if tall else Vector2(220, 185)
+	picture.position = Vector2(30, 140) if tall else Vector2(26, 104)
+	picture.size = Vector2(tile_size.x - 60, 310) if tall else Vector2(236, 236)
 	tile.add_child(picture)
 	picture.set_pictures(step.card_images)
-	var label := _make_label(words, 38 if tall else 33)
+	var label := _make_label(words, 46 if tall else 41)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_constant_override("line_spacing", -6 if tall else -12)
-	label.position = Vector2(20, 365) if tall else Vector2(254, 92 if step.needs_adult else 20)
-	label.size = Vector2(tile_size.x - 40, 190) if tall else Vector2(tile_size.x - 274, 180 if step.needs_adult else 245)
+	label.add_theme_constant_override("line_spacing", -8 if tall else -14)
+	label.position = Vector2(20, 470) if tall else Vector2(268, 112 if step.needs_adult else 30)
+	label.size = Vector2(tile_size.x - 40, 270) if tall else Vector2(tile_size.x - 286, 236 if step.needs_adult else 318)
 	tile.add_child(label)
 	if step.needs_adult:
 		var line := _make_adult_line()
-		line.position = Vector2(tile_size.x - 335, 12)
+		line.position = Vector2(tile_size.x - 365, 16)
 		tile.add_child(line)
 	return tile
 
 
 func _make_adult_line() -> Control:
 	var line := HBoxContainer.new()
-	line.size = Vector2(310, 80)
+	line.size = Vector2(340, 88)
 	line.alignment = BoxContainer.ALIGNMENT_END
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var picture := FoodStack.new()
-	picture.custom_minimum_size = Vector2(80, 80)
+	picture.custom_minimum_size = Vector2(88, 88)
 	line.add_child(picture)
 	picture.set_pictures(["symbol_erwachsene"])
-	var words := _make_label(Phrases.text("mit_erwachsenen").replace(" ", "\n"), 32)
-	words.add_theme_constant_override("line_spacing", -20)
+	var words := _make_label(Phrases.text("mit_erwachsenen").replace(" ", "\n"), 36)
+	words.add_theme_constant_override("line_spacing", -23)
 	line.add_child(words)
 	return line
 

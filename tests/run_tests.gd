@@ -246,6 +246,7 @@ func _test_gestures() -> void:
 	sprinkle.queue_free()
 
 	await _test_new_gestures()
+	_test_long_names()
 
 	# Stuck: the hand appears by itself, a touch hides it, and it comes back even after wrong touches.
 	var stuck := await _open_gesture("cut_swipe", recipe.steps[2])
@@ -260,6 +261,19 @@ func _test_gestures() -> void:
 	_check(stuck.is_hint_visible(), "the hand comes back")
 	stuck.queue_free()
 	await get_tree().process_frame
+
+
+func _test_long_names() -> void:
+	var label := Label.new()
+	add_child(label)
+	for words: String in ["Liptauer", "Grießnockerlsuppe", "Marillenknödel"]:
+		label.text = words
+		FitText.apply(label, 46, 360.0)
+		_check(label.get_minimum_size().x <= 360.0, "long name fits: " + words)
+	label.text = "Liptauer"
+	FitText.apply(label, 46, 360.0)
+	_check(label.get_theme_font_size("font_size") == 46, "a short name keeps its size")
+	label.queue_free()
 
 
 func _test_new_gestures() -> void:
