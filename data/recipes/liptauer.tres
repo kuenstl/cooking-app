@@ -7,26 +7,31 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Topfen"
+amount = "250 g"
 image = "topfen"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Butter"
+amount = "100 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Gurkerl"
+amount = "2"
 image = "gurkerl"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Paprika"
+amount = "1 Löffel"
 image = "paprikapulver"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Brot"
+amount = "4 Scheiben"
 image = "brot"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -120,5 +125,6 @@ in_bowl = false
 sticker_image = "pickerl_liptauer"
 finish_text = "Mahlzeit! Resi isst dein Liptauerbrot."
 finish_voice = "liptauer_fertig"
+makes = "für 4"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

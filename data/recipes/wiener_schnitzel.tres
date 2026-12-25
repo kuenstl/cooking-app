@@ -7,26 +7,31 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Fleisch"
+amount = "600 g"
 image = "schnitzel_dick"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "100 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
-text = "Ei"
+text = "Eier"
+amount = "2"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Brösel"
+amount = "150 g"
 image = "teller_broesel"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Zitrone"
+amount = "1"
 image = "zitrone"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -66,7 +71,7 @@ base_images = PackedStringArray("pfanne", "schmalz_in_pfanne")
 ingredient_image = "schnitzel_hell_in_pfanne"
 result_image = "schnitzel_in_pfanne"
 card_images = PackedStringArray("pfanne", "schmalz_in_pfanne", "schnitzel_in_pfanne")
-card_text = "Backt es in viel heißem Butterschmalz goldbraun."
+card_text = "Backt es in viel Butterschmalz. Wendet es nur einmal."
 card_voice = "wiener_schnitzel_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -79,7 +84,7 @@ base_images = PackedStringArray("teller")
 ingredient_image = "schnitzel_fertig"
 result_image = "schnitzel_am_teller"
 card_images = PackedStringArray("teller", "schnitzel_am_teller")
-card_text = "Lass es abtropfen. Dazu passen Erdäpfel."
+card_text = "Lass es auf Küchenpapier abtropfen. Dazu passen Erdäpfel."
 card_voice = "wiener_schnitzel_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]
@@ -106,5 +111,6 @@ in_bowl = true
 sticker_image = "pickerl_wiener_schnitzel"
 finish_text = "Mahlzeit! Resi isst dein Wiener Schnitzel."
 finish_voice = "wiener_schnitzel_fertig"
+makes = "für 4"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])

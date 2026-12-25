@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -7,27 +7,26 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Butter"
+amount = "55 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Ei"
+amount = "1"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Grieß"
+amount = "110 g"
 image = "griess"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Suppe"
+amount = "1 l"
 image = "suppe"
-
-[sub_resource type="Resource" id="zutat_5"]
-script = ExtResource("3")
-text = "Schnittlauch"
-image = "schnittlauch"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
@@ -80,7 +79,7 @@ base_images = PackedStringArray("schuessel", "butter_in_schuessel", "ei_in_schue
 tool_image = "kochloeffel"
 result_image = "griessmasse_in_schuessel"
 card_images = PackedStringArray("schuessel", "griessmasse_in_schuessel")
-card_text = "Rühr um und lass den Teig rasten."
+card_text = "Rühr um. Lass den Teig eine Viertelstunde kühl rasten."
 card_voice = "griessnockerlsuppe_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]
@@ -94,7 +93,7 @@ ingredient_image = "nockerl_teig"
 tool_image = "loeffel"
 result_image = "nockerl"
 card_images = PackedStringArray("nockerl")
-card_text = "Form mit zwei Löffeln kleine Nockerl."
+card_text = "Form mit zwei nassen Löffeln kleine Nockerl."
 card_voice = "griessnockerlsuppe_karte_5"
 
 [sub_resource type="Resource" id="schritt_6"]
@@ -109,33 +108,19 @@ base_images = PackedStringArray("suppentopf")
 ingredient_image = "nockerl"
 result_image = "nockerl_im_topf"
 card_images = PackedStringArray("suppentopf", "nockerl_im_topf")
-card_text = "Lasst sie in heißer Suppe ziehen, bis sie weich sind."
+card_text = "Kocht sie vier Minuten. Lasst sie zehn Minuten ziehen."
 card_voice = "griessnockerlsuppe_karte_6"
-
-[sub_resource type="Resource" id="schritt_7"]
-script = ExtResource("2")
-gesture = "sprinkle"
-text = "Streu den Schnittlauch drüber!"
-voice = "griessnockerlsuppe_schritt_7"
-icon = "symbol_streuen"
-base_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel")
-ingredient_image = "schuessel_schnittlauch"
-tool_image = "schnittlauch_prise"
-piece_image = "schnittlauch_ringerl"
-result_image = "schnittlauch_in_schuessel"
-card_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel", "schnittlauch_in_schuessel")
-card_text = "Streu Schnittlauch drüber. Mahlzeit!"
-card_voice = "griessnockerlsuppe_karte_7"
 
 [resource]
 script = ExtResource("1")
 id = "griessnockerlsuppe"
 title = "Grießnockerlsuppe"
 order = 70
-dish_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel", "schnittlauch_in_schuessel")
+dish_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel")
 in_bowl = true
 sticker_image = "pickerl_griessnockerlsuppe"
 finish_text = "Mahlzeit! Resi isst deine Grießnockerlsuppe."
 finish_voice = "griessnockerlsuppe_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7")])
+makes = "für 4"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

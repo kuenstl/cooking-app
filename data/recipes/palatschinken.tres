@@ -7,26 +7,31 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "140 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Milch"
+amount = "¼ l"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Eier"
+amount = "3"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Butter"
+amount = "40 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Marmelade"
+amount = "8 Löffel"
 image = "marmelade"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -68,7 +73,7 @@ ingredient_image = "ei"
 piece_image = "dotter"
 result_image = "eier_in_schuessel"
 card_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in_schuessel")
-card_text = "Schlag die Eier auf und gib sie dazu."
+card_text = "Gib zwei Eier und einen Dotter dazu."
 card_voice = "palatschinken_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -81,7 +86,7 @@ base_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in
 tool_image = "kochloeffel"
 result_image = "teig_in_schuessel"
 card_images = PackedStringArray("schuessel", "teig_in_schuessel")
-card_text = "Rühr den Teig glatt."
+card_text = "Rühr den Teig glatt. Lass ihn eine halbe Stunde rasten."
 card_voice = "palatschinken_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]
@@ -96,7 +101,7 @@ ingredient_image = "krug_teig"
 piece_image = "teigtropfen"
 result_image = "palatschinke_hell"
 card_images = PackedStringArray("pfanne", "palatschinke_hell")
-card_text = "Gießt etwas Teig in die heiße Pfanne mit Butter."
+card_text = "Gießt etwas Teig in heiße Butter. Dreht die Pfanne."
 card_voice = "palatschinken_karte_5"
 
 [sub_resource type="Resource" id="schritt_6"]
@@ -149,5 +154,6 @@ in_bowl = true
 sticker_image = "pickerl_palatschinken"
 finish_text = "Mahlzeit! Resi isst deine Palatschinken."
 finish_voice = "palatschinken_fertig"
+makes = "für 8 Stück"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8")])

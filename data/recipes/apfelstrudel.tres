@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=18 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -7,27 +7,38 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "250 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Öl"
+amount = "3 Löffel"
 image = "oel"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Äpfel"
+amount = "1 kg"
 image = "apfel"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Zimt"
+amount = "1 Prise"
 image = "zimt"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Zucker"
+amount = "80 g"
 image = "schuessel_zucker"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Butter"
+amount = "50 g"
+image = "butterstueck"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
@@ -53,7 +64,7 @@ ingredient_image = "oel"
 piece_image = "tropfen"
 result_image = "oel_wasser_in_schuessel"
 card_images = PackedStringArray("schuessel", "oel_wasser_in_schuessel")
-card_text = "Gieß Öl und lauwarmes Wasser dazu."
+card_text = "Gieß Öl und 125 ml lauwarmes Wasser dazu."
 card_voice = "apfelstrudel_karte_2"
 
 [sub_resource type="Resource" id="schritt_3"]
@@ -162,5 +173,6 @@ in_bowl = true
 sticker_image = "pickerl_apfelstrudel"
 finish_text = "Mahlzeit! Resi isst deinen Apfelstrudel."
 finish_voice = "apfelstrudel_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+makes = "für 1 Strudel"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9")])

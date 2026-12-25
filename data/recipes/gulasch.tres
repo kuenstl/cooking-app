@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Rindfleisch"
+amount = "1 kg"
+image = "fleischwuerfel"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Zwiebeln"
+amount = "700 g"
+image = "zwiebel"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Paprika"
+amount = "2 Löffel"
+image = "paprikapulver"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Öl"
+amount = "5 Löffel"
+image = "oel"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Suppe"
+amount = "1 l"
+image = "suppe"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Semmeln"
+amount = "5"
+image = "semmel"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid die Zwiebeln!"
+voice = "gulasch_schritt_1"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "zwiebeln_geschaelt"
+tool_image = "messer"
+result_image = "zwiebeln_geschnitten"
+card_images = PackedStringArray("zwiebeln_geschnitten")
+card_text = "Schält viele Zwiebeln und schneidet sie fein."
+card_voice = "gulasch_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr die Zwiebeln braun!"
+voice = "gulasch_schritt_2"
+icon = "symbol_ruehren"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "zwiebel_hell_im_topf")
+tool_image = "kochloeffel"
+result_image = "zwiebel_braun_im_topf"
+card_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf")
+card_text = "Röstet die Zwiebeln in Öl braun. Rührt immer um."
+card_voice = "gulasch_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu den Paprika drüber!"
+voice = "gulasch_schritt_3"
+icon = "symbol_streuen"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf")
+ingredient_image = "paprikapulver"
+tool_image = "paprika_prise"
+piece_image = "paprika_stauberl"
+result_image = "paprika_in_schuessel"
+card_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "paprika_in_schuessel")
+card_text = "Weg vom Herd! Rührt Paprika und Essig ein."
+card_voice = "gulasch_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Gib das Fleisch dazu!"
+voice = "gulasch_schritt_4"
+icon = "symbol_ziehen"
+amount = 4
+sound = "brutzeln"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "paprika_in_schuessel")
+ingredient_image = "fleischwuerfel"
+result_image = "fleisch_im_topf"
+card_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "fleisch_im_topf")
+card_text = "Gebt Fleisch, Paradeismark und Majoran dazu."
+card_voice = "gulasch_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die Suppe drüber!"
+voice = "gulasch_schritt_5"
+icon = "symbol_giessen"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "zwiebel_braun_im_topf", "paprika_in_schuessel", "fleisch_im_topf")
+ingredient_image = "krug_suppe"
+piece_image = "suppentropfen"
+result_image = "gulasch_im_topf"
+card_images = PackedStringArray("topf_leer", "gulasch_im_topf")
+card_text = "Suppe und Salz dazu. Zwei Stunden dünsten."
+card_voice = "gulasch_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Leg eine Semmel dazu!"
+voice = "gulasch_schritt_6"
+icon = "symbol_tippen"
+base_images = PackedStringArray("teller", "gulasch_am_teller")
+ingredient_image = "semmel"
+result_image = "semmel_am_teller"
+card_images = PackedStringArray("teller", "gulasch_am_teller", "semmel_am_teller")
+card_text = "Leg eine Semmel dazu. Mahlzeit!"
+card_voice = "gulasch_karte_6"
+
+[resource]
+script = ExtResource("1")
+id = "gulasch"
+title = "Gulasch"
+order = 150
+dish_images = PackedStringArray("teller", "gulasch_am_teller", "semmel_am_teller")
+in_bowl = true
+sticker_image = "pickerl_gulasch"
+finish_text = "Mahlzeit! Resi isst dein Gulasch."
+finish_voice = "gulasch_fertig"
+makes = "für 5"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

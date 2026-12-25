@@ -1,11 +1,13 @@
 # Meine kleine Küche
 
-Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte österreichische Gerichte mit Fingergesten.
+Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte Gerichte aus Österreich und
+ein paar aus Italien, die bei uns genauso auf den Tisch kommen, mit Fingergesten.
 Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 
-Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat,
+Diese Gerichte sind fertig: **Liptauer, Erdäpfelsalat,
 Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel,
-Marillenknödel, Vanillekipferl** und **Apfelstrudel**. Gegessen wird mit Bärin Resi.
+Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch, Mohnnudeln, Stephaniebraten,
+Blechpizza, Spaghetti Bolognese, Lasagne** und **Striezel**. Gegessen wird mit Bärin Resi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -97,24 +99,20 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 
 | Datei | Was es ist | Gut zu wissen |
 |---|---|---|
-| `brot` | Brotscheibe | Ihre Form bestimmt, wo Butter hinkommt |
-| `butter`, `schnittlauch_gestreut` | Belag | Liegt genau auf dem Brot. Bitte gleiche Bildgröße wie `brot`, mit durchsichtigem Rand |
+| `brot` | Brotscheibe | Ihre Form bestimmt, wo der Liptauer hinkommt |
 | `schnittlauch` | ganzer Bund | Quer liegend |
-| `schnittlauch_geschnitten` | geschnittener Bund | Gleiche Bildgröße wie `schnittlauch`, überall gleichmäßig verteilt |
 | `schuessel_schnittlauch`, `schnittlauch_prise`, `schnittlauch_ringerl` | Schüssel, Prise, ein Ringerl | |
 | `messer`, `buttermesser` | Messer | Spitze nach oben |
 | `brett` | Schneidbrett | Quer |
-| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone`, `marille`, `nuesse`, `vanille`, `apfel`, `zimt` | Zutaten | |
+| `butterstueck`, `topfen`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone`, `marille`, `nuesse`, `vanille`, `apfel`, `zimt`, `semmel`, `petersilie`, `mohn`, `germ`, `paradeiser`, `karotte`, `parmesan`, `faschiertes_teller`, `sugo_schuessel` | Zutaten | |
 | `schuessel`, `topf`, `suppentopf`, `teller` | Schüssel, Töpfe, Teller | Genau von oben gezeichnet |
 | `..._in_schuessel`, `..._im_topf`, `palatschinken_am_teller` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
-| `gurke`, `erdapfel` | ganz, mit Schale | Quer liegend |
-| `gurke_geschaelt`, `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
+| `erdapfel` | ganz, mit Schale | Quer liegend |
+| `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
 | `gurkerl`, `gurkerl_geschnitten` | Essiggurkerl ganz und geschnitten | Beide in gleicher Bildgröße |
-| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `milchtropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl`, `apfelstueck` | kleine Teile, die fallen | |
-| `gurke_stueck`, `hobel` | halbe Gurke, Gurkenhobel | Hochkant |
+| `erdapfelschale`, `tropfen`, `milchtropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl`, `apfelstueck` | kleine Teile, die fallen | |
 | `liptauer` | Aufstrich auf dem Brot | Gleiche Bildgröße wie `brot` |
 | `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
-| `schuessel_dille`, `dille_prise`, `dille_zweigerl` | Schüssel, Prise, ein Zweigerl | |
 | `kochloeffel` | Kochlöffel | Löffel nach oben |
 | `schaeler` | Sparschäler | Klinge nach oben |
 | `regal` | Regal in der Küche | Quer. Die Gerichte stehen auf der Oberkante, die Schilder hängen vorne drauf |
@@ -126,10 +124,10 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `rolle_hoch`, `palatschinke_rolle`, `palatschinke_rolle_marmelade` | gerollte Palatschinke | `rolle_hoch` hochkant, die anderen quer |
 | `frittaten_geschnitten`, `frittaten` | geschnittene Rolle, ein Häufchen Frittaten | `frittaten_geschnitten` in gleicher Bildgröße wie `palatschinke_rolle` |
 | `schmarrn_hell`, `schmarrn_ganz`, `schmarrn_stuecke` | Schmarrn hell, gebacken, zerrissen | Gleiche Bildgröße wie `pfanne`, in der Mitte |
-| `nocken_in_pfanne`, `zwiebel_hell_in_pfanne`, `zwiebel_in_pfanne`, `schmalz_in_pfanne`, `schnitzel_hell_in_pfanne`, `schnitzel_in_pfanne`, `kaese_auf_nocken`, `zwiebel_auf_nocken` | Was in der Pfanne liegt | Gleiche Bildgröße wie `pfanne` |
+| `nocken_in_pfanne`, `zwiebel_hell_in_pfanne`, `zwiebel_in_pfanne`, `schmalz_in_pfanne`, `schnitzel_hell_in_pfanne`, `schnitzel_in_pfanne`, `nudeln_hell_in_pfanne`, `nudeln_mohn_in_pfanne`, `kaese_auf_nocken`, `zwiebel_auf_nocken` | Was in der Pfanne liegt | Gleiche Bildgröße wie `pfanne` |
 | `schnitzel_dick`, `schnitzel_roh`, `schnitzel_mehl`, `schnitzel_ei`, `schnitzel_paniert`, `schnitzel_fertig` | Schnitzel vom Fleisch bis zum fertigen Schnitzel | Alle in gleicher Bildgröße |
 | `teller_mehl`, `teller_ei`, `teller_broesel` | drei Teller zum Panieren | Alle in gleicher Bildgröße |
-| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft, Knödel, Kipferl, Strudel | Gleiche Bildgröße wie `teller` |
+| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft, Knödel, Kipferl, Strudel, Petersilie, Gulasch, Semmel, Nudeln, Braten, Saft, Spaghetti, Sugo, Parmesan, Striezel | Gleiche Bildgröße wie `teller` |
 | `nockenteig`, `nockenhobel`, `reibe` | Teigkugel, Hobel für Nocken, Käsereibe | Hobel und Reibe hochkant |
 | `teigfleck`, `marille_auf_teig`, `knoedel_roh` | runder Teig, Marille darauf, rohes Knödel | `teigfleck` und `marille_auf_teig` in gleicher Bildgröße, quadratisch |
 | `broesel_in_pfanne`, `knoedel_hell_in_pfanne`, `knoedel_in_pfanne` | Brösel und Knödel in der Pfanne | Gleiche Bildgröße wie `pfanne` |
@@ -144,7 +142,26 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
 | `loeffel` | Löffel | Löffel nach oben |
 | `baer_froh`, `baer_offen`, `baer_kaut` | Bärin Resi | Drei Bilder in gleicher Größe, damit nichts hüpft |
-| `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
+| `semmeln`, `zwiebeln_geschaelt`, `karotten`, `erdaepfelrolle`, `braten_gebraten` | Was geschnitten wird | Quer liegend |
+| `semmeln_geschnitten`, `zwiebeln_geschnitten`, `karotten_geschnitten`, `erdaepfelrolle_geschnitten`, `braten_geschnitten` | das Gleiche geschnitten | Gleiche Bildgröße wie das ganze Stück |
+| `topf_leer` | leerer Topf | Gleiche Bildgröße wie `topf` |
+| `semmelmasse_patzen`, `semmelknoedel_geformt`, `mohnnudel_stueck`, `mohnnudel_geformt` | Teigstück und was daraus geformt wird | Alle in gleicher Bildgröße |
+| `semmelknoedel_roh`, `mohnnudel_roh`, `fleischwuerfel`, `ei_geschaelt`, `salami`, `spaghetti_roh`, `lasagneblatt` | Stücke, die sie hineinzieht | Quadratisch |
+| `erdaepfelteig_broeselig`, `erdaepfelteig`, `faschiertes_broeselig`, `faschiertes`, `germteig_broeselig`, `germteig` | Teig vor und nach dem Kneten | Jedes Paar mit gleicher Bildgröße und gleichem Umriss |
+| `faschiertes_fladen`, `gurkerl_auf_fladen`, `eier_auf_fladen`, `braten_roh` | flaches Fleisch, Gurkerl und Eier darauf, eingewickelter Braten | Die ersten drei quadratisch und in gleicher Bildgröße |
+| `pizzateig_dick`, `pizzateig_am_blech`, `sosse_auf_pizza`, `kaese_auf_pizza`, `salami_auf_pizza`, `pizza_am_blech` | Pizza Schicht für Schicht, zuletzt gebacken | Gleiche Bildgröße wie `blech`. `pizzateig_dick` verdeckt `pizzateig_am_blech` ganz |
+| `pizza_blech_roh`, `pizza_blech_fertig`, `braten_blech_roh`, `braten_blech_fertig` | volles Backblech | Gleiche Bildgröße wie `blech` |
+| `auflaufform`, `..._in_form`, `lasagne_form_roh`, `lasagne_form_fertig` | Form und was darin liegt | Alle in gleicher Bildgröße |
+| `krug_paradeiser`, `paradeistropfen` | Krug mit Paradeisern, ein Tropfen | Ausguss nach rechts |
+| `schuessel_petersilie`, `petersilie_prise`, `petersilie_blatt` | Schüssel, Prise, ein Blatterl | |
+| `striezelteig_broeselig`, `striezelteig` | feiner Germteig vor und nach dem Kneten | Gleiche Bildgröße, gleicher Umriss |
+| `strang_stueck`, `strang_geformt` | Teigstück und was daraus gerollt wird | Beide in gleicher Bildgröße |
+| `strang` | langer Teigstrang | Quer und gerade, das Spiel flicht ihn selbst |
+| `striezel_roh` | geflochtener Striezel | Quer |
+| `striezel_am_blech`, `hagelzucker_am_blech`, `striezel_blech_roh`, `striezel_blech_fertig` | Striezel, Hagelzucker darauf, volles Backblech | Gleiche Bildgröße wie `blech` |
+| `schuessel_hagelzucker`, `hagelzucker_prise`, `hagelzucker_korn` | Schüssel, Prise, ein Korn | |
+| `hand`, `teigkarte` | Hand zum Formen, Karte zum Teilen vom Teig | Finger und Kante nach oben |
+| `flagge_salzburg`, `flagge_tirol`, `flagge_vorarlberg` | Fahnen auf der Rezeptkarte der Kasnocken | Landesfarben mit einem einfachen Wappen || `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
 | `hintergrund_kueche`, `hintergrund_tisch` | Hintergründe | 1920x1200, ohne Durchsichtigkeit |
 | `symbol_...`, `funkeln`, `app_symbol...` | Knöpfe, Stern, App-Symbol | Bei `symbol_hand` zeigt der Finger nach oben |
 
@@ -164,7 +181,7 @@ AZURE_SPEECH_ID=<Ressourcen-ID> AZURE_SPEECH_REGION=swedencentral python3 tools/
 ```
 
 **Lieber selbst sprechen?** Die Datei von Ingrid löschen und eine Aufnahme mit demselben Namen hineinlegen (`.ogg`, `.mp3` oder
-`.wav`), auch nur für einzelne Sätze. Handyaufnahmen (`.m4a`) vorher umwandeln: `ffmpeg -i aufnahme.m4a schnittlauchbrot_schritt_1.ogg`
+`.wav`), auch nur für einzelne Sätze. Handyaufnahmen (`.m4a`) vorher umwandeln: `ffmpeg -i aufnahme.m4a liptauer_schritt_1.ogg`
 Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur die Dateien von Ingrid durch.
 
 | Dateiname | Text |
@@ -176,26 +193,6 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `karte_einleitung` | So machst du es in echt. Hol dir einen Erwachsenen dazu! |
 | `kochbuch_offen` | Das ist dein Kochbuch! |
 | `mit_erwachsenen` | Mit Erwachsenen |
-| `schnittlauchbrot_schritt_1` | Leg das Brot aufs Brett! |
-| `schnittlauchbrot_schritt_2` | Streich die Butter aufs Brot! |
-| `schnittlauchbrot_schritt_3` | Schneid den Schnittlauch klein! |
-| `schnittlauchbrot_schritt_4` | Streu den Schnittlauch aufs Brot! |
-| `schnittlauchbrot_fertig` | Mahlzeit! Resi isst dein Schnittlauchbrot. |
-| `schnittlauchbrot_karte_1` | Leg ein Stück Schwarzbrot aufs Brett. |
-| `schnittlauchbrot_karte_2` | Streich Butter aufs Brot. |
-| `schnittlauchbrot_karte_3` | Schneidet den Schnittlauch zusammen klein. |
-| `schnittlauchbrot_karte_4` | Streu den Schnittlauch drauf. Mahlzeit! |
-| `gurkensalat_schritt_1` | Schäl die Gurke! |
-| `gurkensalat_schritt_2` | Hoble die Gurke in die Schüssel! |
-| `gurkensalat_schritt_3` | Gib den Sauerrahm dazu! |
-| `gurkensalat_schritt_4` | Rühr alles gut um! |
-| `gurkensalat_schritt_5` | Streu die Dille drüber! |
-| `gurkensalat_fertig` | Mahlzeit! Resi isst deinen Gurkensalat. |
-| `gurkensalat_karte_1` | Schält die Gurke zusammen. |
-| `gurkensalat_karte_2` | Hobelt sie zusammen in dünne Scheiben. |
-| `gurkensalat_karte_3` | Gib Sauerrahm, Essig und etwas Salz dazu. |
-| `gurkensalat_karte_4` | Rühr alles gut um. |
-| `gurkensalat_karte_5` | Streu Dille drüber. Mahlzeit! |
 | `liptauer_schritt_1` | Gib den Topfen in die Schüssel! |
 | `liptauer_schritt_2` | Gib die Butter dazu! |
 | `liptauer_schritt_3` | Schneid das Gurkerl klein! |
@@ -233,9 +230,9 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `palatschinken_fertig` | Mahlzeit! Resi isst deine Palatschinken. |
 | `palatschinken_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `palatschinken_karte_2` | Gieß die Milch dazu. |
-| `palatschinken_karte_3` | Schlag die Eier auf und gib sie dazu. |
-| `palatschinken_karte_4` | Rühr den Teig glatt. |
-| `palatschinken_karte_5` | Gießt etwas Teig in die heiße Pfanne mit Butter. |
+| `palatschinken_karte_3` | Gib zwei Eier und einen Dotter dazu. |
+| `palatschinken_karte_4` | Rühr den Teig glatt. Lass ihn eine halbe Stunde rasten. |
+| `palatschinken_karte_5` | Gießt etwas Teig in heiße Butter. Dreht die Pfanne. |
 | `palatschinken_karte_6` | Wendet sie zusammen und backt sie goldbraun. |
 | `palatschinken_karte_7` | Streich Marmelade drauf. |
 | `palatschinken_karte_8` | Roll sie ein. Staubzucker drauf. Mahlzeit! |
@@ -249,7 +246,6 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `frittatensuppe_schritt_8` | Schneid dünne Streifen! |
 | `frittatensuppe_schritt_9` | Gib die Frittaten in die Schüssel! |
 | `frittatensuppe_schritt_10` | Gieß die Suppe drüber! |
-| `frittatensuppe_schritt_11` | Streu den Schnittlauch drüber! |
 | `frittatensuppe_fertig` | Mahlzeit! Resi isst deine Frittatensuppe. |
 | `frittatensuppe_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `frittatensuppe_karte_2` | Gieß die Milch dazu. |
@@ -260,23 +256,20 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `frittatensuppe_karte_7` | Lass sie auskühlen und roll sie ein. |
 | `frittatensuppe_karte_8` | Schneidet daraus dünne Frittaten. |
 | `frittatensuppe_karte_9` | Gib die Frittaten in eine Schüssel. |
-| `frittatensuppe_karte_10` | Gießt zusammen heiße Suppe drüber. |
-| `frittatensuppe_karte_11` | Streu Schnittlauch drüber. Mahlzeit! |
+| `frittatensuppe_karte_10` | Gießt heiße Suppe drüber. Mahlzeit! |
 | `griessnockerlsuppe_schritt_1` | Gib die Butter in die Schüssel! |
 | `griessnockerlsuppe_schritt_2` | Schlag das Ei auf! |
 | `griessnockerlsuppe_schritt_3` | Gib den Grieß dazu! |
 | `griessnockerlsuppe_schritt_4` | Rühr alles gut um! |
 | `griessnockerlsuppe_schritt_5` | Form die Nockerl! |
 | `griessnockerlsuppe_schritt_6` | Gib die Nockerl in die Suppe! |
-| `griessnockerlsuppe_schritt_7` | Streu den Schnittlauch drüber! |
 | `griessnockerlsuppe_fertig` | Mahlzeit! Resi isst deine Grießnockerlsuppe. |
 | `griessnockerlsuppe_karte_1` | Rühr weiche Butter schaumig. |
 | `griessnockerlsuppe_karte_2` | Schlag das Ei auf und gib es dazu. |
 | `griessnockerlsuppe_karte_3` | Gib den Grieß und etwas Salz dazu. |
-| `griessnockerlsuppe_karte_4` | Rühr um und lass den Teig rasten. |
-| `griessnockerlsuppe_karte_5` | Form mit zwei Löffeln kleine Nockerl. |
-| `griessnockerlsuppe_karte_6` | Lasst sie in heißer Suppe ziehen, bis sie weich sind. |
-| `griessnockerlsuppe_karte_7` | Streu Schnittlauch drüber. Mahlzeit! |
+| `griessnockerlsuppe_karte_4` | Rühr um. Lass den Teig eine Viertelstunde kühl rasten. |
+| `griessnockerlsuppe_karte_5` | Form mit zwei nassen Löffeln kleine Nockerl. |
+| `griessnockerlsuppe_karte_6` | Kocht sie vier Minuten. Lasst sie zehn Minuten ziehen. |
 | `kaiserschmarrn_schritt_1` | Gib das Mehl in die Schüssel! |
 | `kaiserschmarrn_schritt_2` | Gieß die Milch dazu! |
 | `kaiserschmarrn_schritt_3` | Gib die Dotter dazu! |
@@ -295,7 +288,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `kaiserschmarrn_karte_4` | Rühr den Teig glatt. |
 | `kaiserschmarrn_karte_5` | Schlag das Eiklar in einer zweiten Schüssel zu Schnee. |
 | `kaiserschmarrn_karte_6` | Heb den Schnee vorsichtig unter den Teig. |
-| `kaiserschmarrn_karte_7` | Gießt den Teig in die heiße Pfanne mit Butter. |
+| `kaiserschmarrn_karte_7` | Gießt den Teig in heiße Butter, gern mit Rosinen. |
 | `kaiserschmarrn_karte_8` | Teilt ihn, wendet ihn und backt ihn goldbraun. |
 | `kaiserschmarrn_karte_9` | Reißt ihn mit zwei Gabeln in Stücke. |
 | `kaiserschmarrn_karte_10` | Gebt den Schmarrn auf einen Teller. |
@@ -313,8 +306,8 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `kasnocken_fertig` | Mahlzeit! Resi isst deine Kasnocken. |
 | `kasnocken_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `kasnocken_karte_2` | Gieß die Milch dazu. |
-| `kasnocken_karte_3` | Schlag die Eier auf und gib sie dazu. |
-| `kasnocken_karte_4` | Rühr alles zu einem dicken Teig. |
+| `kasnocken_karte_3` | Gib drei Eier und drei Dotter dazu. |
+| `kasnocken_karte_4` | Rühr alles zu einem dicken Teig. Lass ihn rasten. |
 | `kasnocken_karte_5` | Hobelt den Teig in kochendes Salzwasser. |
 | `kasnocken_karte_6` | Schält die Zwiebel und schneidet sie in Ringe. |
 | `kasnocken_karte_7` | Röstet die Zwiebel in Butter goldbraun. |
@@ -329,8 +322,8 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `wiener_schnitzel_fertig` | Mahlzeit! Resi isst dein Wiener Schnitzel. |
 | `wiener_schnitzel_karte_1` | Klopf das Kalbfleisch dünn. Salz es. |
 | `wiener_schnitzel_karte_2` | Zieh es zuerst durch Mehl, dann durch Ei, dann durch Brösel. |
-| `wiener_schnitzel_karte_3` | Backt es in viel heißem Butterschmalz goldbraun. |
-| `wiener_schnitzel_karte_4` | Lass es abtropfen. Dazu passen Erdäpfel. |
+| `wiener_schnitzel_karte_3` | Backt es in viel Butterschmalz. Wendet es nur einmal. |
+| `wiener_schnitzel_karte_4` | Lass es auf Küchenpapier abtropfen. Dazu passen Erdäpfel. |
 | `wiener_schnitzel_karte_5` | Tropf Zitrone drauf. Mahlzeit! |
 | `marillenknoedel_schritt_1` | Gib den Topfen in die Schüssel! |
 | `marillenknoedel_schritt_2` | Gib die Butter dazu! |
@@ -381,7 +374,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `apfelstrudel_schritt_9` | Streu Staubzucker drüber! |
 | `apfelstrudel_fertig` | Mahlzeit! Resi isst deinen Apfelstrudel. |
 | `apfelstrudel_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
-| `apfelstrudel_karte_2` | Gieß Öl und lauwarmes Wasser dazu. |
+| `apfelstrudel_karte_2` | Gieß Öl und 125 ml lauwarmes Wasser dazu. |
 | `apfelstrudel_karte_3` | Knet den Teig glatt und lass ihn rasten. |
 | `apfelstrudel_karte_4` | Zieh den Strudelteig auf einem Tuch ganz dünn. |
 | `apfelstrudel_karte_5` | Schält die Äpfel und schneidet sie dünn. |
@@ -389,12 +382,158 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `apfelstrudel_karte_7` | Heb das Tuch und roll den Strudel ein. |
 | `apfelstrudel_karte_8` | Bestreicht ihn mit Butter und backt ihn goldbraun. |
 | `apfelstrudel_karte_9` | Streu Staubzucker drüber. Mahlzeit! |
+| `semmelknoedel_schritt_1` | Schneid die Semmeln in Würfel! |
+| `semmelknoedel_schritt_2` | Schlag die Eier auf! |
+| `semmelknoedel_schritt_3` | Gieß die Milch dazu! |
+| `semmelknoedel_schritt_4` | Schneid die Zwiebel! |
+| `semmelknoedel_schritt_5` | Rühr alles gut um! |
+| `semmelknoedel_schritt_6` | Form runde Knödel! |
+| `semmelknoedel_schritt_7` | Gib die Knödel ins Wasser! |
+| `semmelknoedel_schritt_8` | Streu Petersilie drüber! |
+| `semmelknoedel_fertig` | Mahlzeit! Resi isst deine Semmelknödel. |
+| `semmelknoedel_karte_1` | Schneidet Semmeln von gestern in kleine Würfel. |
+| `semmelknoedel_karte_2` | Schlag die Eier auf und gib sie dazu. |
+| `semmelknoedel_karte_3` | Gieß die Milch dazu. |
+| `semmelknoedel_karte_4` | Schneidet die Zwiebel klein und röstet sie. |
+| `semmelknoedel_karte_5` | Misch Zwiebel, Petersilie und Mehl dazu. Kurz rasten! |
+| `semmelknoedel_karte_6` | Mach die Hände nass. Form runde Knödel. |
+| `semmelknoedel_karte_7` | Kocht sie zwölf Minuten ganz sanft in Salzwasser. |
+| `semmelknoedel_karte_8` | Streu Petersilie drüber. Mahlzeit! |
+| `gulasch_schritt_1` | Schneid die Zwiebeln! |
+| `gulasch_schritt_2` | Rühr die Zwiebeln braun! |
+| `gulasch_schritt_3` | Streu den Paprika drüber! |
+| `gulasch_schritt_4` | Gib das Fleisch dazu! |
+| `gulasch_schritt_5` | Gieß die Suppe drüber! |
+| `gulasch_schritt_6` | Leg eine Semmel dazu! |
+| `gulasch_fertig` | Mahlzeit! Resi isst dein Gulasch. |
+| `gulasch_karte_1` | Schält viele Zwiebeln und schneidet sie fein. |
+| `gulasch_karte_2` | Röstet die Zwiebeln in Öl braun. Rührt immer um. |
+| `gulasch_karte_3` | Weg vom Herd! Rührt Paprika und Essig ein. |
+| `gulasch_karte_4` | Gebt Fleisch, Paradeismark und Majoran dazu. |
+| `gulasch_karte_5` | Suppe und Salz dazu. Zwei Stunden dünsten. |
+| `gulasch_karte_6` | Leg eine Semmel dazu. Mahlzeit! |
+| `mohnnudeln_schritt_1` | Gib die Erdäpfel in den Topf! |
+| `mohnnudeln_schritt_2` | Schäl den Erdapfel! |
+| `mohnnudeln_schritt_3` | Gib das Mehl dazu! |
+| `mohnnudeln_schritt_4` | Gib die Dotter dazu! |
+| `mohnnudeln_schritt_5` | Knet den Erdäpfelteig! |
+| `mohnnudeln_schritt_6` | Teil die Teigrolle! |
+| `mohnnudeln_schritt_7` | Roll kleine Nudeln! |
+| `mohnnudeln_schritt_8` | Gib die Nudeln ins Wasser! |
+| `mohnnudeln_schritt_9` | Schwenk die Nudeln im Mohn! |
+| `mohnnudeln_schritt_10` | Streu Staubzucker drüber! |
+| `mohnnudeln_fertig` | Mahlzeit! Resi isst deine Mohnnudeln. |
+| `mohnnudeln_karte_1` | Kocht die Erdäpfel zusammen weich. |
+| `mohnnudeln_karte_2` | Schält die Erdäpfel und zerdrückt sie. |
+| `mohnnudeln_karte_3` | Gib Mehl und etwas Salz dazu. |
+| `mohnnudeln_karte_4` | Gib drei Dotter und weiche Butter dazu. |
+| `mohnnudeln_karte_5` | Knet alles zu einem weichen Teig. |
+| `mohnnudeln_karte_6` | Roll den Teig zu einer Stange. Teil sie in kleine Stücke. |
+| `mohnnudeln_karte_7` | Roll sie mit den Händen zu Nudeln mit spitzen Enden. |
+| `mohnnudeln_karte_8` | Kocht sie in Salzwasser, bis sie oben schwimmen. |
+| `mohnnudeln_karte_9` | Schwenkt sie in Butter mit geriebenem Mohn. |
+| `mohnnudeln_karte_10` | Streu Staubzucker drüber. Mahlzeit! |
+| `stephaniebraten_schritt_1` | Schneid die Zwiebel! |
+| `stephaniebraten_schritt_2` | Gib das Faschierte in die Schüssel! |
+| `stephaniebraten_schritt_3` | Schlag das Ei auf! |
+| `stephaniebraten_schritt_4` | Gib die Brösel dazu! |
+| `stephaniebraten_schritt_5` | Knet das Faschierte! |
+| `stephaniebraten_schritt_6` | Leg die Eier drauf! |
+| `stephaniebraten_schritt_7` | Wickel die Eier ein! |
+| `stephaniebraten_schritt_8` | Schieb den Braten ins Rohr! |
+| `stephaniebraten_schritt_9` | Schneid den Braten auf! |
+| `stephaniebraten_schritt_10` | Gieß den Saft drüber! |
+| `stephaniebraten_fertig` | Mahlzeit! Resi isst deinen Stephaniebraten. |
+| `stephaniebraten_karte_1` | Schneidet die Zwiebel klein. |
+| `stephaniebraten_karte_2` | Gib Faschiertes, Zwiebel und Salz in eine Schüssel. |
+| `stephaniebraten_karte_3` | Schlag ein Ei auf und gib es dazu. |
+| `stephaniebraten_karte_4` | Gib die Brösel dazu. |
+| `stephaniebraten_karte_5` | Knet alles gut durch. Danach Hände waschen! |
+| `stephaniebraten_karte_6` | Drück das Fleisch flach. Leg Gurkerl und harte Eier drauf. |
+| `stephaniebraten_karte_7` | Schlag das Fleisch drüber. Streich den Wecken glatt. |
+| `stephaniebraten_karte_8` | Bratet ihn bei 210 Grad etwa 45 Minuten. |
+| `stephaniebraten_karte_9` | Schneidet dicke Scheiben. Da ist das Ei! |
+| `stephaniebraten_karte_10` | Gießt den Bratensaft drüber. Mahlzeit! |
+| `blechpizza_schritt_1` | Gib das Mehl in die Schüssel! |
+| `blechpizza_schritt_2` | Gib Germ dazu! |
+| `blechpizza_schritt_3` | Gieß Öl und Wasser dazu! |
+| `blechpizza_schritt_4` | Knet den Germteig! |
+| `blechpizza_schritt_5` | Zieh den Teig aufs Blech! |
+| `blechpizza_schritt_6` | Streich die Sauce drauf! |
+| `blechpizza_schritt_7` | Reib den Käse drüber! |
+| `blechpizza_schritt_8` | Leg die Salami drauf! |
+| `blechpizza_schritt_9` | Schieb die Pizza ins Rohr! |
+| `blechpizza_fertig` | Mahlzeit! Resi isst deine Blechpizza. |
+| `blechpizza_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
+| `blechpizza_karte_2` | Bröckel Germ dazu. |
+| `blechpizza_karte_3` | Gieß Öl und 150 ml lauwarmes Wasser dazu. |
+| `blechpizza_karte_4` | Knet den Teig glatt. Lass ihn zugedeckt aufgehen. |
+| `blechpizza_karte_5` | Zieh oder roll den Teig so groß wie das Blech. |
+| `blechpizza_karte_6` | Streich Paradeissauce dünn drauf. Der Rand bleibt frei. |
+| `blechpizza_karte_7` | Reib viel Käse drüber. Pass auf deine Finger auf! |
+| `blechpizza_karte_8` | Leg drauf, was du magst: Salami, Mais oder Paprika. |
+| `blechpizza_karte_9` | Backt sie 20 Minuten bei 240 Grad. Mahlzeit! |
+| `spaghetti_bolognese_schritt_1` | Schneid die Karotten! |
+| `spaghetti_bolognese_schritt_2` | Schneid die Zwiebel! |
+| `spaghetti_bolognese_schritt_3` | Gib das Faschierte in den Topf! |
+| `spaghetti_bolognese_schritt_4` | Rühr das Faschierte um! |
+| `spaghetti_bolognese_schritt_5` | Gieß die Paradeiser dazu! |
+| `spaghetti_bolognese_schritt_6` | Gib die Spaghetti ins Wasser! |
+| `spaghetti_bolognese_schritt_7` | Gib das Sugo drauf! |
+| `spaghetti_bolognese_schritt_8` | Reib Parmesan drüber! |
+| `spaghetti_bolognese_fertig` | Mahlzeit! Resi isst deine Spaghetti. |
+| `spaghetti_bolognese_karte_1` | Schneidet Karotten und Sellerie klein. |
+| `spaghetti_bolognese_karte_2` | Schneidet die Zwiebel klein. |
+| `spaghetti_bolognese_karte_3` | Röstet das Gemüse in Öl, dann das Fleisch. |
+| `spaghetti_bolognese_karte_4` | Rührt um, bis das Fleisch braun ist. |
+| `spaghetti_bolognese_karte_5` | Paradeiser dazu. Eine halbe Stunde dünsten. |
+| `spaghetti_bolognese_karte_6` | Kocht die Spaghetti in viel Salzwasser. |
+| `spaghetti_bolognese_karte_7` | Gib Spaghetti auf den Teller und Sugo drauf. |
+| `spaghetti_bolognese_karte_8` | Reib Parmesan drüber. Mahlzeit! |
+| `lasagne_schritt_1` | Gib die Butter in den Topf! |
+| `lasagne_schritt_2` | Gib das Mehl dazu! |
+| `lasagne_schritt_3` | Gieß die Milch dazu! |
+| `lasagne_schritt_4` | Rühr die weiße Sauce! |
+| `lasagne_schritt_5` | Streich Sugo in die Form! |
+| `lasagne_schritt_6` | Leg die Nudelblätter drauf! |
+| `lasagne_schritt_7` | Gieß die weiße Sauce drüber! |
+| `lasagne_schritt_8` | Reib Parmesan drüber! |
+| `lasagne_schritt_9` | Schieb die Lasagne ins Rohr! |
+| `lasagne_fertig` | Mahlzeit! Resi isst deine Lasagne. |
+| `lasagne_karte_1` | Schmelzt die Butter in einem Topf. |
+| `lasagne_karte_2` | Rührt das Mehl in die Butter. |
+| `lasagne_karte_3` | Gießt langsam die Milch dazu. |
+| `lasagne_karte_4` | Rührt, bis die Sauce dick ist. |
+| `lasagne_karte_5` | Koch ein Sugo wie bei den Spaghetti. Streich etwas in die Form. |
+| `lasagne_karte_6` | Leg Nudelblätter drauf. Dann wieder Sugo und Blätter. |
+| `lasagne_karte_7` | Oben sind Nudelblätter. Gieß die weiße Sauce drüber. |
+| `lasagne_karte_8` | Reib Parmesan drüber. Pass auf deine Finger auf! |
+| `lasagne_karte_9` | Backt sie 25 Minuten bei 200 Grad. Mahlzeit! |
+| `striezel_schritt_1` | Gib das Mehl in die Schüssel! |
+| `striezel_schritt_2` | Gib Germ dazu! |
+| `striezel_schritt_3` | Gib die Dotter dazu! |
+| `striezel_schritt_4` | Gieß die Milch dazu! |
+| `striezel_schritt_5` | Knet den Germteig! |
+| `striezel_schritt_6` | Roll drei Stränge! |
+| `striezel_schritt_7` | Flicht den Striezel! |
+| `striezel_schritt_8` | Streu Hagelzucker drüber! |
+| `striezel_schritt_9` | Schieb den Striezel ins Rohr! |
+| `striezel_fertig` | Mahlzeit! Resi isst deinen Striezel. |
+| `striezel_karte_1` | Gib Mehl und 30 Gramm Zucker in eine Schüssel. |
+| `striezel_karte_2` | Bröckel Germ dazu. |
+| `striezel_karte_3` | Gib zwei Dotter dazu. |
+| `striezel_karte_4` | Gieß warme Milch dazu. |
+| `striezel_karte_5` | Knet Butter und Salz ein. Lass den Teig zugedeckt aufgehen. |
+| `striezel_karte_6` | Roll drei Stränge. Sie sollen gleich lang sein. |
+| `striezel_karte_7` | Leg den linken Strang über den mittleren, dann den rechten. |
+| `striezel_karte_8` | Bestreich ihn mit Ei. Streu Hagelzucker drüber. |
+| `striezel_karte_9` | Backt ihn 30 Minuten bei 170 Grad. Mahlzeit! |
 
 Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recipes/`, die übrigen in `scripts/data/phrases.gd`.
 
 ## 6. Neues Gericht
 
-Mit vorhandenen Gesten braucht es keinen Code: Bilder nach `art/` legen, `data/recipes/schnittlauchbrot.tres` in Godot
+Mit vorhandenen Gesten braucht es keinen Code: Bilder nach `art/` legen, `data/recipes/liptauer.tres` in Godot
 duplizieren und im Inspektor ändern. Wichtig ist eine eigene `id`. Das Gericht erscheint von selbst in der Küche.
 
 Vorhandene Gesten:
@@ -413,7 +552,7 @@ Vorhandene Gesten:
 | `crack` | Eier aufschlagen: dreimal antippen, die Anzahl steht in `amount` |
 | `flip` | in der Pfanne wenden: nach oben wischen |
 | `roll` | einrollen: nach rechts wischen |
-| `shape` | Nockerl formen: über jeden Teigpatzen reiben, die Anzahl steht in `amount` |
+| `shape` | Nockerl, Knödel oder Nudeln formen: über jeden Teigpatzen reiben, die Anzahl steht in `amount` |
 | `whisk` | Schnee schlagen: hin und her wischen |
 | `tear` | in Stücke reißen: ziehen |
 | `shake` | die Pfanne rütteln: festhalten und hin und her bewegen |
@@ -423,6 +562,7 @@ Vorhandene Gesten:
 | `knead` | kneten: drücken und schieben |
 | `bend` | Kipferl biegen: die Enden hinunterziehen, die Anzahl steht in `amount` |
 | `stretch` | Teig ausziehen: nach außen ziehen, seitlich und nach oben oder unten |
+| `braid` | flechten: den äußeren Strang über den mittleren ziehen, einmal von oben, einmal von unten |
 | `bake` | backen: das Blech ins Rohr ziehen, der Rest geht von selbst |
 
 Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Resi nur den Inhalt und nicht das erste Bild.

@@ -38,6 +38,7 @@ const NEEDS: Dictionary[String, PackedStringArray] = {
 	"bend": ["ingredient_image"],
 	"stretch": ["base_images", "ingredient_image", "result_image"],
 	"bake": ["base_images", "ingredient_image", "result_image"],
+	"braid": ["ingredient_image", "result_image"],
 }
 
 var _cooking: Screen
@@ -156,11 +157,16 @@ func _test_recipe_rules() -> void:
 		orders.append(recipe.order)
 		_check(not recipe.title.is_empty() and not recipe.finish_text.is_empty(), "%s: title and closing words" % name_of)
 		_check(not recipe.dish_images.is_empty() and not recipe.ingredients.is_empty(), "%s: dish and ingredients" % name_of)
+		_check(not recipe.makes.is_empty(), "%s: what the amounts are for" % name_of)
 		_check(_has_picture(recipe.sticker_image), "%s: sticker picture" % name_of)
 		for picture in recipe.dish_images:
 			_check(_has_picture(picture), "%s: dish picture %s" % [name_of, picture])
 		for ingredient in recipe.ingredients:
 			_check(not ingredient.text.is_empty() and _has_picture(ingredient.image), "%s: ingredient %s" % [name_of, ingredient.text])
+			_check(not ingredient.amount.is_empty(), "%s: amount of %s" % [name_of, ingredient.text])
+		for region in recipe.regions:
+			_check(not region.dish_name.is_empty() and not region.region.is_empty() and _has_picture(region.flag),
+					"%s: name in %s" % [name_of, region.region])
 		_check_voice(readme, recipe.finish_voice, "%s_fertig" % recipe.id, recipe.finish_text)
 		for i in recipe.steps.size():
 			_check_step(readme, recipe, i)
@@ -564,6 +570,9 @@ func _do_right(finger: int) -> void:
 				await _stroke(finger, [_food + Vector2(0, 40), _food + Vector2(0, 300)])
 		"bake":
 			await _stroke(finger, [_source, _food])
+		"braid":
+			for i in 6:
+				await _stroke(finger, _now.call("_hint_points") as PackedVector2Array)
 		_:
 			_check(false, "the test does not know the gesture " + _now.step.gesture)
 
@@ -664,6 +673,13 @@ func _do_sloppy(finger: int) -> void:
 			await _stroke(finger, [_source + _shaky(150), Vector2(300, 1150)])
 			await _frames(25)
 			await _stroke(finger, [_source + _shaky(150), Vector2(540, 700) + _shaky(50)])
+		"braid":
+			# Every strand in two short, crooked pulls, once grabbed far from its end.
+			for i in 6:
+				for grab: float in [-300.0, 0.0]:
+					var end := _now.call("_end") as Vector2
+					var side := signf(end.y - _food.y)
+					await _stroke(finger, [end + Vector2(grab, 0) + _shaky(45), end + Vector2(grab - 80, -side * 150) + _shaky(30)], 60.0)
 
 
 ## Nothing here may count as progress.
@@ -738,6 +754,11 @@ func _do_wrong(finger: int) -> void:
 			await _tap(finger, _source)
 			await _stroke(finger, [_food, _source])
 			await _stroke(finger, [_source, Vector2(300, 1150)])
+		"braid":
+			var end := _now.call("_end") as Vector2
+			await _stroke(finger, [end, end + Vector2(0, signf(end.y - _food.y) * 120)])
+			await _stroke(finger, [Vector2(150, 400), Vector2(150, 1100)])
+			await _tap(finger, _food)
 
 
 ## A point on the way from the middle of the dough over one of its flaps.

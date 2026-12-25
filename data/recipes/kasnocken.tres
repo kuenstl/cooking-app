@@ -1,33 +1,45 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/recipe_region.gd" id="4"]
 
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "500 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Eier"
+amount = "6"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Milch"
+amount = "¼ l"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Käse"
+amount = "200 g"
 image = "kaese"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Zwiebel"
+amount = "150 g"
 image = "zwiebel"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Butter"
+amount = "60 g"
+image = "butterstueck"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
@@ -68,7 +80,7 @@ ingredient_image = "ei"
 piece_image = "dotter"
 result_image = "eier_in_schuessel"
 card_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in_schuessel")
-card_text = "Schlag die Eier auf und gib sie dazu."
+card_text = "Gib drei Eier und drei Dotter dazu."
 card_voice = "kasnocken_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
@@ -81,7 +93,7 @@ base_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in
 tool_image = "kochloeffel"
 result_image = "nockenteig_in_schuessel"
 card_images = PackedStringArray("schuessel", "nockenteig_in_schuessel")
-card_text = "Rühr alles zu einem dicken Teig."
+card_text = "Rühr alles zu einem dicken Teig. Lass ihn rasten."
 card_voice = "kasnocken_karte_4"
 
 [sub_resource type="Resource" id="schritt_5"]
@@ -173,15 +185,35 @@ card_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken"
 card_text = "Streu die Zwiebel drüber. Mahlzeit!"
 card_voice = "kasnocken_karte_10"
 
+[sub_resource type="Resource" id="land_1"]
+script = ExtResource("4")
+dish_name = "Kasnocken"
+region = "Salzburg"
+flag = "flagge_salzburg"
+
+[sub_resource type="Resource" id="land_2"]
+script = ExtResource("4")
+dish_name = "Kasspatzln"
+region = "Tirol"
+flag = "flagge_tirol"
+
+[sub_resource type="Resource" id="land_3"]
+script = ExtResource("4")
+dish_name = "Käsknöpfle"
+region = "Vorarlberg"
+flag = "flagge_vorarlberg"
+
 [resource]
 script = ExtResource("1")
 id = "kasnocken"
-title = "Kasnocken"
+title = "Kasnocken / Kässpätzle"
+regions = Array[ExtResource("4")]([SubResource("land_1"), SubResource("land_2"), SubResource("land_3")])
 order = 90
 dish_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken", "zwiebel_auf_nocken")
 in_bowl = true
 sticker_image = "pickerl_kasnocken"
 finish_text = "Mahlzeit! Resi isst deine Kasnocken."
 finish_voice = "kasnocken_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+makes = "für 4"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9"), SubResource("schritt_10")])
