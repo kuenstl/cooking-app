@@ -862,25 +862,32 @@ func _click_button(button: Button) -> void:
 		await _click(button.get_global_rect().get_center() - _origin)
 
 
-## Swipes the shelf until the dish is in the middle part, as a child would.
+## Swipes until the dish is in view. The first swipe is a fast flick that may go too far,
+## the next ones are slow and go wherever the dish is, as a child would do it.
 func _swipe_into_view(button: Button) -> void:
 	var scroll := button.get_parent().get_parent() as ScrollContainer
 	if scroll == null:
 		return
 	var view := scroll.get_global_rect()
+	# The kitchen shelf goes sideways, the cookbook page up and down.
+	var sideways := scroll.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED
 	for i in 6:
 		if view.grow(5.0).encloses(button.get_global_rect()):
 			return
-		var at := view.get_center() - _origin
+		var middle := view.get_center() - _origin
 		var name_before := _game.get("current_name") as StringName
-		# The kitchen shelf goes sideways, the cookbook page up and down.
-		var way := Vector2(0, 220) if scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED else Vector2(250, 0)
-		await _mouse_down(at + way)
-		await _path_free([at - way])
+		var way := (button.get_global_rect().get_center() - view.get_center()).limit_length(500.0) / 2.0
+		way = Vector2(way.x, 0) if sideways else Vector2(0, way.y)
+		await _mouse_down(middle + way)
+		await _path_free([middle - way])
+		if i > 0:
+			# Holding still before letting go stops the swing.
+			await _wait(0.2)
 		await _mouse_up()
 		await _wait(0.6)
 		_check(_game.get("current_name") as StringName == name_before, "swiping does not open a dish")
 		await _shot("0_gewischt_" + name_before)
+	_check(view.grow(5.0).encloses(button.get_global_rect()), "the dish can be reached by swiping")
 
 
 func _path_free(points: PackedVector2Array) -> void:
