@@ -17,8 +17,18 @@ var _retry: Timer
 var _tts_voice := ""
 var _attempts_left := LOOKUP_ATTEMPTS
 var _waiting_text := ""
-## Asking for voices blocks while the speech engine is not answering. In a thread the game just goes on.
-var _lookup: Thread
+## Every call to the speech engine can block for as long as the engine does not answer. So all of them
+## run in this thread: in the worst case the game stays silent, but it never freezes.
+var _worker: Thread
+var _wake := Semaphore.new()
+var _mutex := Mutex.new()
+## What the worker does next. Only the newest text counts. Guarded by the mutex.
+var _job_look := false
+var _job_speak := false
+var _job_text := ""
+var _job_voice := ""
+var _job_quit := false
+var _is_busy := false
 
 
 func _ready() -> void:
@@ -37,7 +47,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		stop()
-	elif what == NOTIFICATION_APPLICATION_RESUMED and _retry != null and _tts_voice.is_empty() and _lookup == null:
+	elif what == NOTIFICATION_APPLICATION_RESUMED and _retry != null and _tts_voice.is_empty() and _attempts_left == 0:
 		# Perhaps a German voice was installed in the meantime.
 		if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 			_attempts_left = LOOKUP_ATTEMPTS
@@ -67,13 +77,13 @@ func stop() -> void:
 	_waiting_text = ""
 	_player.stop()
 	if not _tts_voice.is_empty():
-		DisplayServer.tts_stop()
+		_order_speech("")
 
 
 func _speak(text: String) -> void:
 	if text.is_empty():
 		return
-	DisplayServer.tts_speak(text, _tts_voice, 100, 1.0, 0.9)
+	_order_speech(text)
 	last_source = Source.TTS
 
 
@@ -88,16 +98,69 @@ func _find_file(file_name: String) -> AudioStream:
 
 
 func _look_for_voice() -> void:
-	if _lookup != null:
-		return
 	_attempts_left -= 1
-	_lookup = Thread.new()
-	_lookup.start(func() -> void: _use_voices.call_deferred(DisplayServer.tts_get_voices()))
+	_mutex.lock()
+	_job_look = true
+	_mutex.unlock()
+	_wake_worker()
+
+
+## An empty text only stops the current one.
+func _order_speech(text: String) -> void:
+	_mutex.lock()
+	_job_speak = true
+	_job_text = text
+	_job_voice = _tts_voice
+	_mutex.unlock()
+	_wake_worker()
+
+
+func _wake_worker() -> void:
+	if _worker == null:
+		_worker = Thread.new()
+		_worker.start(_work)
+	_wake.post()
+
+
+func _work() -> void:
+	while true:
+		_wake.wait()
+		_mutex.lock()
+		var look := _job_look
+		var speak := _job_speak
+		var text := _job_text
+		var voice := _job_voice
+		var quit := _job_quit
+		_job_look = false
+		_job_speak = false
+		_is_busy = not quit
+		_mutex.unlock()
+		if quit:
+			return
+		if look:
+			_use_voices.call_deferred(DisplayServer.tts_get_voices())
+		if speak:
+			DisplayServer.tts_stop()
+			if not text.is_empty():
+				DisplayServer.tts_speak(text, voice, 100, 1.0, 0.9)
+		_mutex.lock()
+		_is_busy = false
+		_mutex.unlock()
+
+
+func _exit_tree() -> void:
+	if _worker == null:
+		return
+	_mutex.lock()
+	_job_quit = true
+	var is_stuck := _is_busy
+	_mutex.unlock()
+	_wake.post()
+	if not is_stuck:
+		_worker.wait_to_finish()
 
 
 func _use_voices(voices: Array[Dictionary]) -> void:
-	_lookup.wait_to_finish()
-	_lookup = null
 	_tts_voice = pick_german_voice(voices)
 	if not _tts_voice.is_empty():
 		if not _waiting_text.is_empty():
