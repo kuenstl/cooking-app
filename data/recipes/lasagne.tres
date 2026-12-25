@@ -1,0 +1,185 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Nudelblätter"
+amount = "12"
+image = "lasagneblatt"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Sugo"
+amount = "1 Topf"
+image = "sugo_schuessel"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Butter"
+amount = "40 g"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Mehl"
+amount = "40 g"
+image = "mehl"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Milch"
+amount = "½ l"
+image = "milch"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Parmesan"
+amount = "6 Löffel"
+image = "parmesan"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib die Butter in den Topf!"
+voice = "lasagne_schritt_1"
+icon = "symbol_tippen"
+sound = "brutzeln"
+needs_adult = true
+base_images = PackedStringArray("topf_leer")
+ingredient_image = "butterstueck"
+result_image = "butter_im_topf"
+card_images = PackedStringArray("topf_leer", "butter_im_topf")
+card_text = "Schmelzt die Butter in einem Topf."
+card_voice = "lasagne_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Mehl dazu!"
+voice = "lasagne_schritt_2"
+icon = "symbol_tippen"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "butter_im_topf")
+ingredient_image = "mehl"
+result_image = "mehlschwitze_im_topf"
+card_images = PackedStringArray("topf_leer", "mehlschwitze_im_topf")
+card_text = "Rührt das Mehl in die Butter."
+card_voice = "lasagne_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die Milch dazu!"
+voice = "lasagne_schritt_3"
+icon = "symbol_giessen"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "mehlschwitze_im_topf")
+ingredient_image = "milch"
+piece_image = "milchtropfen"
+result_image = "milch_im_topf"
+card_images = PackedStringArray("topf_leer", "milch_im_topf")
+card_text = "Gießt langsam die Milch dazu."
+card_voice = "lasagne_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "whisk"
+text = "Rühr die weiße Sauce!"
+voice = "lasagne_schritt_4"
+icon = "symbol_schlagen"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "milch_im_topf")
+tool_image = "schneebesen"
+piece_image = "schaumblase"
+result_image = "weisse_sauce_im_topf"
+card_images = PackedStringArray("topf_leer", "weisse_sauce_im_topf")
+card_text = "Rührt, bis die Sauce dick ist."
+card_voice = "lasagne_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "spread"
+text = "Streich Sugo in die Form!"
+voice = "lasagne_schritt_5"
+icon = "symbol_streichen"
+base_images = PackedStringArray("auflaufform")
+ingredient_image = "sugo_in_form"
+tool_image = "loeffel"
+card_images = PackedStringArray("auflaufform", "sugo_in_form")
+card_text = "Koch ein Sugo wie bei den Spaghetti. Streich etwas in die Form."
+card_voice = "lasagne_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Leg die Nudelblätter drauf!"
+voice = "lasagne_schritt_6"
+icon = "symbol_ziehen"
+amount = 3
+sound = "plumps"
+base_images = PackedStringArray("auflaufform", "sugo_in_form")
+ingredient_image = "lasagneblatt"
+result_image = "nudelblaetter_in_form"
+card_images = PackedStringArray("auflaufform", "nudelblaetter_in_form")
+card_text = "Leg Nudelblätter drauf. Dann wieder Sugo und Blätter."
+card_voice = "lasagne_karte_6"
+
+[sub_resource type="Resource" id="schritt_7"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die weiße Sauce drüber!"
+voice = "lasagne_schritt_7"
+icon = "symbol_giessen"
+base_images = PackedStringArray("auflaufform", "sugo_in_form", "nudelblaetter_in_form")
+ingredient_image = "krug_teig"
+piece_image = "teigtropfen"
+result_image = "weisse_sauce_in_form"
+card_images = PackedStringArray("auflaufform", "weisse_sauce_in_form")
+card_text = "Oben sind Nudelblätter. Gieß die weiße Sauce drüber."
+card_voice = "lasagne_karte_7"
+
+[sub_resource type="Resource" id="schritt_8"]
+script = ExtResource("2")
+gesture = "grate"
+text = "Reib Parmesan drüber!"
+voice = "lasagne_schritt_8"
+icon = "symbol_hobeln"
+base_images = PackedStringArray("auflaufform", "weisse_sauce_in_form")
+ingredient_image = "parmesan"
+tool_image = "reibe"
+piece_image = "kaesefaden"
+result_image = "kaese_in_form"
+card_images = PackedStringArray("lasagne_form_roh")
+card_text = "Reib Parmesan drüber. Pass auf deine Finger auf!"
+card_voice = "lasagne_karte_8"
+
+[sub_resource type="Resource" id="schritt_9"]
+script = ExtResource("2")
+gesture = "bake"
+text = "Schieb die Lasagne ins Rohr!"
+voice = "lasagne_schritt_9"
+icon = "symbol_backen"
+needs_adult = true
+base_images = PackedStringArray("rohr_offen", "rohr_zu")
+ingredient_image = "lasagne_form_roh"
+result_image = "lasagne_form_fertig"
+card_images = PackedStringArray("lasagne_form_fertig")
+card_text = "Backt sie 25 Minuten bei 200 Grad. Mahlzeit!"
+card_voice = "lasagne_karte_9"
+
+[resource]
+script = ExtResource("1")
+id = "lasagne"
+title = "Lasagne"
+order = 200
+dish_images = PackedStringArray("auflaufform", "lasagne_in_form")
+in_bowl = true
+sticker_image = "pickerl_lasagne"
+finish_text = "Mahlzeit! Poldi isst deine Lasagne."
+finish_voice = "lasagne_fertig"
+makes = "für 1 Form"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9")])

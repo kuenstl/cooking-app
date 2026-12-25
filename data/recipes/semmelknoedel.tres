@@ -1,0 +1,169 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Semmeln"
+amount = "5"
+image = "semmel"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Eier"
+amount = "3"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Milch"
+amount = "⅛ l"
+image = "milch"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Zwiebel"
+amount = "60 g"
+image = "zwiebel"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Petersilie"
+amount = "2 Löffel"
+image = "petersilie"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Mehl"
+amount = "40 g"
+image = "mehl"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid die Semmeln in Würfel!"
+voice = "semmelknoedel_schritt_1"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "semmeln"
+tool_image = "messer"
+result_image = "semmeln_geschnitten"
+card_images = PackedStringArray("semmeln_geschnitten")
+card_text = "Schneidet Semmeln von gestern in kleine Würfel."
+card_voice = "semmelknoedel_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "crack"
+text = "Schlag die Eier auf!"
+voice = "semmelknoedel_schritt_2"
+icon = "symbol_aufschlagen"
+amount = 2
+base_images = PackedStringArray("schuessel", "semmelwuerfel_in_schuessel")
+ingredient_image = "ei"
+piece_image = "dotter"
+result_image = "eier_in_schuessel"
+card_images = PackedStringArray("schuessel", "semmelwuerfel_in_schuessel", "eier_in_schuessel")
+card_text = "Schlag die Eier auf und gib sie dazu."
+card_voice = "semmelknoedel_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die Milch dazu!"
+voice = "semmelknoedel_schritt_3"
+icon = "symbol_giessen"
+base_images = PackedStringArray("schuessel", "semmelwuerfel_in_schuessel", "eier_in_schuessel")
+ingredient_image = "milch"
+piece_image = "milchtropfen"
+result_image = "eiermilch_in_schuessel"
+card_images = PackedStringArray("schuessel", "semmelwuerfel_in_schuessel", "eiermilch_in_schuessel")
+card_text = "Gieß die Milch dazu."
+card_voice = "semmelknoedel_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid die Zwiebel!"
+voice = "semmelknoedel_schritt_4"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "zwiebel_geschaelt"
+tool_image = "messer"
+result_image = "zwiebel_geschnitten"
+card_images = PackedStringArray("zwiebel_geschnitten")
+card_text = "Schneidet die Zwiebel klein und röstet sie."
+card_voice = "semmelknoedel_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr alles gut um!"
+voice = "semmelknoedel_schritt_5"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "semmelwuerfel_in_schuessel", "eiermilch_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "semmelmasse_in_schuessel"
+card_images = PackedStringArray("schuessel", "semmelmasse_in_schuessel")
+card_text = "Misch Zwiebel, Petersilie und Mehl dazu. Kurz rasten!"
+card_voice = "semmelknoedel_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "shape"
+text = "Form runde Knödel!"
+voice = "semmelknoedel_schritt_6"
+icon = "symbol_handrollen"
+amount = 3
+ingredient_image = "semmelmasse_patzen"
+tool_image = "hand"
+result_image = "semmelknoedel_geformt"
+card_images = PackedStringArray("semmelknoedel_geformt")
+card_text = "Mach die Hände nass. Form runde Knödel."
+card_voice = "semmelknoedel_karte_6"
+
+[sub_resource type="Resource" id="schritt_7"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Gib die Knödel ins Wasser!"
+voice = "semmelknoedel_schritt_7"
+icon = "symbol_ziehen"
+amount = 3
+needs_adult = true
+base_images = PackedStringArray("topf")
+ingredient_image = "semmelknoedel_roh"
+result_image = "semmelknoedel_im_topf"
+card_images = PackedStringArray("topf", "semmelknoedel_im_topf")
+card_text = "Kocht sie zwölf Minuten ganz sanft in Salzwasser."
+card_voice = "semmelknoedel_karte_7"
+
+[sub_resource type="Resource" id="schritt_8"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu Petersilie drüber!"
+voice = "semmelknoedel_schritt_8"
+icon = "symbol_streuen"
+base_images = PackedStringArray("teller", "semmelknoedel_am_teller")
+ingredient_image = "schuessel_petersilie"
+tool_image = "petersilie_prise"
+piece_image = "petersilie_blatt"
+result_image = "petersilie_am_teller"
+card_images = PackedStringArray("teller", "semmelknoedel_am_teller", "petersilie_am_teller")
+card_text = "Streu Petersilie drüber. Mahlzeit!"
+card_voice = "semmelknoedel_karte_8"
+
+[resource]
+script = ExtResource("1")
+id = "semmelknoedel"
+title = "Semmelknödel"
+order = 140
+dish_images = PackedStringArray("teller", "semmelknoedel_am_teller", "petersilie_am_teller")
+in_bowl = true
+sticker_image = "pickerl_semmelknoedel"
+finish_text = "Mahlzeit! Poldi isst deine Semmelknödel."
+finish_voice = "semmelknoedel_fertig"
+makes = "für 6 Knödel"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8")])

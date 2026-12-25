@@ -30,6 +30,8 @@ var _job_text := ""
 var _job_voice := ""
 var _job_quit := false
 var _is_busy := false
+## The website is built without threads: there a thread never runs, and the speech of a browser does not block.
+var _has_threads := OS.has_feature("threads")
 
 
 func _ready() -> void:
@@ -117,6 +119,9 @@ func _order_speech(text: String) -> void:
 
 
 func _wake_worker() -> void:
+	if not _has_threads:
+		_do_jobs()
+		return
 	if _worker == null:
 		_worker = Thread.new()
 		_worker.start(_work)
@@ -124,29 +129,35 @@ func _wake_worker() -> void:
 
 
 func _work() -> void:
-	while true:
+	_wake.wait()
+	while _do_jobs():
 		_wake.wait()
-		_mutex.lock()
-		var look := _job_look
-		var speak := _job_speak
-		var text := _job_text
-		var voice := _job_voice
-		var quit := _job_quit
-		_job_look = false
-		_job_speak = false
-		_is_busy = not quit
-		_mutex.unlock()
-		if quit:
-			return
-		if look:
-			_use_voices.call_deferred(DisplayServer.tts_get_voices())
-		if speak:
-			DisplayServer.tts_stop()
-			if not text.is_empty():
-				DisplayServer.tts_speak(text, voice, 100, 1.0, 0.9)
-		_mutex.lock()
-		_is_busy = false
-		_mutex.unlock()
+
+
+## Returns false when it is time to quit.
+func _do_jobs() -> bool:
+	_mutex.lock()
+	var look := _job_look
+	var speak := _job_speak
+	var text := _job_text
+	var voice := _job_voice
+	var quit := _job_quit
+	_job_look = false
+	_job_speak = false
+	_is_busy = not quit
+	_mutex.unlock()
+	if quit:
+		return false
+	if look:
+		_use_voices.call_deferred(DisplayServer.tts_get_voices())
+	if speak:
+		DisplayServer.tts_stop()
+		if not text.is_empty():
+			DisplayServer.tts_speak(text, voice, 100, 1.0, 0.9)
+	_mutex.lock()
+	_is_busy = false
+	_mutex.unlock()
+	return true
 
 
 func _exit_tree() -> void:

@@ -40,15 +40,19 @@ func _draw_roll(index: int) -> void:
 		var direction := -1.0 if side == 0 else 1.0
 		var at := Vector2.ZERO
 		var length := ROLL_LENGTH / 2.0 / STRIPS
+		# A thick roll has no room on the inside of the bend. It is squeezed there, so that the strips never cross.
+		var bend_radius := ROLL_LENGTH / 2.0 / maxf(_bent[index * 2 + side] * TURN, 0.001)
+		var inner := minf(height / 2.0, bend_radius * 0.9)
 		for k in STRIPS:
 			var first := _bent[index * 2 + side] * TURN * k / STRIPS
 			var second := _bent[index * 2 + side] * TURN * (k + 1) / STRIPS
 			var next := at + Vector2(direction * cos((first + second) / 2.0), sin((first + second) / 2.0)) * length
-			var up_first := Vector2(direction * sin(first), -cos(first)) * height / 2.0
-			var up_second := Vector2(direction * sin(second), -cos(second)) * height / 2.0
+			var up_first := Vector2(direction * sin(first), -cos(first))
+			var up_second := Vector2(direction * sin(second), -cos(second))
 			var u_first := 0.5 + direction * 0.5 * k / STRIPS
 			var u_second := 0.5 + direction * 0.5 * (k + 1) / STRIPS
-			_rolls[index].draw_polygon([at + up_first, next + up_second, next - up_second, at - up_first], [Color.WHITE],
+			_rolls[index].draw_polygon([at + up_first * height / 2.0, next + up_second * height / 2.0,
+					next - up_second * inner, at - up_first * inner], [Color.WHITE],
 					[Vector2(u_first, 0), Vector2(u_second, 0), Vector2(u_second, 1), Vector2(u_first, 1)], _picture)
 			at = next
 

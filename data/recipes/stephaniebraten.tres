@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Faschiertes"
+amount = "500 g"
+image = "faschiertes_teller"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Eier"
+amount = "4"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Gurkerl"
+amount = "3"
+image = "gurkerl"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Brösel"
+amount = "50 g"
+image = "teller_broesel"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Zwiebel"
+amount = "1"
+image = "zwiebel"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Suppe"
+amount = "⅛ l"
+image = "suppe"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid die Zwiebel!"
+voice = "stephaniebraten_schritt_1"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "zwiebel_geschaelt"
+tool_image = "messer"
+result_image = "zwiebel_geschnitten"
+card_images = PackedStringArray("zwiebel_geschnitten")
+card_text = "Schneidet die Zwiebel klein."
+card_voice = "stephaniebraten_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Faschierte in die Schüssel!"
+voice = "stephaniebraten_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "faschiertes_teller"
+result_image = "faschiertes_in_schuessel"
+card_images = PackedStringArray("schuessel", "faschiertes_in_schuessel")
+card_text = "Gib Faschiertes, Zwiebel und Salz in eine Schüssel."
+card_voice = "stephaniebraten_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "crack"
+text = "Schlag das Ei auf!"
+voice = "stephaniebraten_schritt_3"
+icon = "symbol_aufschlagen"
+amount = 1
+base_images = PackedStringArray("schuessel", "faschiertes_in_schuessel")
+ingredient_image = "ei"
+piece_image = "dotter"
+result_image = "ei_in_schuessel"
+card_images = PackedStringArray("schuessel", "faschiertes_in_schuessel", "ei_in_schuessel")
+card_text = "Schlag ein Ei auf und gib es dazu."
+card_voice = "stephaniebraten_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib die Brösel dazu!"
+voice = "stephaniebraten_schritt_4"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "faschiertes_in_schuessel", "ei_in_schuessel")
+ingredient_image = "teller_broesel"
+result_image = "broesel_in_schuessel"
+card_images = PackedStringArray("schuessel", "faschiertes_in_schuessel", "ei_in_schuessel", "broesel_in_schuessel")
+card_text = "Gib die Brösel dazu."
+card_voice = "stephaniebraten_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet das Faschierte!"
+voice = "stephaniebraten_schritt_5"
+icon = "symbol_kneten"
+ingredient_image = "faschiertes_broeselig"
+result_image = "faschiertes"
+card_images = PackedStringArray("faschiertes")
+card_text = "Knet alles gut durch. Danach Hände waschen!"
+card_voice = "stephaniebraten_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Leg die Eier drauf!"
+voice = "stephaniebraten_schritt_6"
+icon = "symbol_ziehen"
+amount = 3
+sound = "plumps"
+base_images = PackedStringArray("faschiertes_fladen", "gurkerl_auf_fladen")
+ingredient_image = "ei_geschaelt"
+result_image = "eier_auf_fladen"
+card_images = PackedStringArray("faschiertes_fladen", "eier_auf_fladen")
+card_text = "Drück das Fleisch flach. Leg Gurkerl und harte Eier drauf."
+card_voice = "stephaniebraten_karte_6"
+
+[sub_resource type="Resource" id="schritt_7"]
+script = ExtResource("2")
+gesture = "wrap"
+text = "Wickel die Eier ein!"
+voice = "stephaniebraten_schritt_7"
+icon = "symbol_einwickeln"
+base_images = PackedStringArray("faschiertes_fladen", "eier_auf_fladen")
+result_image = "braten_roh"
+card_images = PackedStringArray("braten_roh")
+card_text = "Schlag das Fleisch drüber. Streich den Wecken glatt."
+card_voice = "stephaniebraten_karte_7"
+
+[sub_resource type="Resource" id="schritt_8"]
+script = ExtResource("2")
+gesture = "bake"
+text = "Schieb den Braten ins Rohr!"
+voice = "stephaniebraten_schritt_8"
+icon = "symbol_backen"
+needs_adult = true
+base_images = PackedStringArray("rohr_offen", "rohr_zu")
+ingredient_image = "braten_blech_roh"
+result_image = "braten_blech_fertig"
+card_images = PackedStringArray("braten_blech_fertig")
+card_text = "Bratet ihn bei 210 Grad etwa 45 Minuten."
+card_voice = "stephaniebraten_karte_8"
+
+[sub_resource type="Resource" id="schritt_9"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid den Braten auf!"
+voice = "stephaniebraten_schritt_9"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "braten_gebraten"
+tool_image = "messer"
+result_image = "braten_geschnitten"
+card_images = PackedStringArray("braten_geschnitten")
+card_text = "Schneidet dicke Scheiben. Da ist das Ei!"
+card_voice = "stephaniebraten_karte_9"
+
+[sub_resource type="Resource" id="schritt_10"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß den Saft drüber!"
+voice = "stephaniebraten_schritt_10"
+icon = "symbol_giessen"
+needs_adult = true
+base_images = PackedStringArray("teller", "braten_am_teller")
+ingredient_image = "krug_suppe"
+piece_image = "suppentropfen"
+result_image = "saft_am_teller"
+card_images = PackedStringArray("teller", "braten_am_teller", "saft_am_teller")
+card_text = "Gießt den Bratensaft drüber. Mahlzeit!"
+card_voice = "stephaniebraten_karte_10"
+
+[resource]
+script = ExtResource("1")
+id = "stephaniebraten"
+title = "Stephaniebraten"
+order = 170
+dish_images = PackedStringArray("teller", "braten_am_teller", "saft_am_teller")
+in_bowl = true
+sticker_image = "pickerl_stephaniebraten"
+finish_text = "Mahlzeit! Poldi isst deinen Stephaniebraten."
+finish_voice = "stephaniebraten_fertig"
+makes = "für 4"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9"), SubResource("schritt_10")])

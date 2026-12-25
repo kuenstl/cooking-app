@@ -23,7 +23,7 @@ VOICE = "de-DE-Klaus:MAI-Voice-2.1"
 STYLE = "joyful"
 # How words are written for the voice when it says them wrong. Klaus shouts every sentence with an exclamation mark,
 # so he gets a full stop instead.
-SAY = {"Palatschinke": "Palačinke", "!": "."}
+SAY = {"Palatschinke": "Palačinke", " ml ": " Milliliter ", "!": "."}
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "audio" / "voice"
 LIST = ROOT / "tests" / "generated_voices.sha256"

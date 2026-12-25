@@ -1,7 +1,7 @@
 extends Node
 ## Checks the building blocks and plays the whole dish with a simulated mouse.
 ## godot --headless res://tests/run_tests.tscn
-## Parts can run at the same time: -- --part=units   or the id of one recipe: -- --part=schnittlauchbrot
+## Parts can run at the same time: -- --part=units   or the id of one recipe: -- --part=liptauer
 ## With pictures: godot res://tests/run_tests.tscn -- --shots=/some/folder
 
 const GAME := preload("res://scenes/main.tscn")
@@ -98,6 +98,18 @@ func _test_voice_choice() -> void:
 	Voice.say("Test", "gibt_es_nicht")
 	_check(Voice.last_source != Voice.Source.FILE, "missing voice file does not crash")
 	Voice.stop()
+	# The website has no threads, so the orders have to be done at once.
+	Voice.set("_has_threads", false)
+	Voice.set("_job_look", true)
+	Voice.call("_order_speech", "")
+	_check(not Voice.get("_job_speak") and not Voice.get("_job_look"), "speech also works without threads")
+	Voice.set("_has_threads", OS.has_feature("threads"))
+
+
+## Only a part of the file fits on it.
+class FullTablet extends "res://scripts/autoload/save_game.gd":
+	func _write(file_path: String, text: String) -> void:
+		super(file_path, text.left(20))
 
 
 func _test_save() -> void:
@@ -106,13 +118,21 @@ func _test_save() -> void:
 		file.store_string(broken)
 		file.close()
 		SaveGame.load_progress()
-		_check(not SaveGame.has_sticker("schnittlauchbrot"), "damaged save file: " + broken)
+		_check(not SaveGame.has_sticker("liptauer"), "damaged save file: " + broken)
 	_check(SaveGame.has_sticker("a"), "good entries survive")
 	_remove_save()
 	SaveGame.load_progress()
 	SaveGame.add_sticker("probe")
 	SaveGame.load_progress()
 	_check(SaveGame.has_sticker("probe"), "sticker is still there after loading")
+	var full := FullTablet.new()
+	full.path = _save_path
+	full.load_progress()
+	full.add_sticker("kein_platz")
+	full.free()
+	SaveGame.load_progress()
+	_check(SaveGame.has_sticker("probe"), "a full tablet does not damage the old progress")
+	_check(not FileAccess.file_exists(_save_path + ".neu"), "no half file stays behind")
 	_remove_save()
 	SaveGame.load_progress()
 
@@ -128,6 +148,8 @@ func _test_recipes() -> void:
 		pictures.append_array(recipe.dish_images)
 		for ingredient in recipe.ingredients:
 			pictures.append(ingredient.image)
+		for region in recipe.regions:
+			pictures.append(region.flag)
 		for step in recipe.steps:
 			_check(ResourceLoader.exists("res://scenes/gestures/%s.tscn" % step.gesture), "gesture exists: " + step.gesture)
 			_check(not step.text.is_empty() and not step.icon.is_empty(), "step has text and icon")
@@ -202,6 +224,45 @@ func _test_foreign_pictures() -> void:
 	_check(gesture.get("_finished") as bool, "spreading works on a square picture with a missing layer")
 	gesture.queue_free()
 
+	# The same round food as a small and as a huge scan: on the screen it is equally big.
+	var radii: Array[float] = []
+	for picture_size: Vector2i in [Vector2i(300, 200), Vector2i(1800, 1200)]:
+		var food := _make_picture(picture_size)
+		var tear_step := RecipeStep.new()
+		tear_step.base_images = ["pfanne"]
+		tear_step.ingredient_image = "test_bild"
+		var tear := await _open_gesture("tear", tear_step)
+		radii.append(tear.get("_radius") as float)
+		var hint := tear.call("_hint_points") as PackedVector2Array
+		_check(GestureBase.BOARD_RECT.grow(100).has_point(hint[1]), "the hand stays at the food: %s" % picture_size)
+		tear.queue_free()
+		food.take_over_path("")
+	_check(absf(radii[0] - radii[1]) < 1.0, "tearing does not depend on the size of the scan: %s" % [radii])
+
+	# A thick roll of dough: every strip has to be drawn. Lost strips are only seen as "ERROR" in the log.
+	var roll := _make_picture(Vector2i(400, 300))
+	var bend_step := RecipeStep.new()
+	bend_step.ingredient_image = "test_bild"
+	var bend := await _open_gesture("bend", bend_step)
+	for share: float in [0.3, 0.7, 1.0]:
+		var bent := bend.get("_bent") as PackedFloat32Array
+		bent.fill(share)
+		bend.set("_bent", bent)
+		for one: Control in bend.get("_rolls"):
+			one.queue_redraw()
+		await _wait(0.1)
+	bend.queue_free()
+	roll.take_over_path("")
+
+
+## A picture that only exists in memory, with the name "test_bild". It has no empty edges.
+func _make_picture(picture_size: Vector2i) -> ImageTexture:
+	var image := Image.create_empty(picture_size.x, picture_size.y, false, Image.FORMAT_RGBA8)
+	image.fill(Color.WHITE)
+	var picture := ImageTexture.create_from_image(image)
+	picture.take_over_path("res://art/test_bild.png")
+	return picture
+
 
 # --- Gestures one by one ---
 
@@ -237,10 +298,18 @@ func _drag(finger: int, at: Vector2) -> void:
 	Input.flush_buffered_events()
 
 
+## The first step with this gesture.
+func _step_with(gesture: String) -> RecipeStep:
+	for recipe in RecipeCatalog.load_all():
+		for step in recipe.steps:
+			if step.gesture == gesture:
+				return step
+	return null
+
+
 func _test_gestures() -> void:
-	var recipe := RecipeCatalog.load_all()[0]
 	# Tap: wrong places only wiggle, two fingers complete it once.
-	var tap := await _open_gesture("tap_place", recipe.steps[0])
+	var tap := await _open_gesture("tap_place", _step_with("tap_place"))
 	var tapped := _count_completed(tap)
 	_touch(0, Vector2(1880, 1180), true)
 	_touch(0, Vector2(1880, 1180), false)
@@ -256,7 +325,7 @@ func _test_gestures() -> void:
 	tap.queue_free()
 
 	# Spread: 79 % is not enough, 80 % is.
-	var spread := await _open_gesture("spread", recipe.steps[1])
+	var spread := await _open_gesture("spread", _step_with("spread"))
 	var values: Array[float] = []
 	spread.progress.connect(func(value: float) -> void: values.append(value))
 	var mask := spread.get("_mask") as PaintMask
@@ -271,7 +340,7 @@ func _test_gestures() -> void:
 	spread.queue_free()
 
 	# Cut: along the chives does nothing, slanted and zigzag swipes count, a fast jump counts once.
-	var cut := await _open_gesture("cut_swipe", recipe.steps[2])
+	var cut := await _open_gesture("cut_swipe", _step_with("cut_swipe"))
 	var cuts := func() -> int: return (cut.get("_is_cut") as PackedByteArray).count(1)
 	_swipe([Vector2(560, 700), Vector2(1540, 720)])
 	_check(cuts.call() == 0, "swiping along the chives does not cut")
@@ -289,7 +358,7 @@ func _test_gestures() -> void:
 	cut.queue_free()
 
 	# Sprinkle: starting on the bread does nothing, letting go early keeps what has fallen.
-	var sprinkle := await _open_gesture("sprinkle", recipe.steps[3])
+	var sprinkle := await _open_gesture("sprinkle", _step_with("sprinkle"))
 	var fallen := func() -> int: return (sprinkle.get("_bits") as Array).size()
 	var bowl := GestureBase.SOURCE_RECT.get_center()
 	var food := GestureBase.FOOD_RECT.get_center()
@@ -311,7 +380,7 @@ func _test_gestures() -> void:
 	_test_long_names()
 
 	# Stuck: the hand appears by itself, a touch hides it, and it comes back even after wrong touches.
-	var stuck := await _open_gesture("cut_swipe", recipe.steps[2])
+	var stuck := await _open_gesture("cut_swipe", _step_with("cut_swipe"))
 	stuck.hint_delay = 0.3
 	_check(not stuck.is_hint_visible(), "no hand at the start")
 	await _wait(0.5)
@@ -547,6 +616,22 @@ func _test_new_gestures() -> void:
 	_check(wrapped[0] == 1, "wrapped up")
 	wrap.queue_free()
 
+	# The last two flaps with two fingers. The second one lets go while the first flap still falls shut.
+	wrap = await _open_gesture("wrap", steps["wrap"])
+	wrapped = _count_completed(wrap)
+	for i in 3:
+		_swipe([edges[i], food])
+	_touch(0, edges[3], true)
+	_touch(1, edges[4], true)
+	_drag(0, edges[3].lerp(food, 0.6))
+	_drag(1, edges[4].lerp(food, 0.6))
+	_touch(0, edges[3].lerp(food, 0.6), false)
+	await _wait(0.08)
+	_touch(1, edges[4].lerp(food, 0.6), false)
+	await _wait(1.6)
+	_check(wrapped[0] == 1, "wrapped up, although the last two flaps close one shortly after the other")
+	wrap.queue_free()
+
 	# Knead: pressing alone also works.
 	var knead := await _open_gesture("knead", steps["knead"])
 	var kneaded := _count_completed(knead)
@@ -572,6 +657,26 @@ func _test_new_gestures() -> void:
 	await _wait(1.1)
 	_check(bent[0] == 1, "all ends are bent")
 	bend.queue_free()
+
+	# Braid: from above and from below in turns, the wrong side does nothing.
+	var braid := await _open_gesture("braid", steps["braid"])
+	var plaited := _count_completed(braid)
+	var pull := braid.call("_hint_points") as PackedVector2Array
+	var other := Vector2(pull[0].x, 2.0 * food.y - pull[0].y)
+	_swipe([other, food])
+	_check((braid.get("_crossing") as int) == 0 and is_zero_approx(braid.get("_pulled") as float), "the strand has to wait for its turn")
+	_swipe([pull[0], pull[0].lerp(pull[1], 0.5)])
+	_check((braid.get("_crossing") as int) == 0 and (braid.get("_pulled") as float) > 0.3, "half a pull stays where it is")
+	_swipe([braid.call("_end") as Vector2, pull[1]])
+	_check((braid.get("_crossing") as int) == 1, "two short pulls make one crossing")
+	_swipe([other, food - Vector2(0, 40)])
+	_check((braid.get("_crossing") as int) == 2, "then the strand from the other side")
+	for i in 4:
+		pull = braid.call("_hint_points") as PackedVector2Array
+		_swipe([pull[0], pull[1]])
+	await _wait(1.8)
+	_check(plaited[0] == 1, "six crossings make the plait")
+	braid.queue_free()
 
 	# Stretch: pushing together does nothing, both directions are needed.
 	var stretch := await _open_gesture("stretch", steps["stretch"])
@@ -882,6 +987,15 @@ func _play_step(step: RecipeStep, index: int) -> void:
 					await _mouse_up()
 				if i == 1:
 					await _shot(middle)
+		"braid":
+			for i in 6:
+				var pull := _gesture().call("_hint_points") as PackedVector2Array
+				await _mouse_down(pull[0])
+				await _path([pull[0].lerp(pull[1], 0.5)])
+				if i == 3:
+					await _shot(middle)
+				await _path([pull[1]])
+				await _mouse_up()
 		"bake":
 			await _mouse_down(source)
 			await _path([food])
@@ -1031,6 +1145,10 @@ func _find_button(title: String) -> Button:
 
 func _check_screen(screen: String) -> void:
 	var area := get_viewport().get_visible_rect()
+	if screen == "recipe_card":
+		var panel := (_game.find_child("IngredientPanel", true, false) as Control).get_global_rect()
+		for button in _buttons():
+			_check(not panel.intersects(button.get_global_rect()), "recipe_card: no button lies on the ingredients")
 	for node in _game.find_children("*", "Label", true, false):
 		var label := node as Label
 		if not label.is_visible_in_tree() or label.get_parent_control().get_global_rect().size.x < 1.0:

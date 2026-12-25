@@ -1,0 +1,177 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Mehl"
+amount = "350 g"
+image = "mehl"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Milch"
+amount = "190 ml"
+image = "milch"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Germ"
+amount = "30 g"
+image = "germ"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Eier"
+amount = "3"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Butter"
+amount = "30 g"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Hagelzucker"
+amount = "2 Löffel"
+image = "schuessel_hagelzucker"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Mehl in die Schüssel!"
+voice = "striezel_schritt_1"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "mehl"
+result_image = "mehl_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+card_text = "Gib Mehl und 30 Gramm Zucker in eine Schüssel."
+card_voice = "striezel_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib Germ dazu!"
+voice = "striezel_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+ingredient_image = "germ"
+result_image = "germ_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel")
+card_text = "Bröckel Germ dazu."
+card_voice = "striezel_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "separate"
+text = "Gib die Dotter dazu!"
+voice = "striezel_schritt_3"
+icon = "symbol_trennen"
+amount = 2
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel")
+ingredient_image = "ei"
+piece_image = "dotter_rein"
+result_image = "dotter_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel", "dotter_in_schuessel")
+card_text = "Gib zwei Dotter dazu."
+card_voice = "striezel_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die Milch dazu!"
+voice = "striezel_schritt_4"
+icon = "symbol_giessen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel", "dotter_in_schuessel")
+ingredient_image = "milch"
+piece_image = "milchtropfen"
+result_image = "striezelmilch_in_schuessel"
+card_images = PackedStringArray("schuessel", "striezelmilch_in_schuessel")
+card_text = "Gieß warme Milch dazu."
+card_voice = "striezel_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet den Germteig!"
+voice = "striezel_schritt_5"
+icon = "symbol_kneten"
+ingredient_image = "striezelteig_broeselig"
+result_image = "striezelteig"
+card_images = PackedStringArray("striezelteig")
+card_text = "Knet Butter und Salz ein. Lass den Teig zugedeckt aufgehen."
+card_voice = "striezel_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "shape"
+text = "Roll drei Stränge!"
+voice = "striezel_schritt_6"
+icon = "symbol_handrollen"
+amount = 3
+ingredient_image = "strang_stueck"
+tool_image = "hand"
+result_image = "strang_geformt"
+card_images = PackedStringArray("strang_geformt")
+card_text = "Roll drei Stränge. Sie sollen gleich lang sein."
+card_voice = "striezel_karte_6"
+
+[sub_resource type="Resource" id="schritt_7"]
+script = ExtResource("2")
+gesture = "braid"
+text = "Flicht den Striezel!"
+voice = "striezel_schritt_7"
+icon = "symbol_flechten"
+ingredient_image = "strang"
+result_image = "striezel_roh"
+card_images = PackedStringArray("striezel_roh")
+card_text = "Leg den linken Strang über den mittleren, dann den rechten."
+card_voice = "striezel_karte_7"
+
+[sub_resource type="Resource" id="schritt_8"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu Hagelzucker drüber!"
+voice = "striezel_schritt_8"
+icon = "symbol_streuen"
+base_images = PackedStringArray("blech", "striezel_am_blech")
+ingredient_image = "schuessel_hagelzucker"
+tool_image = "hagelzucker_prise"
+piece_image = "hagelzucker_korn"
+result_image = "hagelzucker_am_blech"
+card_images = PackedStringArray("blech", "striezel_am_blech", "hagelzucker_am_blech")
+card_text = "Bestreich ihn mit Ei. Streu Hagelzucker drüber."
+card_voice = "striezel_karte_8"
+
+[sub_resource type="Resource" id="schritt_9"]
+script = ExtResource("2")
+gesture = "bake"
+text = "Schieb den Striezel ins Rohr!"
+voice = "striezel_schritt_9"
+icon = "symbol_backen"
+needs_adult = true
+base_images = PackedStringArray("rohr_offen", "rohr_zu")
+ingredient_image = "striezel_blech_roh"
+result_image = "striezel_blech_fertig"
+card_images = PackedStringArray("striezel_blech_fertig")
+card_text = "Backt ihn 30 Minuten bei 170 Grad. Mahlzeit!"
+card_voice = "striezel_karte_9"
+
+[resource]
+script = ExtResource("1")
+id = "striezel"
+title = "Striezel"
+order = 210
+dish_images = PackedStringArray("teller", "striezel_am_teller")
+in_bowl = true
+sticker_image = "pickerl_striezel"
+finish_text = "Mahlzeit! Poldi isst deinen Striezel."
+finish_voice = "striezel_fertig"
+makes = "für 1 Striezel"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9")])

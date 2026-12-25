@@ -7,26 +7,31 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Eier"
+amount = "4"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "130 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Milch"
+amount = "¼ l"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Butter"
+amount = "50 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Zucker"
+amount = "50 g"
 image = "schuessel_zucker"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -125,7 +130,7 @@ ingredient_image = "krug_teig"
 piece_image = "teigtropfen"
 result_image = "schmarrn_hell"
 card_images = PackedStringArray("pfanne", "schmarrn_hell")
-card_text = "Gießt den Teig in die heiße Pfanne mit Butter."
+card_text = "Gießt den Teig in heiße Butter, gern mit Rosinen."
 card_voice = "kaiserschmarrn_karte_7"
 
 [sub_resource type="Resource" id="schritt_8"]
@@ -196,5 +201,6 @@ in_bowl = true
 sticker_image = "pickerl_kaiserschmarrn"
 finish_text = "Mahlzeit! Poldi isst deinen Kaiserschmarrn."
 finish_voice = "kaiserschmarrn_fertig"
+makes = "für 3"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9"), SubResource("schritt_10"), SubResource("schritt_11")])

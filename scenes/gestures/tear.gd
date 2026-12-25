@@ -15,6 +15,7 @@ var _pieces: Array[Node2D] = []
 var _middles: PackedFloat32Array = []
 var _is_loose: PackedByteArray = []
 var _pulled: Dictionary[int, float] = {}
+## Middle and size of the food on the screen, whatever size the picture has.
 var _centre: Vector2
 var _radius := 0.0
 
@@ -32,7 +33,7 @@ func _build() -> void:
 	used.size *= picture_size / 96.0
 	var middle := used.get_center()
 	_centre = FOOD_RECT.get_center() + (middle - picture_size / 2.0) * factor
-	_radius = maxf(used.size.x, used.size.y) / 2.0
+	_radius = maxf(used.size.x, used.size.y) / 2.0 * factor
 	var tears: Array[PackedVector2Array] = []
 	for i in PIECES:
 		tears.append(_make_tear(TAU * (i + randf_range(-0.15, 0.15)) / PIECES))
@@ -61,13 +62,12 @@ func _add_piece(texture: Texture2D, middle: Vector2, factor: float, first: Packe
 		outline.append(second[i])
 	var uv: PackedVector2Array = []
 	for point in outline:
-		uv.append(point + middle)
+		uv.append(point / factor + middle)
 	var piece := Polygon2D.new()
 	piece.texture = texture
 	piece.polygon = outline
 	piece.uv = uv
 	piece.position = _centre
-	piece.scale = Vector2.ONE * factor
 	add_child(piece)
 	# The soft inside shows at the torn edges.
 	for line: PackedVector2Array in [first, second]:

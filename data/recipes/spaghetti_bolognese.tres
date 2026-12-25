@@ -1,0 +1,170 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Spaghetti"
+amount = "500 g"
+image = "spaghetti_roh"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Faschiertes"
+amount = "500 g"
+image = "faschiertes_teller"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Karotten"
+amount = "150 g"
+image = "karotte"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Zwiebel"
+amount = "½"
+image = "zwiebel"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Paradeiser"
+amount = "1 Dose"
+image = "paradeiser"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Parmesan"
+amount = "50 g"
+image = "parmesan"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid die Karotten!"
+voice = "spaghetti_bolognese_schritt_1"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "karotten"
+tool_image = "messer"
+result_image = "karotten_geschnitten"
+card_images = PackedStringArray("karotten_geschnitten")
+card_text = "Schneidet Karotten und Sellerie klein."
+card_voice = "spaghetti_bolognese_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid die Zwiebel!"
+voice = "spaghetti_bolognese_schritt_2"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "zwiebel_geschaelt"
+tool_image = "messer"
+result_image = "zwiebel_geschnitten"
+card_images = PackedStringArray("zwiebel_geschnitten")
+card_text = "Schneidet die Zwiebel klein."
+card_voice = "spaghetti_bolognese_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Faschierte in den Topf!"
+voice = "spaghetti_bolognese_schritt_3"
+icon = "symbol_tippen"
+sound = "brutzeln"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "gemuese_im_topf")
+ingredient_image = "faschiertes_teller"
+result_image = "faschiertes_im_topf"
+card_images = PackedStringArray("topf_leer", "gemuese_im_topf", "faschiertes_im_topf")
+card_text = "Röstet das Gemüse in Öl, dann das Fleisch."
+card_voice = "spaghetti_bolognese_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr das Faschierte um!"
+voice = "spaghetti_bolognese_schritt_4"
+icon = "symbol_ruehren"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "gemuese_im_topf", "faschiertes_im_topf")
+tool_image = "kochloeffel"
+result_image = "faschiertes_braun_im_topf"
+card_images = PackedStringArray("topf_leer", "faschiertes_braun_im_topf")
+card_text = "Rührt um, bis das Fleisch braun ist."
+card_voice = "spaghetti_bolognese_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß die Paradeiser dazu!"
+voice = "spaghetti_bolognese_schritt_5"
+icon = "symbol_giessen"
+needs_adult = true
+base_images = PackedStringArray("topf_leer", "faschiertes_braun_im_topf")
+ingredient_image = "krug_paradeiser"
+piece_image = "paradeistropfen"
+result_image = "sugo_im_topf"
+card_images = PackedStringArray("topf_leer", "sugo_im_topf")
+card_text = "Paradeiser dazu. Eine halbe Stunde dünsten."
+card_voice = "spaghetti_bolognese_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Gib die Spaghetti ins Wasser!"
+voice = "spaghetti_bolognese_schritt_6"
+icon = "symbol_ziehen"
+amount = 3
+needs_adult = true
+base_images = PackedStringArray("topf")
+ingredient_image = "spaghetti_roh"
+result_image = "spaghetti_im_topf"
+card_images = PackedStringArray("topf", "spaghetti_im_topf")
+card_text = "Kocht die Spaghetti in viel Salzwasser."
+card_voice = "spaghetti_bolognese_karte_6"
+
+[sub_resource type="Resource" id="schritt_7"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Sugo drauf!"
+voice = "spaghetti_bolognese_schritt_7"
+icon = "symbol_tippen"
+base_images = PackedStringArray("teller", "spaghetti_am_teller")
+ingredient_image = "sugo_schuessel"
+result_image = "sugo_am_teller"
+card_images = PackedStringArray("teller", "spaghetti_am_teller", "sugo_am_teller")
+card_text = "Gib Spaghetti auf den Teller und Sugo drauf."
+card_voice = "spaghetti_bolognese_karte_7"
+
+[sub_resource type="Resource" id="schritt_8"]
+script = ExtResource("2")
+gesture = "grate"
+text = "Reib Parmesan drüber!"
+voice = "spaghetti_bolognese_schritt_8"
+icon = "symbol_hobeln"
+base_images = PackedStringArray("teller", "spaghetti_am_teller", "sugo_am_teller")
+ingredient_image = "parmesan"
+tool_image = "reibe"
+piece_image = "kaesefaden"
+result_image = "parmesan_am_teller"
+card_images = PackedStringArray("teller", "spaghetti_am_teller", "sugo_am_teller", "parmesan_am_teller")
+card_text = "Reib Parmesan drüber. Mahlzeit!"
+card_voice = "spaghetti_bolognese_karte_8"
+
+[resource]
+script = ExtResource("1")
+id = "spaghetti_bolognese"
+title = "Spaghetti Bolognese"
+order = 190
+dish_images = PackedStringArray("teller", "spaghetti_am_teller", "sugo_am_teller", "parmesan_am_teller")
+in_bowl = true
+sticker_image = "pickerl_spaghetti_bolognese"
+finish_text = "Mahlzeit! Poldi isst deine Spaghetti."
+finish_voice = "spaghetti_bolognese_fertig"
+makes = "für 5"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8")])
