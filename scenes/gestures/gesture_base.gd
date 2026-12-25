@@ -151,6 +151,35 @@ func _rest_tool() -> void:
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+## A free picture around a centre point, for example a falling bit.
+func _add_picture(picture: String, picture_size: Vector2, centre: Vector2) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = Art.texture(picture)
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.size = picture_size
+	node.pivot_offset = picture_size / 2.0
+	node.position = centre - picture_size / 2.0
+	add_child(node)
+	return node
+
+
+## Fades the result picture in and the loose bits out, so that the dish looks the same in every step.
+func _blend_into_result(food: FoodStack, bits: Array[TextureRect] = []) -> void:
+	var tween := create_tween()
+	tween.tween_interval(0.25)
+	if not step.result_image.is_empty():
+		var result := food.add_picture(step.result_image)
+		result.modulate.a = 0.0
+		tween.tween_property(result, "modulate:a", 1.0, 0.4)
+	else:
+		tween.tween_interval(0.4)
+	for bit in bits:
+		tween.parallel().tween_property(bit, "modulate:a", 0.0, 0.4)
+	await tween.finished
+
+
 ## A little shake that says "touch me".
 func _wiggle(node: Control) -> void:
 	node.pivot_offset = node.size / 2.0
