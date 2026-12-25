@@ -43,7 +43,7 @@ icon = "symbol_kneten"
 ingredient_image = "erdaepfelteig_broeselig"
 result_image = "erdaepfelteig"
 card_images = PackedStringArray("erdaepfelteig")
-card_text = "Zerdrück gekochte Erdäpfel. Knet Mehl, Dotter, Grieß und Butter ein."
+card_text = "Zerdrück gekochte Erdäpfel. Knet Mehl und Dotter ein."
 card_voice = "mohnnudeln_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]

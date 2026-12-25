@@ -43,7 +43,7 @@ icon = "symbol_kneten"
 ingredient_image = "faschiertes_broeselig"
 result_image = "faschiertes"
 card_images = PackedStringArray("faschiertes")
-card_text = "Knet Faschiertes, Ei, Brösel, Zwiebel und Salz. Danach Hände waschen!"
+card_text = "Knet Fleisch, Ei, Brösel und Zwiebel. Danach Hände waschen!"
 card_voice = "stephaniebraten_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -70,7 +70,7 @@ icon = "symbol_einwickeln"
 base_images = PackedStringArray("faschiertes_fladen", "eier_auf_fladen")
 result_image = "braten_roh"
 card_images = PackedStringArray("braten_roh")
-card_text = "Schlag das Fleisch drüber. Form einen Wecken und streich ihn glatt."
+card_text = "Schlag das Fleisch drüber. Streich den Wecken glatt."
 card_voice = "stephaniebraten_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]

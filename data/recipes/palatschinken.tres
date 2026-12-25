@@ -41,7 +41,7 @@ ingredient_image = "ei"
 piece_image = "dotter"
 result_image = "eier_in_schuessel"
 card_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in_schuessel")
-card_text = "Verrühr Mehl, Milch und etwas Salz. Gib zwei Eier und einen Dotter dazu."
+card_text = "Verrühr Mehl, Milch, Salz, zwei Eier und einen Dotter."
 card_voice = "palatschinken_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]

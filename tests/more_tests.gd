@@ -160,6 +160,9 @@ func _test_recipe_rules() -> void:
 			_check(_has_picture(picture), "%s: dish picture %s" % [name_of, picture])
 		for ingredient in recipe.ingredients:
 			_check(not ingredient.text.is_empty() and _has_picture(ingredient.image), "%s: ingredient %s" % [name_of, ingredient.text])
+		for region in recipe.regions:
+			_check(not region.dish_name.is_empty() and not region.region.is_empty() and _has_picture(region.flag),
+					"%s: name in %s" % [name_of, region.region])
 		_check_voice(readme, recipe.finish_voice, "%s_fertig" % recipe.id, recipe.finish_text)
 		for i in recipe.steps.size():
 			_check_step(readme, recipe, i)

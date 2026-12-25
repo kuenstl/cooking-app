@@ -47,6 +47,8 @@ The developer works on Ubuntu.
   pictures share their heights. One-line names go through `FitText`, because names get long. With more
   than six dishes the shelf is swiped, and a dish cut off at the edge shows it. The cookbook
   page does the same upwards with more than eight.
+- A dish with other names in other states has `regions` (`RecipeRegion`): the recipe card shows them with plain flags.
+  Kasnocken is the only one: Kasnocken (Salzburg), Kasspatzln (Tirol), Käsknöpfle or Kässpätzle (Vorarlberg).
 - `FoodStack` draws layers on top of a base picture and clips them to its shape.
 
 ## Adding a dish

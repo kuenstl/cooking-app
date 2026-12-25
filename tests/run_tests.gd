@@ -117,6 +117,8 @@ func _test_recipes() -> void:
 		pictures.append_array(recipe.dish_images)
 		for ingredient in recipe.ingredients:
 			pictures.append(ingredient.image)
+		for region in recipe.regions:
+			pictures.append(region.flag)
 		for step in recipe.steps:
 			_check(ResourceLoader.exists("res://scenes/gestures/%s.tscn" % step.gesture), "gesture exists: " + step.gesture)
 			_check(not step.text.is_empty() and not step.icon.is_empty(), "step has text and icon")
@@ -921,6 +923,10 @@ func _find_button(title: String) -> Button:
 
 func _check_screen(screen: String) -> void:
 	var area := get_viewport().get_visible_rect()
+	if screen == "recipe_card":
+		var panel := (_game.find_child("IngredientPanel", true, false) as Control).get_global_rect()
+		for button in _buttons():
+			_check(not panel.intersects(button.get_global_rect()), "recipe_card: no button lies on the ingredients")
 	for node in _game.find_children("*", "Label", true, false):
 		var label := node as Label
 		if not label.is_visible_in_tree() or label.get_parent_control().get_global_rect().size.x < 1.0:

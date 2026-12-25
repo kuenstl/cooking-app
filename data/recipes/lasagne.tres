@@ -74,7 +74,7 @@ base_images = PackedStringArray("auflaufform", "sugo_in_form")
 ingredient_image = "lasagneblatt"
 result_image = "nudelblaetter_in_form"
 card_images = PackedStringArray("auflaufform", "nudelblaetter_in_form")
-card_text = "Leg Nudelblätter drauf. Dann wieder Sugo, Sauce und Blätter."
+card_text = "Leg Nudelblätter drauf. Dann wieder Sugo und Blätter."
 card_voice = "lasagne_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]

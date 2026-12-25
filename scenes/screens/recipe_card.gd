@@ -5,17 +5,27 @@ const TALL_SIZE := Vector2(445, 770)
 const WIDE_SIZE := Vector2(605, 376)
 ## Up to four steps stand side by side, more steps go into two rows.
 const MAX_TALL := 4
+const INGREDIENT_SIZE := Vector2(200, 130)
 
 
 func _ready() -> void:
 	%Title.text = recipe.title
+	%Title.visible = recipe.regions.is_empty()
+	%Regions.visible = not recipe.regions.is_empty()
+	for region in recipe.regions:
+		%Regions.add_child(_make_region(region))
 	%Home.pressed.connect(go.bind(&"kitchen"))
 	%Speaker.pressed.connect(Voice.say_phrase.bind("karte_einleitung"))
 	%Cookbook.pressed.connect(go.bind(&"cookbook", recipe))
 	%Again.pressed.connect(go.bind(&"cooking", recipe))
 	%Ingredients.add_child(_make_label(Phrases.text("du_brauchst"), 44))
+	# With many ingredients they move closer together, so that the panel does not grow under the buttons.
+	var needed := (%Ingredients as Control).get_combined_minimum_size().x
+	var gap := (%Ingredients as Control).get_theme_constant("separation")
+	var room := (%IngredientPanel as Control).size.x - 80.0 - needed
+	var width := minf(INGREDIENT_SIZE.x, floorf(room / maxi(recipe.ingredients.size(), 1)) - gap)
 	for ingredient in recipe.ingredients:
-		%Ingredients.add_child(_make_ingredient(ingredient))
+		%Ingredients.add_child(_make_ingredient(ingredient, width))
 	var count := recipe.steps.size()
 	var tall := count <= MAX_TALL
 	var in_a_row := count if tall else maxi(3, ceili(count / 2.0))
@@ -30,14 +40,33 @@ func _ready() -> void:
 	Voice.say_phrase("karte_einleitung")
 
 
-func _make_ingredient(ingredient: RecipeIngredient) -> Control:
+## The flag, and beside it the name of the dish above the name of the state.
+func _make_region(region: RecipeRegion) -> Control:
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 14)
+	var flag := FoodStack.new()
+	flag.custom_minimum_size = Vector2(120, 100)
+	line.add_child(flag)
+	flag.set_pictures([region.flag])
+	var words := VBoxContainer.new()
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", -14)
+	words.add_child(_make_label(region.dish_name, 50))
+	words.add_child(_make_label(region.region, 34))
+	line.add_child(words)
+	return line
+
+
+func _make_ingredient(ingredient: RecipeIngredient, width: float) -> Control:
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var picture := FoodStack.new()
-	picture.custom_minimum_size = Vector2(200, 130)
+	picture.custom_minimum_size = Vector2(width, INGREDIENT_SIZE.y)
 	box.add_child(picture)
 	picture.set_pictures([ingredient.image])
-	box.add_child(_make_label(ingredient.text, 38))
+	var label := _make_label(ingredient.text, 38)
+	box.add_child(label)
+	FitText.apply(label, 38, width)
 	return box
 
 

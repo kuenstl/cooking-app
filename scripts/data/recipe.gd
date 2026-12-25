@@ -5,6 +5,8 @@ extends Resource
 ## Never change the id later: the saved stickers use it.
 @export var id := ""
 @export var title := ""
+## Only for dishes with different names in Austria. The recipe card shows them instead of the title.
+@export var regions: Array[RecipeRegion] = []
 ## Position in the kitchen and the cookbook.
 @export var order := 0
 ## The finished dish, from bottom to top.

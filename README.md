@@ -154,6 +154,7 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
 | `loeffel` | Löffel | Löffel nach oben |
 | `baer_froh`, `baer_offen`, `baer_kaut` | Bär Poldi | Drei Bilder in gleicher Größe, damit nichts hüpft |
+| `flagge_salzburg`, `flagge_tirol`, `flagge_vorarlberg` | Fahnen auf der Rezeptkarte der Kasnocken | Nur die Landesfarben, ohne Wappen |
 | `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
 | `hintergrund_kueche`, `hintergrund_tisch` | Hintergründe | 1920x1200, ohne Durchsichtigkeit |
 | `symbol_...`, `funkeln`, `app_symbol...` | Knöpfe, Stern, App-Symbol | Bei `symbol_hand` zeigt der Finger nach oben |
@@ -206,7 +207,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `palatschinken_schritt_5` | Streich Marmelade drauf! |
 | `palatschinken_schritt_6` | Roll die Palatschinke ein! |
 | `palatschinken_fertig` | Mahlzeit! Poldi isst deine Palatschinken. |
-| `palatschinken_karte_1` | Verrühr Mehl, Milch und etwas Salz. Gib zwei Eier und einen Dotter dazu. |
+| `palatschinken_karte_1` | Verrühr Mehl, Milch, Salz, zwei Eier und einen Dotter. |
 | `palatschinken_karte_2` | Rühr den Teig glatt. Lass ihn eine halbe Stunde rasten. |
 | `palatschinken_karte_3` | Gießt etwas Teig in heiße Butter. Dreht die Pfanne. |
 | `palatschinken_karte_4` | Wendet sie zusammen und backt sie goldbraun. |
@@ -254,7 +255,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `kasnocken_schritt_5` | Reib den Käse drüber! |
 | `kasnocken_schritt_6` | Streu die Zwiebel drüber! |
 | `kasnocken_fertig` | Mahlzeit! Poldi isst deine Kasnocken. |
-| `kasnocken_karte_1` | Rühr Mehl, Eier, Milch und Salz zu einem Teig. Lass ihn zehn Minuten rasten. |
+| `kasnocken_karte_1` | Rühr Mehl, Eier, Milch und Salz zum Teig. Lass ihn rasten. |
 | `kasnocken_karte_2` | Hobelt den Teig in kochendes Salzwasser. |
 | `kasnocken_karte_3` | Röstet die Zwiebel in Butter goldbraun. |
 | `kasnocken_karte_4` | Gebt die Nocken mit Butter in die Pfanne. |
@@ -341,7 +342,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `mohnnudeln_schritt_5` | Schwenk die Nudeln im Mohn! |
 | `mohnnudeln_schritt_6` | Streu Staubzucker drüber! |
 | `mohnnudeln_fertig` | Mahlzeit! Poldi isst deine Mohnnudeln. |
-| `mohnnudeln_karte_1` | Zerdrück gekochte Erdäpfel. Knet Mehl, Dotter, Grieß und Butter ein. |
+| `mohnnudeln_karte_1` | Zerdrück gekochte Erdäpfel. Knet Mehl und Dotter ein. |
 | `mohnnudeln_karte_2` | Roll den Teig zu einer Stange. Teil sie in kleine Stücke. |
 | `mohnnudeln_karte_3` | Roll sie mit den Händen zu Nudeln mit spitzen Enden. |
 | `mohnnudeln_karte_4` | Kocht sie in Salzwasser, bis sie oben schwimmen. |
@@ -354,9 +355,9 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `stephaniebraten_schritt_5` | Schneid den Braten auf! |
 | `stephaniebraten_schritt_6` | Gieß den Saft drüber! |
 | `stephaniebraten_fertig` | Mahlzeit! Poldi isst deinen Stephaniebraten. |
-| `stephaniebraten_karte_1` | Knet Faschiertes, Ei, Brösel, Zwiebel und Salz. Danach Hände waschen! |
+| `stephaniebraten_karte_1` | Knet Fleisch, Ei, Brösel und Zwiebel. Danach Hände waschen! |
 | `stephaniebraten_karte_2` | Drück das Fleisch flach. Leg Gurkerl und harte Eier drauf. |
-| `stephaniebraten_karte_3` | Schlag das Fleisch drüber. Form einen Wecken und streich ihn glatt. |
+| `stephaniebraten_karte_3` | Schlag das Fleisch drüber. Streich den Wecken glatt. |
 | `stephaniebraten_karte_4` | Bratet ihn bei 210 Grad etwa 45 Minuten. |
 | `stephaniebraten_karte_5` | Schneidet dicke Scheiben. In der Mitte ist das Ei! |
 | `stephaniebraten_karte_6` | Gießt den Bratensaft drüber. Mahlzeit! |
@@ -395,7 +396,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `lasagne_fertig` | Mahlzeit! Poldi isst deine Lasagne. |
 | `lasagne_karte_1` | Rührt Butter, Mehl und Milch, bis es dick ist. |
 | `lasagne_karte_2` | Koch ein Sugo wie bei den Spaghetti. Streich etwas in die Form. |
-| `lasagne_karte_3` | Leg Nudelblätter drauf. Dann wieder Sugo, Sauce und Blätter. |
+| `lasagne_karte_3` | Leg Nudelblätter drauf. Dann wieder Sugo und Blätter. |
 | `lasagne_karte_4` | Oben sind Nudelblätter. Gieß die weiße Sauce drüber. |
 | `lasagne_karte_5` | Reib Parmesan drüber. Pass auf deine Finger auf! |
 | `lasagne_karte_6` | Backt sie bei 200 Grad etwa 25 Minuten. Mahlzeit! |

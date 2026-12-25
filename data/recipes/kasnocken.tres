@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/recipe_region.gd" id="4"]
 
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
@@ -39,7 +40,7 @@ base_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in
 tool_image = "kochloeffel"
 result_image = "nockenteig_in_schuessel"
 card_images = PackedStringArray("schuessel", "nockenteig_in_schuessel")
-card_text = "Rühr Mehl, Eier, Milch und Salz zu einem Teig. Lass ihn zehn Minuten rasten."
+card_text = "Rühr Mehl, Eier, Milch und Salz zum Teig. Lass ihn rasten."
 card_voice = "kasnocken_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -117,10 +118,29 @@ card_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken"
 card_text = "Streu die Zwiebel drüber. Mahlzeit!"
 card_voice = "kasnocken_karte_6"
 
+[sub_resource type="Resource" id="land_1"]
+script = ExtResource("4")
+dish_name = "Kasnocken"
+region = "Salzburg"
+flag = "flagge_salzburg"
+
+[sub_resource type="Resource" id="land_2"]
+script = ExtResource("4")
+dish_name = "Kasspatzln"
+region = "Tirol"
+flag = "flagge_tirol"
+
+[sub_resource type="Resource" id="land_3"]
+script = ExtResource("4")
+dish_name = "Käsknöpfle"
+region = "Vorarlberg"
+flag = "flagge_vorarlberg"
+
 [resource]
 script = ExtResource("1")
 id = "kasnocken"
-title = "Kasnocken"
+title = "Kasnocken / Kässpätzle"
+regions = Array[ExtResource("4")]([SubResource("land_1"), SubResource("land_2"), SubResource("land_3")])
 order = 90
 dish_images = PackedStringArray("pfanne", "nocken_in_pfanne", "kaese_auf_nocken", "zwiebel_auf_nocken")
 in_bowl = true
