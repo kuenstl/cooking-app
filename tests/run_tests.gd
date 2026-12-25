@@ -222,6 +222,45 @@ func _test_foreign_pictures() -> void:
 	_check(gesture.get("_finished") as bool, "spreading works on a square picture with a missing layer")
 	gesture.queue_free()
 
+	# The same round food as a small and as a huge scan: on the screen it is equally big.
+	var radii: Array[float] = []
+	for picture_size: Vector2i in [Vector2i(300, 200), Vector2i(1800, 1200)]:
+		var food := _make_picture(picture_size)
+		var tear_step := RecipeStep.new()
+		tear_step.base_images = ["pfanne"]
+		tear_step.ingredient_image = "test_bild"
+		var tear := await _open_gesture("tear", tear_step)
+		radii.append(tear.get("_radius") as float)
+		var hint := tear.call("_hint_points") as PackedVector2Array
+		_check(GestureBase.BOARD_RECT.grow(100).has_point(hint[1]), "the hand stays at the food: %s" % picture_size)
+		tear.queue_free()
+		food.take_over_path("")
+	_check(absf(radii[0] - radii[1]) < 1.0, "tearing does not depend on the size of the scan: %s" % [radii])
+
+	# A thick roll of dough: every strip has to be drawn. Lost strips are only seen as "ERROR" in the log.
+	var roll := _make_picture(Vector2i(400, 300))
+	var bend_step := RecipeStep.new()
+	bend_step.ingredient_image = "test_bild"
+	var bend := await _open_gesture("bend", bend_step)
+	for share: float in [0.3, 0.7, 1.0]:
+		var bent := bend.get("_bent") as PackedFloat32Array
+		bent.fill(share)
+		bend.set("_bent", bent)
+		for one: Control in bend.get("_rolls"):
+			one.queue_redraw()
+		await _wait(0.1)
+	bend.queue_free()
+	roll.take_over_path("")
+
+
+## A picture that only exists in memory, with the name "test_bild". It has no empty edges.
+func _make_picture(picture_size: Vector2i) -> ImageTexture:
+	var image := Image.create_empty(picture_size.x, picture_size.y, false, Image.FORMAT_RGBA8)
+	image.fill(Color.WHITE)
+	var picture := ImageTexture.create_from_image(image)
+	picture.take_over_path("res://art/test_bild.png")
+	return picture
+
 
 # --- Gestures one by one ---
 
