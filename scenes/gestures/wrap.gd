@@ -154,12 +154,20 @@ func _grab(finger: int, at: Vector2) -> void:
 	var angle := (at - FOOD_RECT.get_center()).angle()
 	var best := -1
 	for i in FLAPS:
-		if _closed[i] >= 1.0 or _held.values().has(i):
+		if _closed[i] >= 1.0 or _is_pulled(i):
 			continue
 		if best < 0 or absf(angle_difference(_angle(i), angle)) < absf(angle_difference(_angle(best), angle)):
 			best = i
 	if best >= 0:
+		var resting: Variant = _held.find_key(best)
+		if resting != null:
+			_held.erase(resting)
 		_held[finger] = best
+
+
+## A resting hand only lies on a flap, so another finger may take it. A flap that is being pulled stays with its finger.
+func _is_pulled(index: int) -> bool:
+	return _held.values().has(index) and _closed[index] > 0.02
 
 
 func _flap_done() -> void:
