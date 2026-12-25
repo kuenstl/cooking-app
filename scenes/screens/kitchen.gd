@@ -3,8 +3,10 @@ extends Screen
 
 ## The upper row stands on the shelf, the lower row on the counter.
 const PLACE_HEIGHT := 372.0
-const PLACE_WIDTH := 430.0
 const MAX_PLACE_WIDTH := 560.0
+## With more columns than fit, half a dish at the edge shows that the shelf can be swiped.
+const MAX_COLUMNS := 3
+const COLUMNS_IN_VIEW := 3.4
 const MAX_IN_ONE_ROW := 2
 
 @onready var _dishes: GridContainer = %Dishes
@@ -12,10 +14,10 @@ const MAX_IN_ONE_ROW := 2
 
 func _ready() -> void:
 	var dishes := RecipeCatalog.load_all()
-	# Further columns can be reached by swiping.
 	_dishes.columns = maxi(1, dishes.size() if dishes.size() <= MAX_IN_ONE_ROW else ceili(dishes.size() / 2.0))
 	var scroll := %DishScroll as ScrollContainer
-	var width := clampf(scroll.size.x / _dishes.columns, PLACE_WIDTH, MAX_PLACE_WIDTH)
+	var in_view := float(_dishes.columns) if _dishes.columns <= MAX_COLUMNS else COLUMNS_IN_VIEW
+	var width := floorf(minf(scroll.size.x / in_view, MAX_PLACE_WIDTH))
 	for dish in dishes:
 		_dishes.add_child(_make_place(dish, width))
 	%Title.text = Phrases.text("kueche_begruessung")

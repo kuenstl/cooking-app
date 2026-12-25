@@ -3,7 +3,8 @@
 Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte österreichische Gerichte mit Fingergesten.
 Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 
-Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer** und **Erdäpfelsalat**. Gegessen wird mit Bär Poldi.
+Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat,
+Palatschinken, Frittatensuppe** und **Grießnockerlsuppe**. Gegessen wird mit Bär Poldi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -102,13 +103,13 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `schuessel_schnittlauch`, `schnittlauch_prise`, `schnittlauch_ringerl` | Schüssel, Prise, ein Ringerl | |
 | `messer`, `buttermesser` | Messer | Spitze nach oben |
 | `brett` | Schneidbrett | Quer |
-| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe` | Zutaten | |
-| `schuessel`, `topf` | Schüssel und Topf | Genau von oben gezeichnet |
-| `..._in_schuessel`, `erdaepfel_im_topf` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
+| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess` | Zutaten | |
+| `schuessel`, `topf`, `suppentopf`, `teller` | Schüssel, Töpfe, Teller | Genau von oben gezeichnet |
+| `..._in_schuessel`, `..._im_topf`, `palatschinken_am_teller` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
 | `gurke`, `erdapfel` | ganz, mit Schale | Quer liegend |
 | `gurke_geschaelt`, `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
 | `gurkerl`, `gurkerl_geschnitten` | Essiggurkerl ganz und geschnitten | Beide in gleicher Bildgröße |
-| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen` | kleine Teile, die fallen | |
+| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `teigtropfen`, `suppentropfen` | kleine Teile, die fallen | |
 | `gurke_stueck`, `hobel` | halbe Gurke, Gurkenhobel | Hochkant |
 | `liptauer` | Aufstrich auf dem Brot | Gleiche Bildgröße wie `brot` |
 | `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
@@ -117,7 +118,13 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `schaeler` | Sparschäler | Klinge nach oben |
 | `regal` | Regal in der Küche | Quer. Die Gerichte stehen auf der Oberkante |
 | `buch_offen`, `pickerl_platz` | offenes Kochbuch, leerer Platz für ein Pickerl | |
-| `krug` | Krug mit Marinade | Ausguss nach rechts |
+| `krug`, `krug_teig`, `krug_suppe` | Krüge | Ausguss nach rechts |
+| `ei`, `ei_sprung`, `ei_offen`, `dotter` | Ei ganz, angeschlagen, offen, Dotter | `ei` und `ei_sprung` in gleicher Bildgröße |
+| `pfanne`, `palatschinke_hell`, `palatschinke`, `marmelade_gestrichen` | Pfanne und was darin oder darauf liegt | Alle vier in gleicher Bildgröße, damit alles übereinander passt |
+| `rolle_hoch`, `palatschinke_rolle`, `palatschinke_rolle_marmelade` | gerollte Palatschinke | `rolle_hoch` hochkant, die anderen quer |
+| `frittaten_geschnitten`, `frittaten` | geschnittene Rolle, ein Häufchen Frittaten | `frittaten_geschnitten` in gleicher Bildgröße wie `palatschinke_rolle` |
+| `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
+| `loeffel` | Löffel | Löffel nach oben |
 | `baer_froh`, `baer_offen`, `baer_kaut` | Bär Poldi | Drei Bilder in gleicher Größe, damit nichts hüpft |
 | `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
 | `hintergrund_kueche`, `hintergrund_tisch` | Hintergründe | 1920x1200, ohne Durchsichtigkeit |
@@ -184,6 +191,45 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `erdaepfelsalat_karte_4` | Gieß warme Suppe, Essig, Öl und Salz drüber. |
 | `erdaepfelsalat_karte_5` | Rühr alles vorsichtig um. |
 | `erdaepfelsalat_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
+| `palatschinken_schritt_1` | Schlag die Eier auf! |
+| `palatschinken_schritt_2` | Rühr den Teig glatt! |
+| `palatschinken_schritt_3` | Gieß den Teig in die Pfanne! |
+| `palatschinken_schritt_4` | Wirf die Palatschinke hoch! |
+| `palatschinken_schritt_5` | Streich Marmelade drauf! |
+| `palatschinken_schritt_6` | Roll die Palatschinke ein! |
+| `palatschinken_fertig` | Mahlzeit! Poldi isst deine Palatschinken. |
+| `palatschinken_karte_1` | Gib Mehl, Milch, Eier und etwas Salz in eine Schüssel. |
+| `palatschinken_karte_2` | Rühr den Teig glatt. |
+| `palatschinken_karte_3` | Gießt etwas Teig in die heiße Pfanne mit Butter. |
+| `palatschinken_karte_4` | Wendet sie zusammen und backt sie goldbraun. |
+| `palatschinken_karte_5` | Streich Marmelade drauf. |
+| `palatschinken_karte_6` | Roll sie ein. Staubzucker drauf. Mahlzeit! |
+| `frittatensuppe_schritt_1` | Wirf die Palatschinke hoch! |
+| `frittatensuppe_schritt_2` | Roll die Palatschinke ein! |
+| `frittatensuppe_schritt_3` | Schneid dünne Streifen! |
+| `frittatensuppe_schritt_4` | Gib die Frittaten in die Schüssel! |
+| `frittatensuppe_schritt_5` | Gieß die Suppe drüber! |
+| `frittatensuppe_schritt_6` | Streu den Schnittlauch drüber! |
+| `frittatensuppe_fertig` | Mahlzeit! Poldi isst deine Frittatensuppe. |
+| `frittatensuppe_karte_1` | Backt zusammen dünne Palatschinken. |
+| `frittatensuppe_karte_2` | Lass sie auskühlen und roll sie ein. |
+| `frittatensuppe_karte_3` | Schneidet dünne Streifen. Das sind die Frittaten. |
+| `frittatensuppe_karte_4` | Gib die Frittaten in eine Schüssel. |
+| `frittatensuppe_karte_5` | Gießt zusammen heiße Suppe drüber. |
+| `frittatensuppe_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
+| `griessnockerlsuppe_schritt_1` | Schlag das Ei auf! |
+| `griessnockerlsuppe_schritt_2` | Gib den Grieß dazu! |
+| `griessnockerlsuppe_schritt_3` | Rühr alles gut um! |
+| `griessnockerlsuppe_schritt_4` | Form die Nockerl! |
+| `griessnockerlsuppe_schritt_5` | Gib die Nockerl in die Suppe! |
+| `griessnockerlsuppe_schritt_6` | Streu den Schnittlauch drüber! |
+| `griessnockerlsuppe_fertig` | Mahlzeit! Poldi isst deine Grießnockerlsuppe. |
+| `griessnockerlsuppe_karte_1` | Rühr weiche Butter schaumig. Dann kommt das Ei dazu. |
+| `griessnockerlsuppe_karte_2` | Gib den Grieß und etwas Salz dazu. |
+| `griessnockerlsuppe_karte_3` | Rühr um und lass den Teig rasten. |
+| `griessnockerlsuppe_karte_4` | Form mit zwei Löffeln kleine Nockerl. |
+| `griessnockerlsuppe_karte_5` | Lasst sie in heißer Suppe ziehen, bis sie weich sind. |
+| `griessnockerlsuppe_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
 
 Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recipes/`, die übrigen in `scripts/data/phrases.gd`.
 
@@ -205,6 +251,10 @@ Vorhandene Gesten:
 | `pour` | gießen: den Krug über die Schüssel halten |
 | `stir` | rühren |
 | `sprinkle` | streuen |
+| `crack` | Eier aufschlagen: dreimal antippen, die Anzahl steht in `amount` |
+| `flip` | in der Pfanne wenden: nach oben wischen |
+| `roll` | einrollen: nach rechts wischen |
+| `shape` | Nockerl formen: über jeden Teigpatzen reiben, die Anzahl steht in `amount` |
 
 Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
 

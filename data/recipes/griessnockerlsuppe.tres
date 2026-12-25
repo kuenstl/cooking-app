@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Butter"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Ei"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Grieß"
+image = "griess"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Suppe"
+image = "suppe"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Schnittlauch"
+image = "schnittlauch"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "crack"
+text = "Schlag das Ei auf!"
+voice = "griessnockerlsuppe_schritt_1"
+icon = "symbol_aufschlagen"
+amount = 1
+base_images = PackedStringArray("schuessel", "butter_in_schuessel")
+ingredient_image = "ei"
+piece_image = "dotter"
+result_image = "ei_in_schuessel"
+card_images = PackedStringArray("schuessel", "butter_in_schuessel", "ei_in_schuessel")
+card_text = "Rühr weiche Butter schaumig. Dann kommt das Ei dazu."
+card_voice = "griessnockerlsuppe_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib den Grieß dazu!"
+voice = "griessnockerlsuppe_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "butter_in_schuessel", "ei_in_schuessel")
+ingredient_image = "griess"
+result_image = "griess_in_schuessel"
+card_images = PackedStringArray("schuessel", "butter_in_schuessel", "ei_in_schuessel", "griess_in_schuessel")
+card_text = "Gib den Grieß und etwas Salz dazu."
+card_voice = "griessnockerlsuppe_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr alles gut um!"
+voice = "griessnockerlsuppe_schritt_3"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "butter_in_schuessel", "ei_in_schuessel", "griess_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "griessmasse_in_schuessel"
+card_images = PackedStringArray("schuessel", "griessmasse_in_schuessel")
+card_text = "Rühr um und lass den Teig rasten."
+card_voice = "griessnockerlsuppe_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "shape"
+text = "Form die Nockerl!"
+voice = "griessnockerlsuppe_schritt_4"
+icon = "symbol_formen"
+amount = 3
+ingredient_image = "nockerl_teig"
+tool_image = "loeffel"
+result_image = "nockerl"
+card_images = PackedStringArray("nockerl")
+card_text = "Form mit zwei Löffeln kleine Nockerl."
+card_voice = "griessnockerlsuppe_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Gib die Nockerl in die Suppe!"
+voice = "griessnockerlsuppe_schritt_5"
+icon = "symbol_ziehen"
+needs_adult = true
+amount = 3
+base_images = PackedStringArray("suppentopf")
+ingredient_image = "nockerl"
+result_image = "nockerl_im_topf"
+card_images = PackedStringArray("suppentopf", "nockerl_im_topf")
+card_text = "Lasst sie in heißer Suppe ziehen, bis sie weich sind."
+card_voice = "griessnockerlsuppe_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu den Schnittlauch drüber!"
+voice = "griessnockerlsuppe_schritt_6"
+icon = "symbol_streuen"
+base_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel")
+ingredient_image = "schuessel_schnittlauch"
+tool_image = "schnittlauch_prise"
+piece_image = "schnittlauch_ringerl"
+result_image = "schnittlauch_in_schuessel"
+card_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel", "schnittlauch_in_schuessel")
+card_text = "Streu Schnittlauch drüber. Mahlzeit!"
+card_voice = "griessnockerlsuppe_karte_6"
+
+[resource]
+script = ExtResource("1")
+id = "griessnockerlsuppe"
+title = "Grießnockerlsuppe"
+order = 70
+dish_images = PackedStringArray("schuessel", "suppe_in_schuessel", "nockerl_in_schuessel", "schnittlauch_in_schuessel")
+in_bowl = true
+sticker_image = "pickerl_griessnockerlsuppe"
+finish_text = "Mahlzeit! Poldi isst deine Grießnockerlsuppe."
+finish_voice = "griessnockerlsuppe_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

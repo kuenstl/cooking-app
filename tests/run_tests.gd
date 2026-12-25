@@ -330,6 +330,48 @@ func _test_new_gestures() -> void:
 	_check(pour.get("_poured") as float == poured, "it stops after letting go and keeps the amount")
 	pour.queue_free()
 
+	# Eggs: every tap counts, but not while an egg opens.
+	var crack := await _open_gesture("crack", steps["crack"])
+	var cracked := _count_completed(crack)
+	for i in 8:
+		_swipe([source])
+	_check((crack.get("_current") as int) == 0 and not cracked[0], "fast tapping opens only one egg at a time")
+	await _wait(1.4)
+	_check((crack.get("_current") as int) == 1, "the next egg comes")
+	for i in 3:
+		_swipe([source])
+	await _wait(1.8)
+	_check(cracked[0] == 1, "all eggs are open")
+	crack.queue_free()
+
+	# Flip: only upwards.
+	var flip := await _open_gesture("flip", steps["flip"])
+	_swipe([food, food + Vector2(300, 20)])
+	_check((flip.get("_flips") as int) == 0, "swiping sideways does not flip")
+	_swipe([food, food + Vector2(0, 200), food + Vector2(30, 40)])
+	_check((flip.get("_flips") as int) == 1, "down and up again flips once")
+	flip.queue_free()
+
+	# Roll: back and forth adds up, only the way to the right rolls.
+	var roll := await _open_gesture("roll", steps["roll"])
+	var rolled := _count_completed(roll)
+	_swipe([food + Vector2(200, 0), food - Vector2(200, 0)])
+	_check((roll.get("_travelled") as float) == 0.0, "swiping back does not roll")
+	for i in 5:
+		_swipe([food - Vector2(100, 0), food + Vector2(100, 0)])
+	await _wait(1.3)
+	_check(rolled[0] == 1, "short strokes roll it up")
+	roll.queue_free()
+
+	# Shape: every lump needs its own rubbing.
+	var shape := await _open_gesture("shape", steps["shape"])
+	var lump := shape.call("_centre", 0) as Vector2
+	for i in 12:
+		_swipe([lump - Vector2(80, 0), lump + Vector2(80, 0)])
+	var rubbed := shape.get("_rubbed") as PackedFloat32Array
+	_check(rubbed[0] >= 900.0 and rubbed[2] == 0.0 and shape.is_running, "one lump is ready, the others still wait")
+	shape.queue_free()
+
 	# Put in: two at once, one falls beside and comes back.
 	var drag := await _open_gesture("drag_into", steps["drag_into"])
 	var homes := drag.get("_homes") as PackedVector2Array
@@ -463,6 +505,41 @@ func _play_step(step: RecipeStep, index: int) -> void:
 				if i == 1:
 					await _wait(0.3)
 					await _shot(middle)
+		"crack":
+			for i in 3 * maxi(step.amount, 1):
+				await _click(source)
+				await _wait(0.1)
+				# While an egg opens, the next one is not ready yet.
+				for k in 40:
+					if _gesture() == null or not _gesture().get("_is_opening"):
+						break
+					await _wait(0.1)
+				if i == 1:
+					await _shot(middle)
+		"flip":
+			for i in 2:
+				await _mouse_down(food + Vector2(0, 100))
+				await _path([food - Vector2(0, 150)])
+				await _mouse_up()
+				await _wait(0.2)
+				if i == 0:
+					await _shot(middle)
+				await _wait(0.9)
+		"roll":
+			await _mouse_down(food - Vector2(300, 0))
+			await _path([food])
+			await _shot(middle)
+			await _path([food + Vector2(320, 0)])
+			await _mouse_up()
+		"shape":
+			for i in 3:
+				var lump := _gesture().call("_centre", i) as Vector2
+				await _mouse_down(lump - Vector2(90, 0))
+				for k in 3:
+					await _path([lump + Vector2(90, 0), lump - Vector2(90, 0)])
+				await _mouse_up()
+				if i == 1:
+					await _shot(middle)
 		"sprinkle":
 			await _mouse_down(source)
 			await _path([Vector2(900, 600), Vector2(1200, 640)])
@@ -559,7 +636,31 @@ func _click(at: Vector2) -> void:
 func _click_button(button: Button) -> void:
 	_check(button != null, "button exists")
 	if button != null:
+		await _swipe_into_view(button)
 		await _click(button.get_global_rect().get_center() - _origin)
+
+
+## Swipes the shelf until the dish is in the middle part, as a child would.
+func _swipe_into_view(button: Button) -> void:
+	var scroll := button.get_parent().get_parent() as ScrollContainer
+	if scroll == null:
+		return
+	var view := scroll.get_global_rect()
+	for i in 6:
+		if view.grow(5.0).encloses(button.get_global_rect()):
+			return
+		var at := view.get_center() - _origin
+		await _mouse_down(at + Vector2(250, 0))
+		await _path_free([at - Vector2(250, 0)])
+		await _mouse_up()
+		await _wait(0.6)
+		_check(_game.get("current_name") as StringName == &"kitchen", "swiping the shelf does not start a dish")
+		await _shot("0_kueche_gewischt")
+
+
+func _path_free(points: PackedVector2Array) -> void:
+	for point in points:
+		await _mouse_to(point)
 
 
 func _buttons() -> Array[Button]:
