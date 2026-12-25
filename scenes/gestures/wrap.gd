@@ -7,6 +7,8 @@ const TOLERANCE := 90.0
 const FOLD := 0.5
 ## From here on a flap closes by itself after letting go.
 const ENOUGH := 0.35
+## A flap that moved less than this is only being rested on.
+const RESTING := 0.15
 const DUMPLING_SIZE := Vector2(420, 420)
 ## Drawn where the dough is folded, in the colour of the outlines in the pictures.
 const OUTLINE := Color("4b2a1e")
@@ -151,15 +153,25 @@ func _show_flap(value: float, index: int) -> void:
 
 ## The open flap that is closest to the finger.
 func _grab(finger: int, at: Vector2) -> void:
+	var best := _closest_flap(at, _held.values())
+	if best < 0:
+		# A palm resting on the dough holds the last flaps without pulling. The hand that works gets them.
+		best = _closest_flap(at, _held.values().filter(func(i: int) -> bool: return _closed[i] >= RESTING))
+		if best < 0:
+			return
+		_held.erase(_held.find_key(best))
+	_held[finger] = best
+
+
+func _closest_flap(at: Vector2, without: Array) -> int:
 	var angle := (at - FOOD_RECT.get_center()).angle()
 	var best := -1
 	for i in FLAPS:
-		if _closed[i] >= 1.0 or _held.values().has(i):
+		if _closed[i] >= 1.0 or without.has(i):
 			continue
 		if best < 0 or absf(angle_difference(_angle(i), angle)) < absf(angle_difference(_angle(best), angle)):
 			best = i
-	if best >= 0:
-		_held[finger] = best
+	return best
 
 
 func _flap_done() -> void:

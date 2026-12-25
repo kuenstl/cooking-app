@@ -33,6 +33,11 @@ const NEEDS: Dictionary[String, PackedStringArray] = {
 	"shake": ["base_images", "ingredient_image", "result_image"],
 	"pound": ["ingredient_image", "result_image", "tool_image"],
 	"coat": ["base_images", "ingredient_image", "stage_images"],
+	"wrap": ["base_images", "result_image"],
+	"knead": ["ingredient_image", "result_image"],
+	"bend": ["ingredient_image"],
+	"stretch": ["base_images", "ingredient_image", "result_image"],
+	"bake": ["base_images", "ingredient_image", "result_image"],
 }
 
 var _cooking: Screen
@@ -537,6 +542,21 @@ func _do_right(finger: int) -> void:
 				var plate := _now.call("_plate_centre", i) as Vector2
 				way.append_array([plate - Vector2(130, 0), plate + Vector2(130, 0), plate - Vector2(40, 0)] as PackedVector2Array)
 			await _stroke(finger, way)
+		"wrap":
+			for i in (_now.get("_closed") as PackedFloat32Array).size():
+				await _stroke(finger, [_food + Vector2.from_angle(_now.call("_angle", i) as float) * 290.0, _food])
+		"knead":
+			await _stroke(finger, _back_and_forth(_food - Vector2(150, 40), _food + Vector2(150, 40), 14))
+		"bend":
+			for i in (_now.get("_bent") as PackedFloat32Array).size():
+				var end := _now.call("_end", i) as Vector2
+				await _stroke(finger, [end, end + Vector2(0, 170)])
+		"stretch":
+			for i in 5:
+				for way: Vector2 in [Vector2(300, 0), Vector2(0, 220), Vector2(-300, 0), Vector2(0, -220)]:
+					await _stroke(finger, [_food, _food + way])
+		"bake":
+			await _stroke(finger, [_source, _food])
 		_:
 			_check(false, "the test does not know the gesture " + _now.step.gesture)
 
@@ -616,6 +636,29 @@ func _do_sloppy(finger: int) -> void:
 				var plate := _now.call("_plate_centre", i) as Vector2
 				var from := _now.call("_food_centre") as Vector2
 				await _stroke(finger, [from + _shaky(90), plate + _shaky(100), plate + _shaky(100), plate + _shaky(100), plate + _shaky(100)], 60.0)
+		"wrap":
+			# Slanted pulls that stop before the middle.
+			for i in (_now.get("_closed") as PackedFloat32Array).size():
+				var out := Vector2.from_angle(_now.call("_angle", i) as float)
+				await _stroke(finger, [_food + out * 300.0 + _shaky(50), _food + out * 90.0 + _shaky(50)], 60.0)
+				await _frames(15)
+		"knead":
+			for i in 6:
+				await _tap(finger, _food + _shaky(200))
+				await _stroke(finger, [_food + _shaky(280), _food + _shaky(280)], 70.0)
+		"bend":
+			for i in (_now.get("_bent") as PackedFloat32Array).size():
+				var end := _now.call("_end", i) as Vector2
+				await _stroke(finger, [end + _shaky(50), end + Vector2(60, 110) + _shaky(40)], 50.0)
+		"stretch":
+			for i in 4:
+				for way: Vector2 in [Vector2(330, 200), Vector2(-330, 200), Vector2(-330, -200), Vector2(330, -200)]:
+					await _stroke(finger, [_food + _shaky(90), _food + way + _shaky(90)], 80.0)
+		"bake":
+			# Lost on the way first, then let go at the edge of the oven.
+			await _stroke(finger, [_source + _shaky(120), Vector2(300, 1120)], 60.0)
+			await _frames(30)
+			await _stroke(finger, [_source + _shaky(120), Vector2(620, 760) + _shaky(80)], 60.0)
 
 
 ## Nothing here may count as progress.
@@ -672,6 +715,22 @@ func _do_wrong(finger: int) -> void:
 			var last := _now.call("_plate_centre", 2) as Vector2
 			await _stroke(finger, [_now.call("_food_centre") as Vector2, Vector2(239, 1130), Vector2(1450, 1130), last, last + Vector2(80, 0), last - Vector2(60, 0)])
 			await _stroke(finger, [last, Vector2(1450, 1130), Vector2(239, 1130), _source])
+		"wrap":
+			# Pulling outwards, and at the empty corner of the board.
+			await _stroke(finger, [_food, _food + Vector2(280, 0)])
+			await _stroke(finger, [Vector2(520, 340), Vector2(520, 1080)])
+		"knead":
+			await _stroke(finger, _back_and_forth(Vector2(150, 500), Vector2(150, 1100), 4))
+		"bend":
+			await _stroke(finger, [Vector2(150, 400), Vector2(150, 1100)])
+		"stretch":
+			await _stroke(finger, [_food + Vector2(400, 260), _food])
+			await _stroke(finger, [_food - Vector2(400, 260), _food])
+			await _tap(finger, _food)
+		"bake":
+			await _tap(finger, _source)
+			await _stroke(finger, [_food, _source])
+			await _stroke(finger, [_source, Vector2(239, 1140)])
 
 
 func _shaky(distance: float) -> Vector2:
