@@ -6,6 +6,10 @@ const REACH := Vector2(130, 50)
 ## How far the food slides behind the pan.
 const SLIDE := 26.0
 const SOUND_DISTANCE := 420.0
+## A finger that stays this close to one spot is only resting.
+const RESTING_DISTANCE := 40.0
+## After resting this long, the holding finger gives the pan to another one that moves.
+const RESTING_SECONDS := 0.3
 
 @export var needed_distance := 3000.0
 
@@ -14,6 +18,10 @@ var _result: TextureRect
 var _loose: Array[TextureRect] = []
 var _homes: PackedVector2Array = []
 var _holding := -1
+## How long the holding finger has been resting.
+var _rested := 0.0
+## Where each finger on the pan was when it last really moved.
+var _spots: Dictionary[int, Vector2] = {}
 var _grabbed := Vector2.ZERO
 var _travelled := 0.0
 var _until_sound := 0.0
@@ -31,22 +39,34 @@ func _build() -> void:
 		_homes.append(layer.position)
 
 
+func _process(delta: float) -> void:
+	super(delta)
+	_rested += delta
+
+
 func _touch_down(finger: int, at: Vector2) -> void:
-	if _holding >= 0:
-		return
 	if not FOOD_RECT.grow(TOLERANCE).has_point(at):
-		_wiggle(_food)
+		if _holding < 0:
+			_wiggle(_food)
 		return
-	if _back != null:
-		_back.kill()
-	_holding = finger
-	_grabbed = at - (_food.position - FOOD_RECT.position)
-	Sfx.play("brutzeln", 0.1)
+	_spots[finger] = at
+	if _holding < 0:
+		_grab(finger, at)
 
 
 func _touch_move(finger: int, from: Vector2, to: Vector2) -> void:
-	if finger != _holding:
+	if not _spots.has(finger):
 		return
+	var really_moved := to.distance_to(_spots[finger]) > RESTING_DISTANCE
+	if really_moved:
+		_spots[finger] = to
+	if finger != _holding:
+		# A palm or the other hand may lie on the pan. The hand that moves gets it.
+		if not really_moved or (_holding >= 0 and _rested < RESTING_SECONDS):
+			return
+		_grab(finger, from)
+	if really_moved:
+		_rested = 0.0
 	var way := (to - _grabbed).clamp(-REACH, REACH)
 	_food.position = FOOD_RECT.position + way
 	_slide = (_slide - (to - from) * 0.25).limit_length(SLIDE)
@@ -65,8 +85,18 @@ func _touch_move(finger: int, from: Vector2, to: Vector2) -> void:
 
 
 func _touch_up(finger: int, _at: Vector2) -> void:
+	_spots.erase(finger)
 	if finger == _holding:
 		_put_back()
+
+
+func _grab(finger: int, at: Vector2) -> void:
+	if _back != null:
+		_back.kill()
+	_holding = finger
+	_rested = 0.0
+	_grabbed = at - (_food.position - FOOD_RECT.position)
+	Sfx.play("brutzeln", 0.1)
 
 
 func _place_loose() -> void:

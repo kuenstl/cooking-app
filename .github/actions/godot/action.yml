@@ -1,0 +1,41 @@
+name: Godot
+description: Installs Godot and only those export templates that this game needs, and checks the downloads.
+inputs:
+  version:
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/godot
+          ~/.local/share/godot/export_templates
+        key: godot-${{ inputs.version }}-1
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        work="$(mktemp -d)"
+        cd "$work"
+        base="https://github.com/godotengine/godot/releases/download/$VERSION-stable"
+        for file in "Godot_v$VERSION-stable_linux.x86_64.zip" "Godot_v$VERSION-stable_export_templates.tpz" SHA512-SUMS.txt; do
+          curl -sSfL --retry 3 -O "$base/$file"
+        done
+        grep -E "  Godot_v$VERSION-stable_(linux.x86_64.zip|export_templates.tpz)$" SHA512-SUMS.txt | sha512sum -c
+        mkdir -p ~/godot
+        unzip -qo "Godot_v$VERSION-stable_linux.x86_64.zip" -d ~/godot
+        mv ~/godot/Godot_v* ~/godot/godot
+        templates=~/.local/share/godot/export_templates/"$VERSION.stable"
+        mkdir -p "$templates"
+        unzip -qoj "Godot_v$VERSION-stable_export_templates.tpz" -d "$templates" \
+          templates/version.txt templates/android_source.zip templates/android_debug.apk templates/android_release.apk \
+          templates/web_nothreads_debug.zip templates/web_nothreads_release.zip
+        rm -rf "$work"
+    - shell: bash
+      run: |
+        echo "$HOME/godot" >>"$GITHUB_PATH"
+        "$HOME/godot/godot" --version

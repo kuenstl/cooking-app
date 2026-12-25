@@ -410,6 +410,14 @@ func _test_new_gestures() -> void:
 	_touch(0, food, false)
 	await _wait(0.5)
 	_check(pan.position.is_equal_approx(GestureBase.FOOD_RECT.position), "the pan goes back")
+	# One hand rests on the pan, the other one shakes it.
+	_touch(0, food, true)
+	await _wait(0.5)
+	_touch(1, food + Vector2(200, 0), true)
+	_drag(1, food + Vector2(260, 0))
+	_check(pan.position.x - GestureBase.FOOD_RECT.position.x == 60.0, "the pan follows the moving hand without a jump")
+	_drag(0, food + Vector2(-100, 0))
+	_check(pan.position.x - GestureBase.FOOD_RECT.position.x == 60.0, "the resting hand does not pull it back")
 	shake.queue_free()
 
 	# Pound: fast tapping is fine, beside the meat nothing happens.
