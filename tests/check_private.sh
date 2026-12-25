@@ -5,7 +5,9 @@
 # After looking at new pictures or sounds yourself, allow them with: tests/check_private.sh --allow
 cd "$(dirname "$0")/.." || exit 1
 list=tests/public_files.sha256
-media() { git ls-files -co --exclude-standard | grep -iE '\.(png|jpe?g|webp|gif|bmp|svg|heic|pdf|ogg|mp3|wav|m4a|flac|opus|mp4|mov)$' | LC_ALL=C sort; }
+# Without -z, git puts names with umlauts in quotes and writes the letters as numbers. No check would find them.
+names() { git ls-files -zco --exclude-standard | tr '\0' '\n'; }
+media() { names | grep -iE '\.(png|jpe?g|webp|gif|bmp|svg|heic|pdf|ogg|mp3|wav|m4a|flac|opus|mp4|mov)$' | LC_ALL=C sort; }
 if [ "$1" = "--allow" ]; then
 	media | grep -v '^audio/voice/' | tr '\n' '\0' | xargs -0 sha256sum >"$list"
 	echo "$(wc -l <"$list") pictures and sounds are allowed."
@@ -24,9 +26,9 @@ if [ -n "$PRIVATE_WORDS" ]; then
 	words="$(mktemp)"
 	printf '%s\n' "$PRIVATE_WORDS" | tr -d '\r' | sed 's/^ *//; s/ *$//; /^$/d' >"$words"
 	if [ -s "$words" ]; then
-		files="$(git ls-files -co --exclude-standard | tr '\n' '\0' | xargs -0 grep -ilwF -f "$words" 2>/dev/null)"
-		names="$(git ls-files -co --exclude-standard | grep -iF -f "$words" | sed 's/.*/(a file name contains it)/')"
-		if [ -n "$files$names" ]; then echo "PRIVATE? A word from PRIVATE_WORDS is in:"; echo "$files$names"; found=1; fi
+		files="$(names | tr '\n' '\0' | xargs -0 grep -ilwF -f "$words" 2>/dev/null)"
+		in_names="$(names | grep -iF -f "$words" | sed 's/.*/(a file name contains it)/')"
+		if [ -n "$files$in_names" ]; then echo "PRIVATE? A word from PRIVATE_WORDS is in:"; echo "$files$in_names"; found=1; fi
 	fi
 	rm "$words"
 fi

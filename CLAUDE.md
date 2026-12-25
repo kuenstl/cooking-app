@@ -95,7 +95,7 @@ Never weaken a test to make it pass.
 - **Never write `@export var x: PackedStringArray = []`** (or any other Packed*Array). Godot 4.8 then silently drops the
   values during export, while everything looks fine in the editor. Leave out the `= []`. `tests/check_export.gd` checks it.
 - Every text-to-speech call runs in the worker thread of `voice.gd`. A speech service that does not answer blocks its
-  caller, so one call on the main thread is enough to freeze the game.
+  caller, so one call on the main thread is enough to freeze the game. Only the website has no threads and calls it directly.
 - Network voices are skipped in `voice.gd`, because the tablet may be offline.
 
 ## Working style
