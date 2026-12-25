@@ -20,6 +20,8 @@ extends Resource
 @export var base_images: PackedStringArray
 ## What this step works with (bread, butter layer, chives, bowl).
 @export var ingredient_image := ""
+## How the ingredient changes on the way, one picture for each stop. Only for "coat".
+@export var stage_images: PackedStringArray
 ## What moves with the finger (knife, pinch of chives). Optional.
 @export var tool_image := ""
 ## A single small bit: falling chives, a drop, a slice, a piece of peel. Optional.

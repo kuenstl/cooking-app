@@ -38,10 +38,14 @@ func _touch_move(_finger: int, from: Vector2, to: Vector2) -> void:
 		Sfx.play("ruehren", 0.15)
 	_turn(from, to)
 	var value := _travelled / needed_distance
-	_result.modulate.a = clampf(value, 0.0, 1.0)
+	_show_mixed(clampf(value, 0.0, 1.0))
 	_set_progress(value * 0.999)
 	if value >= 1.0:
 		_finish()
+
+
+func _show_mixed(value: float) -> void:
+	_result.modulate.a = value
 
 
 ## The content follows the spoon around the middle of the bowl.
