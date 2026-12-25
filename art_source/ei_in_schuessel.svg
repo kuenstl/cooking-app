@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+<defs></defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M500 390 C499 409 489 430 476 446 C462 462 441 482 419 486 C398 490 368 481 347 471 C327 460 304 442 297 423 C289 405 295 379 303 359 C311 339 324 314 343 303 C363 292 397 289 419 293 C442 298 467 314 480 330 C494 346 501 371 500 390Z" fill="#fff" opacity=".85" stroke="#ded5b8" stroke-width="6"/><circle cx="400" cy="390" r="46" fill="#ffb92e" stroke="#d98a14" stroke-width="8"/><path d="M378 376 Q392 360 410 364" fill="none" stroke="#ffe08a" stroke-width="9"/>
+</g>
+</svg>
