@@ -3,7 +3,7 @@
 Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte österreichische Gerichte mit Fingergesten.
 Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 
-Fertig ist das erste Gericht: **Schnittlauchbrot** (Tippen, Streichen, Schneiden, Streuen).
+Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer** und **Erdäpfelsalat**. Gegessen wird mit Bär Poldi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -30,7 +30,7 @@ spd-say -l de "Servus!"      # Hörprobe
 
 Die Stimme klingt blechern. Am Tablet klingt sie besser, am schönsten sind eigene Aufnahmen (Punkt 5).
 
-**Automatische Prüfung** (spielt das ganze Gericht einmal durch, dauert etwa eine halbe Minute):
+**Automatische Prüfung** (spielt jedes Gericht einmal ganz durch, dauert etwa eine halbe Minute):
 
 ```bash
 tests/run_all.sh /pfad/zu/godot
@@ -102,9 +102,21 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `schuessel_schnittlauch`, `schnittlauch_prise`, `schnittlauch_ringerl` | Schüssel, Prise, ein Ringerl | |
 | `messer`, `buttermesser` | Messer | Spitze nach oben |
 | `brett` | Schneidbrett | Quer |
-| `butterstueck` | Butter auf der Rezeptkarte | |
-| `murmel_froh`, `murmel_offen`, `murmel_kaut` | Murmeltier Murmel | Drei Bilder in gleicher Größe, damit nichts hüpft |
-| `pickerl_schnittlauchbrot` | Pickerl fürs Kochbuch | |
+| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe` | Zutaten | |
+| `schuessel`, `topf` | Schüssel und Topf | Genau von oben gezeichnet |
+| `..._in_schuessel`, `erdaepfel_im_topf` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
+| `gurke`, `erdapfel` | ganz, mit Schale | Quer liegend |
+| `gurke_geschaelt`, `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
+| `gurkerl`, `gurkerl_geschnitten` | Essiggurkerl ganz und geschnitten | Beide in gleicher Bildgröße |
+| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen` | kleine Teile, die fallen | |
+| `gurke_stueck`, `hobel` | halbe Gurke, Gurkenhobel | Hochkant |
+| `liptauer` | Aufstrich auf dem Brot | Gleiche Bildgröße wie `brot` |
+| `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
+| `schuessel_dille`, `dille_prise`, `dille_zweigerl` | Schüssel, Prise, ein Zweigerl | |
+| `kochloeffel` | Kochlöffel | Löffel nach oben |
+| `krug` | Krug mit Marinade | Ausguss nach rechts |
+| `baer_froh`, `baer_offen`, `baer_kaut` | Bär Poldi | Drei Bilder in gleicher Größe, damit nichts hüpft |
+| `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
 | `hintergrund_kueche`, `hintergrund_tisch` | Hintergründe | 1920x1200, ohne Durchsichtigkeit |
 | `symbol_...`, `funkeln`, `app_symbol...` | Knöpfe, Stern, App-Symbol | Bei `symbol_hand` zeigt der Finger nach oben |
 
@@ -119,27 +131,78 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | Dateiname | Text |
 |---|---|
 | `kueche_begruessung` | Servus! Was kochen wir heute? |
+| `pickerl_bekommen` | Du hast ein Pickerl für dein Kochbuch bekommen! |
+| `karte_einleitung` | So machst du es in echt. Hol dir einen Erwachsenen dazu! |
+| `kochbuch_offen` | Das ist dein Kochbuch! |
 | `schnittlauchbrot_schritt_1` | Leg das Brot aufs Brett! |
 | `schnittlauchbrot_schritt_2` | Streich die Butter aufs Brot! |
 | `schnittlauchbrot_schritt_3` | Schneid den Schnittlauch klein! |
 | `schnittlauchbrot_schritt_4` | Streu den Schnittlauch aufs Brot! |
-| `schnittlauchbrot_fertig` | Mahlzeit! Murmel isst dein Schnittlauchbrot. |
-| `pickerl_bekommen` | Du hast ein Pickerl für dein Kochbuch bekommen! |
-| `karte_einleitung` | So machst du es in echt. Hol dir einen Erwachsenen dazu! |
+| `schnittlauchbrot_fertig` | Mahlzeit! Poldi isst dein Schnittlauchbrot. |
 | `schnittlauchbrot_karte_1` | Leg ein Stück Schwarzbrot aufs Brett. |
 | `schnittlauchbrot_karte_2` | Streich Butter aufs Brot. |
 | `schnittlauchbrot_karte_3` | Schneidet den Schnittlauch zusammen klein. |
 | `schnittlauchbrot_karte_4` | Streu den Schnittlauch drauf. Mahlzeit! |
-| `kochbuch_offen` | Das ist dein Kochbuch! |
+| `gurkensalat_schritt_1` | Schäl die Gurke! |
+| `gurkensalat_schritt_2` | Hoble die Gurke in die Schüssel! |
+| `gurkensalat_schritt_3` | Gib den Sauerrahm dazu! |
+| `gurkensalat_schritt_4` | Rühr alles gut um! |
+| `gurkensalat_schritt_5` | Streu die Dille drüber! |
+| `gurkensalat_fertig` | Mahlzeit! Poldi isst deinen Gurkensalat. |
+| `gurkensalat_karte_1` | Schält die Gurke zusammen. |
+| `gurkensalat_karte_2` | Hobelt sie zusammen in dünne Scheiben. |
+| `gurkensalat_karte_3` | Gib Sauerrahm, Essig und etwas Salz dazu. |
+| `gurkensalat_karte_4` | Rühr alles gut um. |
+| `gurkensalat_karte_5` | Streu Dille drüber. Mahlzeit! |
+| `liptauer_schritt_1` | Gib den Topfen in die Schüssel! |
+| `liptauer_schritt_2` | Gib die Butter dazu! |
+| `liptauer_schritt_3` | Schneid das Gurkerl klein! |
+| `liptauer_schritt_4` | Streu den Paprika drüber! |
+| `liptauer_schritt_5` | Rühr alles gut um! |
+| `liptauer_schritt_6` | Streich den Liptauer aufs Brot! |
+| `liptauer_fertig` | Mahlzeit! Poldi isst dein Liptauerbrot. |
+| `liptauer_karte_1` | Gib ein Packerl Topfen in eine Schüssel. |
+| `liptauer_karte_2` | Gib weiche Butter dazu. |
+| `liptauer_karte_3` | Schneidet ein Gurkerl zusammen klein. |
+| `liptauer_karte_4` | Streu milden Paprika und etwas Salz drüber. |
+| `liptauer_karte_5` | Rühr, bis alles orange ist. |
+| `liptauer_karte_6` | Streich den Liptauer aufs Brot. Mahlzeit! |
+| `erdaepfelsalat_schritt_1` | Gib die Erdäpfel in den Topf! |
+| `erdaepfelsalat_schritt_2` | Schäl den Erdapfel! |
+| `erdaepfelsalat_schritt_3` | Schneid den Erdapfel in Scheiben! |
+| `erdaepfelsalat_schritt_4` | Gieß die Marinade drüber! |
+| `erdaepfelsalat_schritt_5` | Rühr alles vorsichtig um! |
+| `erdaepfelsalat_schritt_6` | Streu den Schnittlauch drüber! |
+| `erdaepfelsalat_fertig` | Mahlzeit! Poldi isst deinen Erdäpfelsalat. |
+| `erdaepfelsalat_karte_1` | Kocht die Erdäpfel zusammen weich. |
+| `erdaepfelsalat_karte_2` | Lasst sie auskühlen und schält sie. |
+| `erdaepfelsalat_karte_3` | Schneidet sie zusammen in Scheiben. |
+| `erdaepfelsalat_karte_4` | Gieß warme Suppe, Essig, Öl und Salz drüber. |
+| `erdaepfelsalat_karte_5` | Rühr alles vorsichtig um. |
+| `erdaepfelsalat_karte_6` | Streu Schnittlauch drüber. Mahlzeit! |
 
-Texte ändern: Die Sätze zum Gericht stehen in `data/recipes/schnittlauchbrot.tres`, die übrigen in `scripts/data/phrases.gd`.
+Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recipes/`, die übrigen in `scripts/data/phrases.gd`.
 
 ## 6. Neues Gericht
 
 Mit vorhandenen Gesten braucht es keinen Code: Bilder nach `art/` legen, `data/recipes/schnittlauchbrot.tres` in Godot
 duplizieren und im Inspektor ändern. Wichtig ist eine eigene `id`. Das Gericht erscheint von selbst in der Küche.
 
-Vorhandene Gesten: `tap_place` (hinlegen), `spread` (streichen), `cut_swipe` (schneiden), `sprinkle` (streuen).
+Vorhandene Gesten:
+
+| Geste | Was sie tut |
+|---|---|
+| `tap_place` | antippen: aufs Brett legen, oder in die Schüssel, wenn `base_images` eine zeigt |
+| `drag_into` | mehrere Stücke hineinziehen, die Anzahl steht in `amount` |
+| `spread` | streichen |
+| `cut_swipe` | schneiden: quer drüberwischen |
+| `peel` | schälen: der Länge nach wischen |
+| `grate` | hobeln: auf und ab reiben |
+| `pour` | gießen: den Krug über die Schüssel halten |
+| `stir` | rühren |
+| `sprinkle` | streuen |
+
+Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
 
 ## Lizenz der Schrift
 
