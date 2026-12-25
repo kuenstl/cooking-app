@@ -50,15 +50,18 @@ Vanillekipferl, Apfelstrudel.
 ## Commands
 ```bash
 godot --headless --import                                 # import, shows script errors
-godot --headless res://tests/run_tests.tscn               # all checks and a full play-through
+tests/run_all.sh /path/to/godot                           # all checks, a full play-through, and the exported pack
 godot --headless --export-debug "Android" build/kueche.apk
 ```
 
-## Android traps
+## Android and export traps
 - Godot adds INTERNET by itself for one-click deploy with "Remote Debug". Install the exported APK with
   `adb install -r` instead, and check it with `aapt2 dump permissions`.
 - `addons/android_manifest` adds the text-to-speech `<queries>` entry that Android 11+ asks for. It only works
   with the Gradle build, so keep `use_gradle_build` on.
+- **Never write `@export var x: PackedStringArray = []`** (or any other Packed*Array). Godot 4.8 then silently drops the
+  values during export, while everything looks fine in the editor. Leave out the `= []`. `tests/check_export.gd` checks it.
+- Voices are looked up in a thread, because a speech service that does not answer would freeze the game.
 - Network voices are skipped in `voice.gd`, because the tablet may be offline.
 
 ## Working style
