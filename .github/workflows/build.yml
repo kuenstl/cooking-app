@@ -1,0 +1,142 @@
+name: Testen und veröffentlichen
+
+# main: test, then publish the website and build the APK. Pull requests: the same without publishing.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GODOT_VERSION: "4.8"
+  # Fingerprint of the key in the secret ANDROID_DEBUG_KEYSTORE. Not secret. Another key would force
+  # an uninstall on the tablet, and the collected stickers would be lost.
+  KEY_FINGERPRINT: 8f0122cfc08e605c155ff654f420874db698f1530a3fd7829a6408540fcf5824
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Nothing private in the repository
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+        run: tests/check_private.sh
+      - uses: ./.github/actions/godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - name: Run all checks
+        run: tests/run_all.sh godot "$RUNNER_TEMP/test-output/logs"
+      - name: Screenshot of every step
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libxcursor1 libxinerama1 libxi6 libxrandr2 >/dev/null
+          out="$RUNNER_TEMP/test-output"
+          mkdir -p "$out/screenshots"
+          godot --headless --import >/dev/null 2>&1
+          xvfb-run -a -s "-screen 0 1920x1200x24" timeout 900 godot --rendering-driver opengl3 --resolution 1920x1200 --position 0,0 \
+            --fixed-fps 60 res://tests/more_tests.tscn -- --part=layout "--shots=$out/screenshots" 2>&1 | tee "$out/logs/screenshots.log"
+          grep -q "checks, 0 failed" "$out/logs/screenshots.log"
+          ! grep -q "SCRIPT ERROR" "$out/logs/screenshots.log"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: tests-und-bilder
+          path: ${{ runner.temp }}/test-output
+          retention-days: 14
+
+  web:
+    name: Website bauen
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - name: Export without threads
+        run: |
+          godot --headless --import >/dev/null 2>&1
+          mkdir -p build/web
+          godot --headless --export-release Web build/web/index.html
+          # Godot does not always report a failed export.
+          for file in index.html index.js index.wasm index.pck; do test -s "build/web/$file"; done
+          grep -q 'GODOT_THREADS_ENABLED = false' build/web/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  publish:
+    name: Website veröffentlichen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [test, web]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  apk:
+    name: APK für das Tablet
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Key for signing
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::Secret ANDROID_DEBUG_KEYSTORE is missing. Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+          printf %s "$KEYSTORE" | tr -d '[:space:]' | base64 -d >"$RUNNER_TEMP/debug.keystore"
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Android tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.1.0" >/dev/null
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' \
+            "$ANDROID_HOME" "$JAVA_HOME" >~/.config/godot/editor_settings-4.8.tres
+      - name: Export
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          godot --headless --import >/dev/null 2>&1
+          mkdir -p build
+          godot --headless --install-android-build-template --export-debug Android build/kueche.apk
+          test -s build/kueche.apk
+      - name: Look into the APK
+        run: tests/check_apk.sh build/kueche.apk "$ANDROID_HOME/build-tools/36.1.0" "$KEY_FINGERPRINT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kueche-apk
+          path: build/kueche.apk
+          retention-days: 30
+          if-no-files-found: error
