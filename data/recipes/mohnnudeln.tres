@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Erdäpfel"
+image = "erdapfel"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Mehl"
+image = "mehl"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Eier"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Butter"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Mohn"
+image = "mohn"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Zucker"
+image = "schuessel_zucker"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet den Erdäpfelteig!"
+voice = "mohnnudeln_schritt_1"
+icon = "symbol_kneten"
+ingredient_image = "erdaepfelteig_broeselig"
+result_image = "erdaepfelteig"
+card_images = PackedStringArray("erdaepfelteig")
+card_text = "Zerdrück gekochte Erdäpfel. Knet Mehl, Dotter, Grieß und Butter ein."
+card_voice = "mohnnudeln_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Teil die Teigrolle!"
+voice = "mohnnudeln_schritt_2"
+icon = "symbol_schneiden"
+ingredient_image = "erdaepfelrolle"
+tool_image = "teigkarte"
+result_image = "erdaepfelrolle_geschnitten"
+card_images = PackedStringArray("erdaepfelrolle_geschnitten")
+card_text = "Roll den Teig zu einer Stange. Teil sie in kleine Stücke."
+card_voice = "mohnnudeln_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "shape"
+text = "Roll kleine Nudeln!"
+voice = "mohnnudeln_schritt_3"
+icon = "symbol_handrollen"
+amount = 3
+ingredient_image = "mohnnudel_stueck"
+tool_image = "hand"
+result_image = "mohnnudel_geformt"
+card_images = PackedStringArray("mohnnudel_geformt")
+card_text = "Roll sie mit den Händen zu Nudeln mit spitzen Enden."
+card_voice = "mohnnudeln_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "drag_into"
+text = "Gib die Nudeln ins Wasser!"
+voice = "mohnnudeln_schritt_4"
+icon = "symbol_ziehen"
+amount = 4
+needs_adult = true
+base_images = PackedStringArray("topf")
+ingredient_image = "mohnnudel_roh"
+result_image = "nudeln_im_topf"
+card_images = PackedStringArray("topf", "nudeln_im_topf")
+card_text = "Kocht sie in Salzwasser, bis sie oben schwimmen."
+card_voice = "mohnnudeln_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "shake"
+text = "Schwenk die Nudeln im Mohn!"
+voice = "mohnnudeln_schritt_5"
+icon = "symbol_ruetteln"
+needs_adult = true
+base_images = PackedStringArray("pfanne")
+ingredient_image = "nudeln_hell_in_pfanne"
+result_image = "nudeln_mohn_in_pfanne"
+card_images = PackedStringArray("pfanne", "nudeln_mohn_in_pfanne")
+card_text = "Schwenkt sie in Butter. Gebt geriebenen Mohn dazu."
+card_voice = "mohnnudeln_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu Staubzucker drüber!"
+voice = "mohnnudeln_schritt_6"
+icon = "symbol_streuen"
+base_images = PackedStringArray("teller", "mohnnudeln_am_teller")
+ingredient_image = "schuessel_zucker"
+tool_image = "zucker_prise"
+piece_image = "zuckerstaub"
+result_image = "zucker_am_teller"
+card_images = PackedStringArray("teller", "mohnnudeln_am_teller", "zucker_am_teller")
+card_text = "Streu Staubzucker drüber. Mahlzeit!"
+card_voice = "mohnnudeln_karte_6"
+
+[resource]
+script = ExtResource("1")
+id = "mohnnudeln"
+title = "Mohnnudeln"
+order = 160
+dish_images = PackedStringArray("teller", "mohnnudeln_am_teller", "zucker_am_teller")
+in_bowl = true
+sticker_image = "pickerl_mohnnudeln"
+finish_text = "Mahlzeit! Poldi isst deine Mohnnudeln."
+finish_voice = "mohnnudeln_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

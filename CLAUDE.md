@@ -1,6 +1,7 @@
 # Meine kleine Küche
 
-A private 2D cooking game for one 7-year-old girl. She learns real Austrian dishes with finger gestures.
+A private 2D cooking game for one 7-year-old girl. She learns real dishes with finger gestures:
+mostly Austrian ones, and Italian ones that are at home in Austrian kitchens (pizza, spaghetti, lasagne).
 Godot 4.8, GDScript only (no C#). One target device: Samsung Galaxy Tab A11+ (11", 1920x1200, landscape, no S Pen).
 The developer works on Ubuntu.
 
@@ -11,7 +12,8 @@ The developer works on Ubuntu.
 - Original art only. No existing characters or brands.
 
 ## Design for age 7
-- All player-facing text is simple **Austrian** German (Erdäpfel, Schlagobers, Topfen, Pickerl).
+- All player-facing text is simple **Austrian** German (Erdäpfel, Paradeiser, Schlagobers, Topfen, Pickerl),
+  also in the Italian dishes.
 - The look is **Austrian, not Bavarian**: red-white-red, green and wood. No blue-and-white checks, cloths or dishes.
 - Everything she can tap has a thick lower edge or is yellow (`BigButton`, `SignLabel`). Plain boxes have a thin border.
 - Every step has an icon and is read aloud. Step icons show the movement and never one certain ingredient.
@@ -55,10 +57,13 @@ The developer works on Ubuntu.
    `_do_wrong` in `tests/more_tests.gd`.
 5. New pictures and sounds block publishing until the developer has looked at them: `tests/check_private.sh --allow`.
    Never run this for scanned drawings or recordings without asking, because repo and website are public.
-6. Add the texts and pictures to the tables in `README.md`, then run the tests.
+6. Recipes from a cookbook: the ingredients and the method may be used, but write the texts in own words, draw own pictures,
+   and never commit photos of the book.
+7. Add the texts and pictures to the tables in `README.md`, then run the tests.
 
 Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe,
-Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel, Vanillekipferl, Apfelstrudel.
+Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch,
+Mohnnudeln, Stephaniebraten, Blechpizza, Spaghetti Bolognese, Lasagne.
 This was the whole list. **Do not build another dish until asked.**
 
 ## Design review
