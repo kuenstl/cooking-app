@@ -31,8 +31,9 @@ def sentences():
 
 
 def speak(words, token):
+    # Klaus shouts every sentence with an exclamation mark, so he gets a full stop instead.
     ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-AT">'
-            f'<voice name="{VOICE}">{escape(words)}</voice></speak>')
+            f'<voice name="{VOICE}">{escape(words.replace("!", "."))}</voice></speak>')
     request = urllib.request.Request(
         f"https://{os.environ['AZURE_SPEECH_REGION']}.tts.speech.microsoft.com/cognitiveservices/v1", ssml.encode(),
         {"Authorization": f"Bearer aad#{os.environ['AZURE_SPEECH_ID']}#{token}", "Content-Type": "application/ssml+xml",
