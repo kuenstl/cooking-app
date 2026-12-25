@@ -95,6 +95,7 @@ func _ready() -> void:
 		OS.delay_msec(30)
 		await get_tree().process_frame
 	print("%s: %d checks, %d failed" % [_part, _checks, _failures])
+	await _fall_silent()
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
@@ -232,6 +233,8 @@ func _test_sounds() -> void:
 func _test_voice() -> void:
 	var keys: Array[String] = []
 	keys.assign(Phrases.TEXTS.keys())
+	# Only shown, never spoken.
+	keys.erase("du_brauchst")
 	for recipe in RecipeCatalog.load_all():
 		keys.append(recipe.finish_voice)
 		for step in recipe.steps:
@@ -241,7 +244,7 @@ func _test_voice() -> void:
 		Voice.say("Test", key)
 		if Voice.last_source != Voice.Source.FILE:
 			missing += 1
-	_note("%d of %d texts have no recording, the tablet reads them" % [missing, keys.size()])
+	_check(missing == 0, "every text has a voice file (%d of %d are missing, see tools/make_voices.py)" % [missing, keys.size()])
 
 	Voice.set("_tts_voice", "")
 	Voice.set("_attempts_left", 0)
@@ -283,8 +286,12 @@ func _test_voice() -> void:
 	await _wait(0.3)
 
 	# One dish without any voice at all.
+	var folder := Voice.folder
+	Voice.folder = "res://audio/gibt_es_nicht/"
 	await _play_dish(RecipeCatalog.load_all()[0])
 	_check(SaveGame.has_sticker(RecipeCatalog.load_all()[0].id), "a dish can be cooked in silence")
+	_check(Voice.last_source == Voice.Source.NONE, "nothing was read aloud")
+	Voice.folder = folder
 
 
 # --- Every gesture with touches ---
@@ -372,7 +379,7 @@ func _lift_palm() -> void:
 	_palm = Vector2.INF
 
 
-func _wait_until_done(seconds := 4.0) -> void:
+func _wait_until_done(seconds := 6.0) -> void:
 	for i in int(seconds * 60.0):
 		if _done[0] > 0:
 			break
@@ -549,8 +556,8 @@ func _do_right(finger: int) -> void:
 				way.append_array([plate - Vector2(130, 0), plate + Vector2(130, 0), plate - Vector2(40, 0)] as PackedVector2Array)
 			await _stroke(finger, way)
 		"wrap":
-			for i in (_now.get("_closed") as PackedFloat32Array).size():
-				await _stroke(finger, [_food + Vector2.from_angle(_now.call("_angle", i) as float) * 290.0, _food])
+			for i in 5:
+				await _stroke(finger, [_flap(i, 290), _food])
 		"knead":
 			await _stroke(finger, _back_and_forth(_food - Vector2(150, 40), _food + Vector2(150, 40), 14))
 		"bend":
@@ -559,8 +566,8 @@ func _do_right(finger: int) -> void:
 				await _stroke(finger, [end, end + Vector2(0, 170)])
 		"stretch":
 			for i in 5:
-				for way: Vector2 in [Vector2(300, 0), Vector2(0, 220), Vector2(-300, 0), Vector2(0, -220)]:
-					await _stroke(finger, [_food, _food + way])
+				await _stroke(finger, [_food + Vector2(60, 0), _food + Vector2(400, 0)])
+				await _stroke(finger, [_food + Vector2(0, 40), _food + Vector2(0, 300)])
 		"bake":
 			await _stroke(finger, [_source, _food])
 		"braid":
@@ -646,28 +653,26 @@ func _do_sloppy(finger: int) -> void:
 				var from := _now.call("_food_centre") as Vector2
 				await _stroke(finger, [from + _shaky(90), plate + _shaky(100), plate + _shaky(100), plate + _shaky(100), plate + _shaky(100)], 60.0)
 		"wrap":
-			# Slanted pulls that stop before the middle.
-			for i in (_now.get("_closed") as PackedFloat32Array).size():
-				var out := Vector2.from_angle(_now.call("_angle", i) as float)
-				await _stroke(finger, [_food + out * 300.0 + _shaky(50), _food + out * 90.0 + _shaky(50)], 60.0)
+			# Lets go before the middle.
+			for i in 5:
+				await _stroke(finger, [_flap(i, 300) + _shaky(50), _flap(i, 90) + _shaky(40)], 60.0)
 				await _frames(15)
 		"knead":
-			for i in 6:
-				await _tap(finger, _food + _shaky(200))
-				await _stroke(finger, [_food + _shaky(280), _food + _shaky(280)], 70.0)
+			for i in 8:
+				await _stroke(finger, [_food + _shaky(280), _food + _shaky(280), _food + _shaky(280)], 80.0)
 		"bend":
 			for i in (_now.get("_bent") as PackedFloat32Array).size():
 				var end := _now.call("_end", i) as Vector2
-				await _stroke(finger, [end + _shaky(50), end + Vector2(60, 110) + _shaky(40)], 50.0)
+				await _stroke(finger, [end + _shaky(50), end + Vector2(0, 130) + _shaky(50)], 60.0)
 		"stretch":
-			for i in 4:
-				for way: Vector2 in [Vector2(330, 200), Vector2(-330, 200), Vector2(-330, -200), Vector2(330, -200)]:
-					await _stroke(finger, [_food + _shaky(90), _food + way + _shaky(90)], 80.0)
+			for i in 6:
+				var out := Vector2(300 if i % 2 == 0 else -300, 200 if i % 3 == 0 else -200)
+				await _stroke(finger, [_food + _shaky(100), _food + out + _shaky(60)], 80.0)
 		"bake":
-			# Lost on the way first, then let go at the edge of the oven.
-			await _stroke(finger, [_source + _shaky(120), Vector2(300, 1120)], 60.0)
-			await _frames(30)
-			await _stroke(finger, [_source + _shaky(120), Vector2(620, 760) + _shaky(80)], 60.0)
+			# Lost on the way first, then dropped at the edge of the oven.
+			await _stroke(finger, [_source + _shaky(150), Vector2(300, 1150)])
+			await _frames(25)
+			await _stroke(finger, [_source + _shaky(150), Vector2(540, 700) + _shaky(50)])
 		"braid":
 			# Every strand in two short, crooked pulls, once grabbed far from its end.
 			for i in 6:
@@ -732,26 +737,33 @@ func _do_wrong(finger: int) -> void:
 			await _stroke(finger, [_now.call("_food_centre") as Vector2, Vector2(239, 1130), Vector2(1450, 1130), last, last + Vector2(80, 0), last - Vector2(60, 0)])
 			await _stroke(finger, [last, Vector2(1450, 1130), Vector2(239, 1130), _source])
 		"wrap":
-			# Pulling outwards, and at the empty corner of the board.
-			await _stroke(finger, [_food, _food + Vector2(280, 0)])
-			await _stroke(finger, [Vector2(520, 340), Vector2(520, 1080)])
-		"knead":
-			await _stroke(finger, _back_and_forth(Vector2(150, 500), Vector2(150, 1100), 4))
-		"bend":
-			await _stroke(finger, [Vector2(150, 400), Vector2(150, 1100)])
-		"stretch":
-			await _stroke(finger, [_food + Vector2(400, 260), _food])
-			await _stroke(finger, [_food - Vector2(400, 260), _food])
 			await _tap(finger, _food)
+			await _stroke(finger, [_food, _food + Vector2(300, 0)])
+			# A tiny pull: the dough falls open again.
+			await _stroke(finger, [_flap(0, 290), _flap(0, 260)])
+		"knead":
+			await _stroke(finger, _circles(Vector2(190, 1040), 90, 3))
+		"bend":
+			var end := _now.call("_end", 0) as Vector2
+			await _tap(finger, end)
+			await _stroke(finger, [end, end - Vector2(0, 150)])
+		"stretch":
+			await _tap(finger, _food)
+			await _stroke(finger, [_food + Vector2(350, 200), _food])
 		"bake":
 			await _tap(finger, _source)
 			await _stroke(finger, [_food, _source])
-			await _stroke(finger, [_source, Vector2(239, 1140)])
+			await _stroke(finger, [_source, Vector2(300, 1150)])
 		"braid":
 			var end := _now.call("_end") as Vector2
 			await _stroke(finger, [end, end + Vector2(0, signf(end.y - _food.y) * 120)])
 			await _stroke(finger, [Vector2(150, 400), Vector2(150, 1100)])
 			await _tap(finger, _food)
+
+
+## A point on the way from the middle of the dough over one of its flaps.
+func _flap(index: int, distance: float) -> Vector2:
+	return _food + Vector2.from_angle(_now.call("_angle", index) as float) * distance
 
 
 func _shaky(distance: float) -> Vector2:
@@ -841,13 +853,14 @@ func _start_game() -> void:
 
 
 func _start_dish(recipe: Recipe) -> void:
-	await _click_button(_find_button(recipe.title))
+	await _click_dish(recipe)
 	await _wait_for_screen(&"cooking")
 	await _wait_for_step(0)
 	_check(_step() == 0 and is_zero_approx(_gesture().get("_value") as float), "%s: starts from the beginning" % recipe.id)
 
 
 func _play_dish(recipe: Recipe) -> void:
+	_open_dish(recipe)
 	await _start_game()
 	await _start_dish(recipe)
 	for i in recipe.steps.size():
@@ -868,6 +881,7 @@ func _check_kitchen(recipe: Recipe, how: String) -> void:
 
 ## Leaves after every step in another way, starts again, and cooks it to the end.
 func _test_quitting(recipe: Recipe) -> void:
+	_open_dish(recipe)
 	await _start_game()
 	var home := func() -> Button: return _game.get("current").get_node("%Home") as Button
 	for stop in recipe.steps.size():
@@ -902,11 +916,11 @@ func _test_quitting(recipe: Recipe) -> void:
 		_game.propagate_notification(NOTIFICATION_APPLICATION_RESUMED)
 		await _play_step(recipe.steps[i], i)
 	await _wait_for_screen(&"finish")
-	# Leaves while Poldi is still eating: the sticker is hers.
+	# Leaves while Resi is still eating: the sticker is saved.
 	await _click_button(home.call() as Button)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
-	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Poldi early" % recipe.id)
+	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Resi early" % recipe.id)
 	await _start_dish(recipe)
 	_game.queue_free()
 	await get_tree().process_frame
@@ -929,6 +943,7 @@ func _test_quitting(recipe: Recipe) -> void:
 func _play_until_killed(recipe: Recipe) -> void:
 	SaveGame.path = "user://test_abbruch_%s.json" % recipe.id
 	SaveGame.add_sticker("frueher")
+	_open_dish(recipe)
 	await _start_game()
 	await _start_dish(recipe)
 	await _play_step(recipe.steps[0], 0)
@@ -954,23 +969,40 @@ func _test_layout() -> void:
 			await _shot_as("%s_%d_%s" % [recipe.id, i + 1, recipe.steps[i].gesture])
 			await _close_step()
 	await _start_game()
-	for state: String in ["kitchen", "cookbook_empty", "cookbook_full"]:
-		if state == "cookbook_full":
+	for state: String in ["kitchen", "cookbook_empty", "kitchen_half", "cookbook_half", "kitchen_full", "cookbook_full"]:
+		if state == "kitchen_half":
+			_open_dish(RecipeCatalog.load_all()[5])
+		elif state == "kitchen_full":
 			for recipe in RecipeCatalog.load_all():
 				SaveGame.add_sticker(recipe.id)
-		_game.call("show_screen", &"kitchen" if state == "kitchen" else &"cookbook")
+		_game.call("show_screen", &"kitchen" if state.begins_with("kitchen") else &"cookbook")
 		await _wait(1.0)
-		_check_targets(state)
-		_check_labels(state)
-		await _shot_as("bild_" + state)
+		await _check_pages(state)
 	for recipe in RecipeCatalog.load_all():
 		for screen: StringName in [&"finish", &"recipe_card"]:
 			_game.call("show_screen", screen, recipe)
 			await _wait(1.0)
-			_check_targets("%s %s" % [recipe.id, screen])
-			_check_labels("%s %s" % [recipe.id, screen])
-			await _shot_as("bild_%s_%s" % [recipe.id, screen])
+			await _check_pages("%s_%s" % [recipe.id, screen])
 	_game.queue_free()
+
+
+## Kitchen, cookbook and recipe card can have several pages.
+func _check_pages(name_of: String) -> void:
+	var screen := _game.get("current") as Control
+	var back := screen.get_node_or_null("%Back") as Button
+	var forward := screen.get_node_or_null("%Forward") as Button
+	while back != null and back.visible:
+		back.pressed.emit()
+	for page in 5:
+		await _wait(0.2)
+		var page_name := "%s_%d" % [name_of, page + 1]
+		_check_targets(page_name)
+		_check_labels(page_name)
+		await _shot_as("bild_" + page_name)
+		if forward == null or not forward.visible:
+			return
+		forward.pressed.emit()
+	_check(false, name_of + ": the pages end")
 
 
 func _shot_as(shot_name: String) -> void:

@@ -18,6 +18,8 @@ The developer works on Ubuntu.
 - Everything she can tap has a thick lower edge or is yellow (`BigButton`, `SignLabel`). Plain boxes have a thin border.
 - Every step has an icon and is read aloud. Step icons show the movement and never one certain ingredient.
 - Voice: a file from `audio/voice/` if present, otherwise German text-to-speech, otherwise silence. Never crash.
+  The files are made by `tools/make_voices.py` (Azure, Austrian voice Ingrid). After changing a sentence, delete its file
+  and run the tool. It costs a little money, so ask first.
 - Touch targets at least 160 px. Generous gesture tolerance. Instant picture and sound feedback.
 - If she makes no progress for a few seconds, an animated hand shows the gesture.
 - `needs_adult` on a step shows the "Mit Erwachsenen" symbol. Use it for a sharp knife, stove or oven in real life.
@@ -42,11 +44,13 @@ The developer works on Ubuntu.
 - Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`,
   `crack`, `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
   `wrap`, `knead`, `bend`, `stretch`, `bake`, `braid`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
-- The character is Poldi, a bear (`baer_*`).
+- The character is Resi, a female bear with a headscarf and an apron (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
-  pictures share their heights. One-line names go through `FitText`, because names get long. With more
-  than six dishes the shelf is swiped, and a dish cut off at the edge shows it. The cookbook
-  page does the same upwards with more than eight.
+  pictures share their heights. One-line names go through `FitText`, because names get long.
+- Nothing is ever cut off at an edge. Kitchen (6 dishes), cookbook (8) and recipe card (6 steps) have pages with arrows.
+- Dishes open one after the other: `RecipeCatalog.open_dishes` keeps three uncooked ones open, and every new sticker
+  opens the next. The next dish waits under a cover (`glocke`). A dish with a sticker is never covered again.
+- A dish starts with its raw ingredients. No dough or cut onion appears ready-made.
 - A dish with other names in other states has `regions` (`RecipeRegion`): the recipe card shows them with flags.
   Kasnocken is the only one: Kasnocken (Salzburg), Kasspatzln (Tirol), Käsknöpfle or Kässpätzle (Vorarlberg).
 - Amounts (`amount`, `makes`) stand only on the recipe card. Count things or spoons where possible, otherwise g, l or ml, no cups.

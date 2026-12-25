@@ -3,9 +3,16 @@ extends Screen
 
 const TALL_SIZE := Vector2(445, 770)
 const WIDE_SIZE := Vector2(605, 376)
-## Up to four steps stand side by side, more steps go into two rows.
+## With more than one page the tiles are narrower, which leaves room for the arrow.
+const PAGE_SIZE := Vector2(540, 376)
+## Up to four steps stand side by side, up to six in two rows, and more go onto further pages.
 const MAX_TALL := 4
+const ON_A_PAGE := 6
+const IN_A_ROW := 3
+const ARROW_SPACE := 190.0
 const INGREDIENT_SIZE := Vector2(200, 100)
+
+var _page := 0
 
 
 func _ready() -> void:
@@ -18,31 +25,41 @@ func _ready() -> void:
 	%Speaker.pressed.connect(Voice.say_phrase.bind("karte_einleitung"))
 	%Cookbook.pressed.connect(go.bind(&"cookbook", recipe))
 	%Again.pressed.connect(go.bind(&"cooking", recipe))
-	var heading := VBoxContainer.new()
-	heading.alignment = BoxContainer.ALIGNMENT_CENTER
-	heading.add_theme_constant_override("separation", -8)
-	heading.add_child(_make_label(Phrases.text("du_brauchst"), 44))
-	heading.add_child(_make_label(recipe.makes, 38))
-	%Ingredients.add_child(heading)
-	# With many ingredients they move closer together, so that the panel does not grow under the buttons.
-	var needed := (%Ingredients as Control).get_combined_minimum_size().x
-	var gap := (%Ingredients as Control).get_theme_constant("separation")
-	var room := (%IngredientPanel as Control).size.x - 80.0 - needed
-	var width := minf(INGREDIENT_SIZE.x, floorf(room / maxi(recipe.ingredients.size(), 1)) - gap)
-	for ingredient in recipe.ingredients:
-		%Ingredients.add_child(_make_ingredient(ingredient, width))
+	_fill_ingredients()
+	%Back.pressed.connect(_turn_page.bind(-1))
+	%Forward.pressed.connect(_turn_page.bind(1))
+	_show_page()
+	Voice.say_phrase("karte_einleitung")
+
+
+func _turn_page(way: int) -> void:
+	_page += way
+	_show_page()
+
+
+func _show_page() -> void:
+	for old_row in %Steps.get_children():
+		%Steps.remove_child(old_row)
+		old_row.queue_free()
 	var count := recipe.steps.size()
 	var tall := count <= MAX_TALL
-	var in_a_row := count if tall else maxi(3, ceili(count / 2.0))
+	var tile_size := TALL_SIZE if tall else (WIDE_SIZE if count <= ON_A_PAGE else PAGE_SIZE)
+	var in_a_row := count if tall else IN_A_ROW
+	var first := _page * ON_A_PAGE
+	var last := mini(first + ON_A_PAGE, count)
+	%Back.visible = _page > 0
+	%Forward.visible = last < count
+	var view := %StepArea as Control
+	view.offset_left = 30.0 + (ARROW_SPACE if _page > 0 else 0.0)
+	view.offset_right = 1890.0 - (ARROW_SPACE if last < count else 0.0)
 	var row: HBoxContainer
-	for i in count:
-		if i % in_a_row == 0:
+	for i in range(first, last):
+		if (i - first) % in_a_row == 0:
 			row = HBoxContainer.new()
 			row.alignment = BoxContainer.ALIGNMENT_CENTER
 			row.add_theme_constant_override("separation", 18)
 			%Steps.add_child(row)
-		row.add_child(_make_step(i + 1, recipe.steps[i], tall))
-	Voice.say_phrase("karte_einleitung")
+		row.add_child(_make_step(i + 1, recipe.steps[i], tile_size))
 
 
 ## The flag, and beside it the name of the dish above the name of the state.
@@ -62,14 +79,29 @@ func _make_region(region: RecipeRegion) -> Control:
 	return line
 
 
+## With many ingredients they move closer together, so that the panel does not grow under the buttons.
+func _fill_ingredients() -> void:
+	var heading := VBoxContainer.new()
+	heading.alignment = BoxContainer.ALIGNMENT_CENTER
+	heading.add_theme_constant_override("separation", -8)
+	heading.add_child(_make_label(Phrases.text("du_brauchst"), 44))
+	heading.add_child(_make_label(recipe.makes, 38))
+	var row := %Ingredients as HBoxContainer
+	row.add_child(heading)
+	var room := (%IngredientPanel as Control).size.x - 80.0 - row.get_combined_minimum_size().x
+	var width := minf(INGREDIENT_SIZE.x, floorf(room / maxi(recipe.ingredients.size(), 1)) - row.get_theme_constant("separation"))
+	for ingredient in recipe.ingredients:
+		row.add_child(_make_ingredient(ingredient, width))
+
+
 func _make_ingredient(ingredient: RecipeIngredient, width: float) -> Control:
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", -10)
 	var picture := FoodStack.new()
 	picture.custom_minimum_size = Vector2(width, INGREDIENT_SIZE.y)
 	box.add_child(picture)
 	picture.set_pictures([ingredient.image])
-	box.add_theme_constant_override("separation", -10)
 	for words: String in [ingredient.amount, ingredient.text]:
 		var label := _make_label(words, 38)
 		box.add_child(label)
@@ -77,9 +109,10 @@ func _make_ingredient(ingredient: RecipeIngredient, width: float) -> Control:
 	return box
 
 
-func _make_step(number: int, step: RecipeStep, tall: bool) -> BigButton:
+func _make_step(number: int, step: RecipeStep, tile_size: Vector2) -> BigButton:
+	var tall := tile_size == TALL_SIZE
+	var side := 236.0 if tile_size == WIDE_SIZE else 196.0
 	var words := step.card_text if not step.card_text.is_empty() else step.text
-	var tile_size := TALL_SIZE if tall else WIDE_SIZE
 	var tile := BigButton.new()
 	tile.theme_type_variation = &"CardButton"
 	tile.custom_minimum_size = tile_size
@@ -90,15 +123,15 @@ func _make_step(number: int, step: RecipeStep, tall: bool) -> BigButton:
 	tile.add_child(counter)
 	# Tall tiles: picture above the text. Wide tiles: picture beside the text.
 	var picture := FoodStack.new()
-	picture.position = Vector2(30, 140) if tall else Vector2(26, 104)
-	picture.size = Vector2(tile_size.x - 60, 310) if tall else Vector2(236, 236)
+	picture.position = Vector2(30, 140) if tall else Vector2(26, 104 + (236 - side) / 2.0)
+	picture.size = Vector2(tile_size.x - 60, 310) if tall else Vector2(side, side)
 	tile.add_child(picture)
 	picture.set_pictures(step.card_images)
 	var label := _make_label(words, 46 if tall else 41)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_constant_override("line_spacing", -8 if tall else -14)
-	label.position = Vector2(20, 470) if tall else Vector2(268, 112 if step.needs_adult else 30)
-	label.size = Vector2(tile_size.x - 40, 270) if tall else Vector2(tile_size.x - 286, 236 if step.needs_adult else 318)
+	label.position = Vector2(20, 470) if tall else Vector2(side + 32, 112 if step.needs_adult else 30)
+	label.size = Vector2(tile_size.x - 40, 270) if tall else Vector2(tile_size.x - side - 50, 236 if step.needs_adult else 318)
 	tile.add_child(label)
 	if step.needs_adult:
 		var line := _make_adult_line()

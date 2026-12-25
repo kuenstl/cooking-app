@@ -70,24 +70,37 @@ theme_type_variation = &"PlainButton"
 script = ExtResource("3")
 picture = "baer_froh"
 
-[node name="DishScroll" type="ScrollContainer" parent="Stage"]
+[node name="Dishes" type="GridContainer" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 610.0
 offset_top = 205.0
-offset_right = 1910.0
-offset_bottom = 950.0
-scroll_deadzone = 30
-vertical_scroll_mode = 0
-horizontal_scroll_mode = 3
-
-[node name="Dishes" type="GridContainer" parent="Stage/DishScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 0
+offset_right = 1909.0
+offset_bottom = 949.0
+mouse_filter = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="Back" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 640.0
+offset_top = 965.0
+offset_right = 830.0
+offset_bottom = 1155.0
+script = ExtResource("3")
+picture = "symbol_zurueck"
+
+[node name="Forward" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 860.0
+offset_top = 965.0
+offset_right = 1050.0
+offset_bottom = 1155.0
+script = ExtResource("3")
+picture = "symbol_weiter"
 
 [node name="Cookbook" type="Button" parent="Stage"]
 unique_name_in_owner = true

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -42,62 +42,116 @@ image = "butterstueck"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
-gesture = "stir"
-text = "Rühr den Topfenteig!"
+gesture = "tap_place"
+text = "Gib den Topfen in die Schüssel!"
 voice = "marillenknoedel_schritt_1"
-icon = "symbol_ruehren"
-base_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "ei_in_schuessel")
-tool_image = "kochloeffel"
-result_image = "topfenteig_in_schuessel"
-card_images = PackedStringArray("schuessel", "topfenteig_in_schuessel")
-card_text = "Misch Topfen, Butter, Ei, Mehl und Salz. Lass den Teig rasten."
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "topfen"
+result_image = "topfen_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel")
+card_text = "Gib den Topfen in eine Schüssel."
 card_voice = "marillenknoedel_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
 script = ExtResource("2")
 gesture = "tap_place"
-text = "Leg die Marille auf den Teig!"
+text = "Gib die Butter dazu!"
 voice = "marillenknoedel_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel")
+ingredient_image = "butterstueck"
+result_image = "butter_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel")
+card_text = "Gib weiche Butter dazu."
+card_voice = "marillenknoedel_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "crack"
+text = "Schlag das Ei auf!"
+voice = "marillenknoedel_schritt_3"
+icon = "symbol_aufschlagen"
+amount = 1
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel")
+ingredient_image = "ei"
+piece_image = "dotter"
+result_image = "ei_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "ei_in_schuessel")
+card_text = "Schlag das Ei auf und gib es dazu."
+card_voice = "marillenknoedel_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib das Mehl dazu!"
+voice = "marillenknoedel_schritt_4"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "ei_in_schuessel")
+ingredient_image = "mehl"
+result_image = "mehl_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "ei_in_schuessel", "mehl_in_schuessel")
+card_text = "Gib Mehl und etwas Salz dazu."
+card_voice = "marillenknoedel_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr den Topfenteig!"
+voice = "marillenknoedel_schritt_5"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "ei_in_schuessel", "mehl_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "topfenteig_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfenteig_in_schuessel")
+card_text = "Rühr alles um und lass den Teig rasten."
+card_voice = "marillenknoedel_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Leg die Marille auf den Teig!"
+voice = "marillenknoedel_schritt_6"
 icon = "symbol_tippen"
 base_images = PackedStringArray("teigfleck")
 ingredient_image = "marille"
 result_image = "marille_auf_teig"
 card_images = PackedStringArray("teigfleck", "marille_auf_teig")
 card_text = "Nimm den Kern heraus. Leg die Marille auf den Teig."
-card_voice = "marillenknoedel_karte_2"
+card_voice = "marillenknoedel_karte_6"
 
-[sub_resource type="Resource" id="schritt_3"]
+[sub_resource type="Resource" id="schritt_7"]
 script = ExtResource("2")
 gesture = "wrap"
 text = "Wickel die Marille ein!"
-voice = "marillenknoedel_schritt_3"
+voice = "marillenknoedel_schritt_7"
 icon = "symbol_einwickeln"
 base_images = PackedStringArray("teigfleck", "marille_auf_teig")
 result_image = "knoedel_roh"
 card_images = PackedStringArray("knoedel_roh")
 card_text = "Drück den Teig rundherum gut zu."
-card_voice = "marillenknoedel_karte_3"
+card_voice = "marillenknoedel_karte_7"
 
-[sub_resource type="Resource" id="schritt_4"]
+[sub_resource type="Resource" id="schritt_8"]
 script = ExtResource("2")
 gesture = "drag_into"
 text = "Gib die Knödel ins Wasser!"
-voice = "marillenknoedel_schritt_4"
+voice = "marillenknoedel_schritt_8"
 icon = "symbol_ziehen"
-needs_adult = true
 amount = 3
+needs_adult = true
 base_images = PackedStringArray("topf")
 ingredient_image = "knoedel_roh"
 result_image = "knoedel_im_topf"
 card_images = PackedStringArray("topf", "knoedel_im_topf")
-card_text = "Lasst sie zwölf Minuten in heißem Wasser ziehen."
-card_voice = "marillenknoedel_karte_4"
+card_text = "Kocht sie zwölf Minuten in Wasser."
+card_voice = "marillenknoedel_karte_8"
 
-[sub_resource type="Resource" id="schritt_5"]
+[sub_resource type="Resource" id="schritt_9"]
 script = ExtResource("2")
 gesture = "shake"
 text = "Rüttel die Knödel in den Bröseln!"
-voice = "marillenknoedel_schritt_5"
+voice = "marillenknoedel_schritt_9"
 icon = "symbol_ruetteln"
 needs_adult = true
 base_images = PackedStringArray("pfanne", "broesel_in_pfanne")
@@ -105,13 +159,13 @@ ingredient_image = "knoedel_hell_in_pfanne"
 result_image = "knoedel_in_pfanne"
 card_images = PackedStringArray("pfanne", "broesel_in_pfanne", "knoedel_in_pfanne")
 card_text = "Röstet Brösel in Butter. Rollt die Knödel darin."
-card_voice = "marillenknoedel_karte_5"
+card_voice = "marillenknoedel_karte_9"
 
-[sub_resource type="Resource" id="schritt_6"]
+[sub_resource type="Resource" id="schritt_10"]
 script = ExtResource("2")
 gesture = "sprinkle"
 text = "Streu Staubzucker drüber!"
-voice = "marillenknoedel_schritt_6"
+voice = "marillenknoedel_schritt_10"
 icon = "symbol_streuen"
 base_images = PackedStringArray("teller", "knoedel_am_teller")
 ingredient_image = "schuessel_zucker"
@@ -120,7 +174,7 @@ piece_image = "zuckerstaub"
 result_image = "zucker_am_teller"
 card_images = PackedStringArray("teller", "knoedel_am_teller", "zucker_am_teller")
 card_text = "Streu Staubzucker drüber. Vorsicht, innen heiß!"
-card_voice = "marillenknoedel_karte_6"
+card_voice = "marillenknoedel_karte_10"
 
 [resource]
 script = ExtResource("1")
@@ -130,8 +184,8 @@ order = 110
 dish_images = PackedStringArray("teller", "knoedel_am_teller", "zucker_am_teller")
 in_bowl = true
 sticker_image = "pickerl_marillenknoedel"
-finish_text = "Mahlzeit! Poldi isst deine Marillenknödel."
+finish_text = "Mahlzeit! Resi isst deine Marillenknödel."
 finish_voice = "marillenknoedel_fertig"
 makes = "für 8 Knödel"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_6"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9"), SubResource("schritt_10")])

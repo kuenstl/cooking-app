@@ -12,7 +12,11 @@ if [ "$1" = "--allow" ]; then
 	exit 0
 fi
 found=0
-voices="$(media | grep '^audio/voice/')"
+# The computer voice is made by tools/make_voices.py, which lists its files. Only exactly those are fine: a recording with
+# the same name has another checksum.
+voices="$(media | grep '^audio/voice/' | while read -r file; do
+	grep -qxF "$(sha256sum "$file" | cut -c 1-64)  $file" tests/generated_voices.sha256 2>/dev/null || echo "$file"
+done)"
 if [ -n "$voices" ]; then echo "PRIVATE? Voice recordings:"; echo "$voices"; found=1; fi
 new="$(media | grep -v '^audio/voice/' | tr '\n' '\0' | xargs -0 sha256sum | LC_ALL=C sort | { LC_ALL=C sort "$list" >"${TMPDIR:-/tmp}/allowed.$$"; LC_ALL=C comm -23 - "${TMPDIR:-/tmp}/allowed.$$"; rm "${TMPDIR:-/tmp}/allowed.$$"; } | cut -c 67-)"
 if [ -n "$new" ]; then echo "PRIVATE? New or changed pictures and sounds:"; echo "$new"; found=1; fi
@@ -26,5 +30,5 @@ if [ -n "$PRIVATE_WORDS" ]; then
 	fi
 	rm "$words"
 fi
-[ "$found" = 0 ] && echo "Nothing private found: no recordings, no unknown pictures or sounds."
+[ "$found" = 0 ] && echo "Nothing private found: no own recordings, no unknown pictures or sounds."
 exit "$found"

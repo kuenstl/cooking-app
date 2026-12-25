@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -42,47 +42,87 @@ image = "salami"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
-gesture = "knead"
-text = "Knet den Germteig!"
+gesture = "tap_place"
+text = "Gib das Mehl in die Schüssel!"
 voice = "blechpizza_schritt_1"
-icon = "symbol_kneten"
-ingredient_image = "germteig_broeselig"
-result_image = "germteig"
-card_images = PackedStringArray("germteig")
-card_text = "Knet Mehl, Germ, Öl, Salz und 150 ml Wasser. Lass alles rasten."
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "mehl"
+result_image = "mehl_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+card_text = "Gib Mehl und etwas Salz in eine Schüssel."
 card_voice = "blechpizza_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
 script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib Germ dazu!"
+voice = "blechpizza_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel")
+ingredient_image = "germ"
+result_image = "germ_in_schuessel"
+card_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel")
+card_text = "Bröckel Germ dazu."
+card_voice = "blechpizza_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Gieß Öl und Wasser dazu!"
+voice = "blechpizza_schritt_3"
+icon = "symbol_giessen"
+base_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel")
+ingredient_image = "oel"
+piece_image = "tropfen"
+result_image = "oel_wasser_in_schuessel"
+card_images = PackedStringArray("schuessel", "oel_wasser_in_schuessel")
+card_text = "Gieß Öl und 150 ml lauwarmes Wasser dazu."
+card_voice = "blechpizza_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "knead"
+text = "Knet den Germteig!"
+voice = "blechpizza_schritt_4"
+icon = "symbol_kneten"
+ingredient_image = "germteig_broeselig"
+result_image = "germteig"
+card_images = PackedStringArray("germteig")
+card_text = "Knet den Teig glatt. Lass ihn zugedeckt aufgehen."
+card_voice = "blechpizza_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
 gesture = "stretch"
 text = "Zieh den Teig aufs Blech!"
-voice = "blechpizza_schritt_2"
+voice = "blechpizza_schritt_5"
 icon = "symbol_ausziehen"
 base_images = PackedStringArray("blech")
 ingredient_image = "pizzateig_dick"
 result_image = "pizzateig_am_blech"
 card_images = PackedStringArray("blech", "pizzateig_am_blech")
 card_text = "Zieh oder roll den Teig so groß wie das Blech."
-card_voice = "blechpizza_karte_2"
+card_voice = "blechpizza_karte_5"
 
-[sub_resource type="Resource" id="schritt_3"]
+[sub_resource type="Resource" id="schritt_6"]
 script = ExtResource("2")
 gesture = "spread"
 text = "Streich die Sauce drauf!"
-voice = "blechpizza_schritt_3"
+voice = "blechpizza_schritt_6"
 icon = "symbol_streichen"
 base_images = PackedStringArray("blech", "pizzateig_am_blech")
 ingredient_image = "sosse_auf_pizza"
 tool_image = "loeffel"
 card_images = PackedStringArray("blech", "pizzateig_am_blech", "sosse_auf_pizza")
 card_text = "Streich Paradeissauce dünn drauf. Der Rand bleibt frei."
-card_voice = "blechpizza_karte_3"
+card_voice = "blechpizza_karte_6"
 
-[sub_resource type="Resource" id="schritt_4"]
+[sub_resource type="Resource" id="schritt_7"]
 script = ExtResource("2")
 gesture = "grate"
 text = "Reib den Käse drüber!"
-voice = "blechpizza_schritt_4"
+voice = "blechpizza_schritt_7"
 icon = "symbol_hobeln"
 base_images = PackedStringArray("blech", "pizzateig_am_blech", "sosse_auf_pizza")
 ingredient_image = "kaese"
@@ -91,13 +131,13 @@ piece_image = "kaesefaden"
 result_image = "kaese_auf_pizza"
 card_images = PackedStringArray("blech", "pizzateig_am_blech", "sosse_auf_pizza", "kaese_auf_pizza")
 card_text = "Reib viel Käse drüber. Pass auf deine Finger auf!"
-card_voice = "blechpizza_karte_4"
+card_voice = "blechpizza_karte_7"
 
-[sub_resource type="Resource" id="schritt_5"]
+[sub_resource type="Resource" id="schritt_8"]
 script = ExtResource("2")
 gesture = "drag_into"
 text = "Leg die Salami drauf!"
-voice = "blechpizza_schritt_5"
+voice = "blechpizza_schritt_8"
 icon = "symbol_ziehen"
 amount = 6
 sound = "plumps"
@@ -106,21 +146,21 @@ ingredient_image = "salami"
 result_image = "salami_auf_pizza"
 card_images = PackedStringArray("pizza_blech_roh")
 card_text = "Leg drauf, was du magst: Salami, Mais oder Paprika."
-card_voice = "blechpizza_karte_5"
+card_voice = "blechpizza_karte_8"
 
-[sub_resource type="Resource" id="schritt_6"]
+[sub_resource type="Resource" id="schritt_9"]
 script = ExtResource("2")
 gesture = "bake"
 text = "Schieb die Pizza ins Rohr!"
-voice = "blechpizza_schritt_6"
+voice = "blechpizza_schritt_9"
 icon = "symbol_backen"
 needs_adult = true
 base_images = PackedStringArray("rohr_offen", "rohr_zu")
 ingredient_image = "pizza_blech_roh"
 result_image = "pizza_blech_fertig"
 card_images = PackedStringArray("pizza_blech_fertig")
-card_text = "Backt sie bei 240 Grad etwa 20 Minuten. Mahlzeit!"
-card_voice = "blechpizza_karte_6"
+card_text = "Backt sie 20 Minuten bei 240 Grad. Mahlzeit!"
+card_voice = "blechpizza_karte_9"
 
 [resource]
 script = ExtResource("1")
@@ -130,8 +170,8 @@ order = 180
 dish_images = PackedStringArray("blech", "pizza_am_blech")
 in_bowl = true
 sticker_image = "pickerl_blechpizza"
-finish_text = "Mahlzeit! Poldi isst deine Blechpizza."
+finish_text = "Mahlzeit! Resi isst deine Blechpizza."
 finish_voice = "blechpizza_fertig"
 makes = "für 1 Blech"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
-steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6"), SubResource("schritt_7"), SubResource("schritt_8"), SubResource("schritt_9")])

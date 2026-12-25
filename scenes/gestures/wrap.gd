@@ -7,8 +7,6 @@ const TOLERANCE := 90.0
 const FOLD := 0.5
 ## From here on a flap closes by itself after letting go.
 const ENOUGH := 0.35
-## A flap that moved less than this is only being rested on.
-const RESTING := 0.15
 const DUMPLING_SIZE := Vector2(420, 420)
 ## Drawn where the dough is folded, in the colour of the outlines in the pictures.
 const OUTLINE := Color("4b2a1e")
@@ -140,10 +138,11 @@ func _touch_up(finger: int, _at: Vector2) -> void:
 	var index := _held[finger]
 	_held.erase(finger)
 	var closes := _closed[index] >= ENOUGH
-	create_tween().tween_method(_show_flap.bind(index), _closed[index], 1.0 if closes else 0.0, 0.18)
+	var tween := create_tween()
+	tween.tween_method(_show_flap.bind(index), _closed[index], 1.0 if closes else 0.0, 0.18)
+	# Counted when it really is closed. Before that, another flap could be the last one and miss this one.
 	if closes:
-		_closed[index] = 1.0
-		_flap_done()
+		tween.tween_callback(_flap_done)
 
 
 func _show_flap(value: float, index: int) -> void:
@@ -153,25 +152,23 @@ func _show_flap(value: float, index: int) -> void:
 
 ## The open flap that is closest to the finger.
 func _grab(finger: int, at: Vector2) -> void:
-	var best := _closest_flap(at, _held.values())
-	if best < 0:
-		# A palm resting on the dough holds the last flaps without pulling. The hand that works gets them.
-		best = _closest_flap(at, _held.values().filter(func(i: int) -> bool: return _closed[i] >= RESTING))
-		if best < 0:
-			return
-		_held.erase(_held.find_key(best))
-	_held[finger] = best
-
-
-func _closest_flap(at: Vector2, without: Array) -> int:
 	var angle := (at - FOOD_RECT.get_center()).angle()
 	var best := -1
 	for i in FLAPS:
-		if _closed[i] >= 1.0 or without.has(i):
+		if _closed[i] >= 1.0 or _is_pulled(i):
 			continue
 		if best < 0 or absf(angle_difference(_angle(i), angle)) < absf(angle_difference(_angle(best), angle)):
 			best = i
-	return best
+	if best >= 0:
+		var resting: Variant = _held.find_key(best)
+		if resting != null:
+			_held.erase(resting)
+		_held[finger] = best
+
+
+## A resting hand only lies on a flap, so another finger may take it. A flap that is being pulled stays with its finger.
+func _is_pulled(index: int) -> bool:
+	return _held.values().has(index) and _closed[index] > 0.02
 
 
 func _flap_done() -> void:
