@@ -100,6 +100,12 @@ func _test_voice_choice() -> void:
 	Voice.stop()
 
 
+## Only a part of the file fits on it.
+class FullTablet extends "res://scripts/autoload/save_game.gd":
+	func _write(file_path: String, text: String) -> void:
+		super(file_path, text.left(20))
+
+
 func _test_save() -> void:
 	for broken: String in ["", "{kaputt", "[1, 2]", "{\"stickers\": 5}", "{\"stickers\": [1, null, \"a\", \"a\"]}"]:
 		var file := FileAccess.open(_save_path, FileAccess.WRITE)
@@ -113,6 +119,14 @@ func _test_save() -> void:
 	SaveGame.add_sticker("probe")
 	SaveGame.load_progress()
 	_check(SaveGame.has_sticker("probe"), "sticker is still there after loading")
+	var full := FullTablet.new()
+	full.path = _save_path
+	full.load_progress()
+	full.add_sticker("kein_platz")
+	full.free()
+	SaveGame.load_progress()
+	_check(SaveGame.has_sticker("probe"), "a full tablet does not damage the old progress")
+	_check(not FileAccess.file_exists(_save_path + ".neu"), "no half file stays behind")
 	_remove_save()
 	SaveGame.load_progress()
 
