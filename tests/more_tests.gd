@@ -38,6 +38,7 @@ const NEEDS: Dictionary[String, PackedStringArray] = {
 	"bend": ["ingredient_image"],
 	"stretch": ["base_images", "ingredient_image", "result_image"],
 	"bake": ["base_images", "ingredient_image", "result_image"],
+	"braid": ["ingredient_image", "result_image"],
 }
 
 var _cooking: Screen
@@ -560,6 +561,9 @@ func _do_right(finger: int) -> void:
 					await _stroke(finger, [_food, _food + way])
 		"bake":
 			await _stroke(finger, [_source, _food])
+		"braid":
+			for i in 6:
+				await _stroke(finger, _now.call("_hint_points") as PackedVector2Array)
 		_:
 			_check(false, "the test does not know the gesture " + _now.step.gesture)
 
@@ -662,6 +666,13 @@ func _do_sloppy(finger: int) -> void:
 			await _stroke(finger, [_source + _shaky(120), Vector2(300, 1120)], 60.0)
 			await _frames(30)
 			await _stroke(finger, [_source + _shaky(120), Vector2(620, 760) + _shaky(80)], 60.0)
+		"braid":
+			# Every strand in two short, crooked pulls, once grabbed far from its end.
+			for i in 6:
+				for grab: float in [-300.0, 0.0]:
+					var end := _now.call("_end") as Vector2
+					var side := signf(end.y - _food.y)
+					await _stroke(finger, [end + Vector2(grab, 0) + _shaky(45), end + Vector2(grab - 80, -side * 150) + _shaky(30)], 60.0)
 
 
 ## Nothing here may count as progress.
@@ -734,6 +745,11 @@ func _do_wrong(finger: int) -> void:
 			await _tap(finger, _source)
 			await _stroke(finger, [_food, _source])
 			await _stroke(finger, [_source, Vector2(239, 1140)])
+		"braid":
+			var end := _now.call("_end") as Vector2
+			await _stroke(finger, [end, end + Vector2(0, signf(end.y - _food.y) * 120)])
+			await _stroke(finger, [Vector2(150, 400), Vector2(150, 1100)])
+			await _tap(finger, _food)
 
 
 func _shaky(distance: float) -> Vector2:

@@ -41,7 +41,7 @@ The developer works on Ubuntu.
   Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
 - Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`,
   `crack`, `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
-  `wrap`, `knead`, `bend`, `stretch`, `bake`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
+  `wrap`, `knead`, `bend`, `stretch`, `bake`, `braid`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
 - The character is Poldi, a bear (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
   pictures share their heights. One-line names go through `FitText`, because names get long. With more
@@ -65,7 +65,7 @@ The developer works on Ubuntu.
 
 Done: Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe,
 Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch,
-Mohnnudeln, Stephaniebraten, Blechpizza, Spaghetti Bolognese, Lasagne.
+Mohnnudeln, Stephaniebraten, Blechpizza, Spaghetti Bolognese, Lasagne, Striezel.
 This was the whole list. Schnittlauchbrot and Gurkensalat were removed on purpose. **Do not build another dish until asked.**
 
 ## Design review

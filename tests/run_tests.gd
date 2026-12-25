@@ -179,10 +179,18 @@ func _drag(finger: int, at: Vector2) -> void:
 	Input.flush_buffered_events()
 
 
+## The first step with this gesture.
+func _step_with(gesture: String) -> RecipeStep:
+	for recipe in RecipeCatalog.load_all():
+		for step in recipe.steps:
+			if step.gesture == gesture:
+				return step
+	return null
+
+
 func _test_gestures() -> void:
-	var recipe := RecipeCatalog.load_all()[0]
 	# Tap: wrong places only wiggle, two fingers complete it once.
-	var tap := await _open_gesture("tap_place", recipe.steps[0])
+	var tap := await _open_gesture("tap_place", _step_with("tap_place"))
 	var tapped := _count_completed(tap)
 	_touch(0, Vector2(1880, 1180), true)
 	_touch(0, Vector2(1880, 1180), false)
@@ -198,7 +206,7 @@ func _test_gestures() -> void:
 	tap.queue_free()
 
 	# Spread: 79 % is not enough, 80 % is.
-	var spread := await _open_gesture("spread", recipe.steps[1])
+	var spread := await _open_gesture("spread", _step_with("spread"))
 	var values: Array[float] = []
 	spread.progress.connect(func(value: float) -> void: values.append(value))
 	var mask := spread.get("_mask") as PaintMask
@@ -213,7 +221,7 @@ func _test_gestures() -> void:
 	spread.queue_free()
 
 	# Cut: along the chives does nothing, slanted and zigzag swipes count, a fast jump counts once.
-	var cut := await _open_gesture("cut_swipe", recipe.steps[2])
+	var cut := await _open_gesture("cut_swipe", _step_with("cut_swipe"))
 	var cuts := func() -> int: return (cut.get("_is_cut") as PackedByteArray).count(1)
 	_swipe([Vector2(560, 700), Vector2(1540, 720)])
 	_check(cuts.call() == 0, "swiping along the chives does not cut")
@@ -231,7 +239,7 @@ func _test_gestures() -> void:
 	cut.queue_free()
 
 	# Sprinkle: starting on the bread does nothing, letting go early keeps what has fallen.
-	var sprinkle := await _open_gesture("sprinkle", recipe.steps[3])
+	var sprinkle := await _open_gesture("sprinkle", _step_with("sprinkle"))
 	var fallen := func() -> int: return (sprinkle.get("_bits") as Array).size()
 	var bowl := GestureBase.SOURCE_RECT.get_center()
 	var food := GestureBase.FOOD_RECT.get_center()
@@ -253,7 +261,7 @@ func _test_gestures() -> void:
 	_test_long_names()
 
 	# Stuck: the hand appears by itself, a touch hides it, and it comes back even after wrong touches.
-	var stuck := await _open_gesture("cut_swipe", recipe.steps[2])
+	var stuck := await _open_gesture("cut_swipe", _step_with("cut_swipe"))
 	stuck.hint_delay = 0.3
 	_check(not stuck.is_hint_visible(), "no hand at the start")
 	await _wait(0.5)
@@ -495,6 +503,26 @@ func _test_new_gestures() -> void:
 	await _wait(1.1)
 	_check(bent[0] == 1, "all ends are bent")
 	bend.queue_free()
+
+	# Braid: from above and from below in turns, the wrong side does nothing.
+	var braid := await _open_gesture("braid", steps["braid"])
+	var plaited := _count_completed(braid)
+	var pull := braid.call("_hint_points") as PackedVector2Array
+	var other := Vector2(pull[0].x, 2.0 * food.y - pull[0].y)
+	_swipe([other, food])
+	_check((braid.get("_crossing") as int) == 0 and is_zero_approx(braid.get("_pulled") as float), "the strand has to wait for its turn")
+	_swipe([pull[0], pull[0].lerp(pull[1], 0.5)])
+	_check((braid.get("_crossing") as int) == 0 and (braid.get("_pulled") as float) > 0.3, "half a pull stays where it is")
+	_swipe([braid.call("_end") as Vector2, pull[1]])
+	_check((braid.get("_crossing") as int) == 1, "two short pulls make one crossing")
+	_swipe([other, food - Vector2(0, 40)])
+	_check((braid.get("_crossing") as int) == 2, "then the strand from the other side")
+	for i in 4:
+		pull = braid.call("_hint_points") as PackedVector2Array
+		_swipe([pull[0], pull[1]])
+	await _wait(1.8)
+	_check(plaited[0] == 1, "six crossings make the plait")
+	braid.queue_free()
 
 	# Stretch: pushing together does nothing, both directions are needed.
 	var stretch := await _open_gesture("stretch", steps["stretch"])
@@ -766,6 +794,15 @@ func _play_step(step: RecipeStep, index: int) -> void:
 					await _mouse_up()
 				if i == 1:
 					await _shot(middle)
+		"braid":
+			for i in 6:
+				var pull := _gesture().call("_hint_points") as PackedVector2Array
+				await _mouse_down(pull[0])
+				await _path([pull[0].lerp(pull[1], 0.5)])
+				if i == 3:
+					await _shot(middle)
+				await _path([pull[1]])
+				await _mouse_up()
 		"bake":
 			await _mouse_down(source)
 			await _path([food])

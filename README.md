@@ -7,7 +7,7 @@ Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 Diese Gerichte sind fertig: **Liptauer, Erdäpfelsalat,
 Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel,
 Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch, Mohnnudeln, Stephaniebraten,
-Blechpizza, Spaghetti Bolognese** und **Lasagne**. Gegessen wird mit Bär Poldi.
+Blechpizza, Spaghetti Bolognese, Lasagne** und **Striezel**. Gegessen wird mit Bär Poldi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -126,7 +126,7 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `nocken_in_pfanne`, `zwiebel_hell_in_pfanne`, `zwiebel_in_pfanne`, `schmalz_in_pfanne`, `schnitzel_hell_in_pfanne`, `schnitzel_in_pfanne`, `nudeln_hell_in_pfanne`, `nudeln_mohn_in_pfanne`, `kaese_auf_nocken`, `zwiebel_auf_nocken` | Was in der Pfanne liegt | Gleiche Bildgröße wie `pfanne` |
 | `schnitzel_dick`, `schnitzel_roh`, `schnitzel_mehl`, `schnitzel_ei`, `schnitzel_paniert`, `schnitzel_fertig` | Schnitzel vom Fleisch bis zum fertigen Schnitzel | Alle in gleicher Bildgröße |
 | `teller_mehl`, `teller_ei`, `teller_broesel` | drei Teller zum Panieren | Alle in gleicher Bildgröße |
-| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft, Knödel, Kipferl, Strudel, Petersilie, Gulasch, Semmel, Nudeln, Braten, Saft, Spaghetti, Sugo, Parmesan | Gleiche Bildgröße wie `teller` |
+| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft, Knödel, Kipferl, Strudel, Petersilie, Gulasch, Semmel, Nudeln, Braten, Saft, Spaghetti, Sugo, Parmesan, Striezel | Gleiche Bildgröße wie `teller` |
 | `nockenteig`, `nockenhobel`, `reibe` | Teigkugel, Hobel für Nocken, Käsereibe | Hobel und Reibe hochkant |
 | `teigfleck`, `marille_auf_teig`, `knoedel_roh` | runder Teig, Marille darauf, rohes Knödel | `teigfleck` und `marille_auf_teig` in gleicher Bildgröße, quadratisch |
 | `broesel_in_pfanne`, `knoedel_hell_in_pfanne`, `knoedel_in_pfanne` | Brösel und Knödel in der Pfanne | Gleiche Bildgröße wie `pfanne` |
@@ -149,6 +149,12 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `auflaufform`, `..._in_form`, `lasagne_form_roh`, `lasagne_form_fertig` | Form und was darin liegt | Alle in gleicher Bildgröße |
 | `krug_paradeiser`, `paradeistropfen` | Krug mit Paradeisern, ein Tropfen | Ausguss nach rechts |
 | `schuessel_petersilie`, `petersilie_prise`, `petersilie_blatt` | Schüssel, Prise, ein Blatterl | |
+| `striezelteig_broeselig`, `striezelteig` | feiner Germteig vor und nach dem Kneten | Gleiche Bildgröße, gleicher Umriss |
+| `strang_stueck`, `strang_geformt` | Teigstück und was daraus gerollt wird | Beide in gleicher Bildgröße |
+| `strang` | langer Teigstrang | Quer und gerade, das Spiel flicht ihn selbst |
+| `striezel_roh` | geflochtener Striezel | Quer |
+| `striezel_am_blech`, `hagelzucker_am_blech`, `striezel_blech_roh`, `striezel_blech_fertig` | Striezel, Hagelzucker darauf, volles Backblech | Gleiche Bildgröße wie `blech` |
+| `schuessel_hagelzucker`, `hagelzucker_prise`, `hagelzucker_korn` | Schüssel, Prise, ein Korn | |
 | `hand`, `teigkarte` | Hand zum Formen, Karte zum Teilen vom Teig | Finger und Kante nach oben |
 | `schneebesen`, `gabel`, `fleischklopfer` | Werkzeuge | Kopf nach oben |
 | `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
@@ -400,6 +406,19 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `lasagne_karte_4` | Oben sind Nudelblätter. Gieß die weiße Sauce drüber. |
 | `lasagne_karte_5` | Reib Parmesan drüber. Pass auf deine Finger auf! |
 | `lasagne_karte_6` | Backt sie bei 200 Grad etwa 25 Minuten. Mahlzeit! |
+| `striezel_schritt_1` | Gieß die Milch dazu! |
+| `striezel_schritt_2` | Knet den Germteig! |
+| `striezel_schritt_3` | Roll drei Stränge! |
+| `striezel_schritt_4` | Flicht den Striezel! |
+| `striezel_schritt_5` | Streu Hagelzucker drüber! |
+| `striezel_schritt_6` | Schieb den Striezel ins Rohr! |
+| `striezel_fertig` | Mahlzeit! Poldi isst deinen Striezel. |
+| `striezel_karte_1` | Verrühr warme Milch, Germ, Mehl, Dotter und Zucker. |
+| `striezel_karte_2` | Knet Butter und Salz ein. Lass den Teig zugedeckt aufgehen. |
+| `striezel_karte_3` | Roll drei Stränge. Sie sollen gleich lang sein. |
+| `striezel_karte_4` | Leg den linken Strang über den mittleren, dann den rechten. |
+| `striezel_karte_5` | Bestreich ihn mit Ei. Streu Hagelzucker drüber. |
+| `striezel_karte_6` | Backt ihn bei 170 Grad etwa 30 Minuten. Mahlzeit! |
 
 Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recipes/`, die übrigen in `scripts/data/phrases.gd`.
 
@@ -434,6 +453,7 @@ Vorhandene Gesten:
 | `knead` | kneten: drücken und schieben |
 | `bend` | Kipferl biegen: die Enden hinunterziehen, die Anzahl steht in `amount` |
 | `stretch` | Teig ausziehen: nach außen ziehen, seitlich und nach oben oder unten |
+| `braid` | flechten: den äußeren Strang über den mittleren ziehen, einmal von oben, einmal von unten |
 | `bake` | backen: das Blech ins Rohr ziehen, der Rest geht von selbst |
 
 Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
