@@ -921,11 +921,11 @@ func _test_quitting(recipe: Recipe) -> void:
 		_game.propagate_notification(NOTIFICATION_APPLICATION_RESUMED)
 		await _play_step(recipe.steps[i], i)
 	await _wait_for_screen(&"finish")
-	# Leaves while Resi is still eating: the sticker is saved.
+	# Leaves while Poldi is still eating: the sticker is saved.
 	await _click_button(home.call() as Button)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
-	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Resi early" % recipe.id)
+	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Poldi early" % recipe.id)
 	await _start_dish(recipe)
 	_game.queue_free()
 	await get_tree().process_frame

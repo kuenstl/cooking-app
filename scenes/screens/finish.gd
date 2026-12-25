@@ -1,5 +1,5 @@
 extends Screen
-## Resi, a bear, eats the dish, then the sticker flies in.
+## Poldi the bear eats the dish, then the sticker flies in.
 
 const BITES: PackedVector3Array = [Vector3(0.3, 0.08, 0.34), Vector3(0.7, 0.06, 0.36), Vector3(0.5, 0.42, 0.36)]
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lets the Austrian computer voice Ingrid (Azure Speech) read every sentence of the voice table in README.md.
+"""Lets the computer voice Klaus (Azure Speech) read every sentence of the voice table in README.md.
 
 Usage:  az login
         AZURE_SPEECH_ID=<resource id> AZURE_SPEECH_REGION=swedencentral python3 tools/make_voices.py
@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-VOICE = "de-AT-Ingrid:DragonLatestNeural"
+VOICE = "de-DE-Klaus:MAI-Voice-2.1"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "audio" / "voice"
 LIST = ROOT / "tests" / "generated_voices.sha256"
