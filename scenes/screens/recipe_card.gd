@@ -45,7 +45,7 @@ func _make_region(region: RecipeRegion) -> Control:
 	var line := HBoxContainer.new()
 	line.add_theme_constant_override("separation", 14)
 	var flag := FoodStack.new()
-	flag.custom_minimum_size = Vector2(120, 100)
+	flag.custom_minimum_size = Vector2(150, 106)
 	line.add_child(flag)
 	flag.set_pictures([region.flag])
 	var words := VBoxContainer.new()
