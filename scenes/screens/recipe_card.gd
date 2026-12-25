@@ -5,7 +5,7 @@ const TALL_SIZE := Vector2(445, 770)
 const WIDE_SIZE := Vector2(605, 376)
 ## Up to four steps stand side by side, more steps go into two rows.
 const MAX_TALL := 4
-const INGREDIENT_SIZE := Vector2(200, 130)
+const INGREDIENT_SIZE := Vector2(200, 100)
 
 
 func _ready() -> void:
@@ -18,7 +18,12 @@ func _ready() -> void:
 	%Speaker.pressed.connect(Voice.say_phrase.bind("karte_einleitung"))
 	%Cookbook.pressed.connect(go.bind(&"cookbook", recipe))
 	%Again.pressed.connect(go.bind(&"cooking", recipe))
-	%Ingredients.add_child(_make_label(Phrases.text("du_brauchst"), 44))
+	var heading := VBoxContainer.new()
+	heading.alignment = BoxContainer.ALIGNMENT_CENTER
+	heading.add_theme_constant_override("separation", -8)
+	heading.add_child(_make_label(Phrases.text("du_brauchst"), 44))
+	heading.add_child(_make_label(recipe.makes, 38))
+	%Ingredients.add_child(heading)
 	# With many ingredients they move closer together, so that the panel does not grow under the buttons.
 	var needed := (%Ingredients as Control).get_combined_minimum_size().x
 	var gap := (%Ingredients as Control).get_theme_constant("separation")
@@ -64,9 +69,11 @@ func _make_ingredient(ingredient: RecipeIngredient, width: float) -> Control:
 	picture.custom_minimum_size = Vector2(width, INGREDIENT_SIZE.y)
 	box.add_child(picture)
 	picture.set_pictures([ingredient.image])
-	var label := _make_label(ingredient.text, 38)
-	box.add_child(label)
-	FitText.apply(label, 38, width)
+	box.add_theme_constant_override("separation", -10)
+	for words: String in [ingredient.amount, ingredient.text]:
+		var label := _make_label(words, 38)
+		box.add_child(label)
+		FitText.apply(label, 38, width)
 	return box
 
 

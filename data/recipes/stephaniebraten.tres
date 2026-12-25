@@ -7,31 +7,37 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Faschiertes"
+amount = "500 g"
 image = "faschiertes_teller"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Eier"
+amount = "4"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Gurkerl"
+amount = "3"
 image = "gurkerl"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Brösel"
+amount = "50 g"
 image = "teller_broesel"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Zwiebel"
+amount = "1"
 image = "zwiebel"
 
 [sub_resource type="Resource" id="zutat_6"]
 script = ExtResource("3")
 text = "Suppe"
+amount = "⅛ l"
 image = "suppe"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -43,7 +49,7 @@ icon = "symbol_kneten"
 ingredient_image = "faschiertes_broeselig"
 result_image = "faschiertes"
 card_images = PackedStringArray("faschiertes")
-card_text = "Knet Fleisch, Ei, Brösel und Zwiebel. Danach Hände waschen!"
+card_text = "Knet Fleisch, ein Ei, Brösel und Zwiebel. Danach Hände waschen!"
 card_voice = "stephaniebraten_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -58,7 +64,7 @@ base_images = PackedStringArray("faschiertes_fladen", "gurkerl_auf_fladen")
 ingredient_image = "ei_geschaelt"
 result_image = "eier_auf_fladen"
 card_images = PackedStringArray("faschiertes_fladen", "eier_auf_fladen")
-card_text = "Drück das Fleisch flach. Leg Gurkerl und harte Eier drauf."
+card_text = "Drück das Fleisch flach. Leg Gurkerl und drei harte Eier drauf."
 card_voice = "stephaniebraten_karte_2"
 
 [sub_resource type="Resource" id="schritt_3"]
@@ -126,5 +132,6 @@ in_bowl = true
 sticker_image = "pickerl_stephaniebraten"
 finish_text = "Mahlzeit! Poldi isst deinen Stephaniebraten."
 finish_voice = "stephaniebraten_fertig"
+makes = "für 4"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

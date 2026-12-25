@@ -7,26 +7,31 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "140 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Milch"
+amount = "¼ l"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Eier"
+amount = "3"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Butter"
+amount = "40 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Marmelade"
+amount = "8 Löffel"
 image = "marmelade"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -122,5 +127,6 @@ in_bowl = true
 sticker_image = "pickerl_palatschinken"
 finish_text = "Mahlzeit! Poldi isst deine Palatschinken."
 finish_voice = "palatschinken_fertig"
+makes = "für 8 Stück"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

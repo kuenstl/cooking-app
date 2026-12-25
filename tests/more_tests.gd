@@ -156,11 +156,13 @@ func _test_recipe_rules() -> void:
 		orders.append(recipe.order)
 		_check(not recipe.title.is_empty() and not recipe.finish_text.is_empty(), "%s: title and closing words" % name_of)
 		_check(not recipe.dish_images.is_empty() and not recipe.ingredients.is_empty(), "%s: dish and ingredients" % name_of)
+		_check(not recipe.makes.is_empty(), "%s: what the amounts are for" % name_of)
 		_check(_has_picture(recipe.sticker_image), "%s: sticker picture" % name_of)
 		for picture in recipe.dish_images:
 			_check(_has_picture(picture), "%s: dish picture %s" % [name_of, picture])
 		for ingredient in recipe.ingredients:
 			_check(not ingredient.text.is_empty() and _has_picture(ingredient.image), "%s: ingredient %s" % [name_of, ingredient.text])
+			_check(not ingredient.amount.is_empty(), "%s: amount of %s" % [name_of, ingredient.text])
 		for region in recipe.regions:
 			_check(not region.dish_name.is_empty() and not region.region.is_empty() and _has_picture(region.flag),
 					"%s: name in %s" % [name_of, region.region])

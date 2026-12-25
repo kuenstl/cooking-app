@@ -7,31 +7,37 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "300 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Germ"
+amount = "20 g"
 image = "germ"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Öl"
+amount = "3 Löffel"
 image = "oel"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Paradeiser"
+amount = "1 Dose"
 image = "paradeiser"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Käse"
+amount = "200 g"
 image = "kaese"
 
 [sub_resource type="Resource" id="zutat_6"]
 script = ExtResource("3")
 text = "Salami"
+amount = "10 Blatt"
 image = "salami"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -43,7 +49,7 @@ icon = "symbol_kneten"
 ingredient_image = "germteig_broeselig"
 result_image = "germteig"
 card_images = PackedStringArray("germteig")
-card_text = "Knet Mehl, Germ, Wasser, Öl und Salz. Lass den Teig warm rasten."
+card_text = "Knet Mehl, Germ, Öl, Salz und 150 ml Wasser. Lass alles rasten."
 card_voice = "blechpizza_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -126,5 +132,6 @@ in_bowl = true
 sticker_image = "pickerl_blechpizza"
 finish_text = "Mahlzeit! Poldi isst deine Blechpizza."
 finish_voice = "blechpizza_fertig"
+makes = "für 1 Blech"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

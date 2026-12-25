@@ -7,31 +7,37 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Erdäpfel"
+amount = "500 g"
 image = "erdapfel"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "200 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Eier"
+amount = "3"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Butter"
+amount = "50 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Mohn"
+amount = "100 g"
 image = "mohn"
 
 [sub_resource type="Resource" id="zutat_6"]
 script = ExtResource("3")
 text = "Zucker"
+amount = "50 g"
 image = "schuessel_zucker"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -43,7 +49,7 @@ icon = "symbol_kneten"
 ingredient_image = "erdaepfelteig_broeselig"
 result_image = "erdaepfelteig"
 card_images = PackedStringArray("erdaepfelteig")
-card_text = "Zerdrück gekochte Erdäpfel. Knet Mehl und Dotter ein."
+card_text = "Zerdrück gekochte Erdäpfel. Knet Mehl und drei Dotter ein."
 card_voice = "mohnnudeln_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -127,5 +133,6 @@ in_bowl = true
 sticker_image = "pickerl_mohnnudeln"
 finish_text = "Mahlzeit! Poldi isst deine Mohnnudeln."
 finish_voice = "mohnnudeln_fertig"
+makes = "für 4"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

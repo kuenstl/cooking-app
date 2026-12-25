@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -8,27 +8,38 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "500 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Eier"
+amount = "6"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Milch"
+amount = "¼ l"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Käse"
+amount = "200 g"
 image = "kaese"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Zwiebel"
+amount = "150 g"
 image = "zwiebel"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Butter"
+amount = "60 g"
+image = "butterstueck"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
@@ -40,7 +51,7 @@ base_images = PackedStringArray("schuessel", "mehl_milch_in_schuessel", "eier_in
 tool_image = "kochloeffel"
 result_image = "nockenteig_in_schuessel"
 card_images = PackedStringArray("schuessel", "nockenteig_in_schuessel")
-card_text = "Rühr Mehl, Eier, Milch und Salz zum Teig. Lass ihn rasten."
+card_text = "Rühr Mehl, Milch, Salz, drei Eier und drei Dotter. Lass es rasten."
 card_voice = "kasnocken_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -147,5 +158,6 @@ in_bowl = true
 sticker_image = "pickerl_kasnocken"
 finish_text = "Mahlzeit! Poldi isst deine Kasnocken."
 finish_voice = "kasnocken_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+makes = "für 4"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

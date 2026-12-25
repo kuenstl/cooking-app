@@ -7,21 +7,25 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Butter"
+amount = "55 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Ei"
+amount = "1"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Grieß"
+amount = "110 g"
 image = "griess"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Suppe"
+amount = "1 l"
 image = "suppe"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -104,5 +108,6 @@ in_bowl = true
 sticker_image = "pickerl_griessnockerlsuppe"
 finish_text = "Mahlzeit! Poldi isst deine Grießnockerlsuppe."
 finish_voice = "griessnockerlsuppe_fertig"
+makes = "für 4"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])

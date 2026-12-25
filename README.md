@@ -261,7 +261,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `kasnocken_schritt_5` | Reib den Käse drüber! |
 | `kasnocken_schritt_6` | Streu die Zwiebel drüber! |
 | `kasnocken_fertig` | Mahlzeit! Poldi isst deine Kasnocken. |
-| `kasnocken_karte_1` | Rühr Mehl, Eier, Milch und Salz zum Teig. Lass ihn rasten. |
+| `kasnocken_karte_1` | Rühr Mehl, Milch, Salz, drei Eier und drei Dotter. Lass es rasten. |
 | `kasnocken_karte_2` | Hobelt den Teig in kochendes Salzwasser. |
 | `kasnocken_karte_3` | Röstet die Zwiebel in Butter goldbraun. |
 | `kasnocken_karte_4` | Gebt die Nocken mit Butter in die Pfanne. |
@@ -309,7 +309,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `apfelstrudel_schritt_5` | Schieb den Strudel ins Rohr! |
 | `apfelstrudel_schritt_6` | Streu Staubzucker drüber! |
 | `apfelstrudel_fertig` | Mahlzeit! Poldi isst deinen Apfelstrudel. |
-| `apfelstrudel_karte_1` | Zieh den Strudelteig auf einem Tuch ganz dünn. |
+| `apfelstrudel_karte_1` | Knet Mehl, Öl und 125 ml Wasser. Zieh den Teig ganz dünn. |
 | `apfelstrudel_karte_2` | Schält die Äpfel und schneidet sie dünn. |
 | `apfelstrudel_karte_3` | Misch Äpfel, Zimt, Zucker, Rosinen und Brösel. Streu sie drauf. |
 | `apfelstrudel_karte_4` | Heb das Tuch und roll den Strudel ein. |
@@ -348,7 +348,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `mohnnudeln_schritt_5` | Schwenk die Nudeln im Mohn! |
 | `mohnnudeln_schritt_6` | Streu Staubzucker drüber! |
 | `mohnnudeln_fertig` | Mahlzeit! Poldi isst deine Mohnnudeln. |
-| `mohnnudeln_karte_1` | Zerdrück gekochte Erdäpfel. Knet Mehl und Dotter ein. |
+| `mohnnudeln_karte_1` | Zerdrück gekochte Erdäpfel. Knet Mehl und drei Dotter ein. |
 | `mohnnudeln_karte_2` | Roll den Teig zu einer Stange. Teil sie in kleine Stücke. |
 | `mohnnudeln_karte_3` | Roll sie mit den Händen zu Nudeln mit spitzen Enden. |
 | `mohnnudeln_karte_4` | Kocht sie in Salzwasser, bis sie oben schwimmen. |
@@ -361,8 +361,8 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `stephaniebraten_schritt_5` | Schneid den Braten auf! |
 | `stephaniebraten_schritt_6` | Gieß den Saft drüber! |
 | `stephaniebraten_fertig` | Mahlzeit! Poldi isst deinen Stephaniebraten. |
-| `stephaniebraten_karte_1` | Knet Fleisch, Ei, Brösel und Zwiebel. Danach Hände waschen! |
-| `stephaniebraten_karte_2` | Drück das Fleisch flach. Leg Gurkerl und harte Eier drauf. |
+| `stephaniebraten_karte_1` | Knet Fleisch, ein Ei, Brösel und Zwiebel. Danach Hände waschen! |
+| `stephaniebraten_karte_2` | Drück das Fleisch flach. Leg Gurkerl und drei harte Eier drauf. |
 | `stephaniebraten_karte_3` | Schlag das Fleisch drüber. Streich den Wecken glatt. |
 | `stephaniebraten_karte_4` | Bratet ihn bei 210 Grad etwa 45 Minuten. |
 | `stephaniebraten_karte_5` | Schneidet dicke Scheiben. In der Mitte ist das Ei! |
@@ -374,7 +374,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `blechpizza_schritt_5` | Leg die Salami drauf! |
 | `blechpizza_schritt_6` | Schieb die Pizza ins Rohr! |
 | `blechpizza_fertig` | Mahlzeit! Poldi isst deine Blechpizza. |
-| `blechpizza_karte_1` | Knet Mehl, Germ, Wasser, Öl und Salz. Lass den Teig warm rasten. |
+| `blechpizza_karte_1` | Knet Mehl, Germ, Öl, Salz und 150 ml Wasser. Lass alles rasten. |
 | `blechpizza_karte_2` | Zieh oder roll den Teig so groß wie das Blech. |
 | `blechpizza_karte_3` | Streich Paradeissauce dünn drauf. Der Rand bleibt frei. |
 | `blechpizza_karte_4` | Reib viel Käse drüber. Pass auf deine Finger auf! |
@@ -413,7 +413,7 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `striezel_schritt_5` | Streu Hagelzucker drüber! |
 | `striezel_schritt_6` | Schieb den Striezel ins Rohr! |
 | `striezel_fertig` | Mahlzeit! Poldi isst deinen Striezel. |
-| `striezel_karte_1` | Verrühr warme Milch, Germ, Mehl, Dotter und Zucker. |
+| `striezel_karte_1` | Verrühr warme Milch, Germ, Mehl, zwei Dotter und 30 Gramm Zucker. |
 | `striezel_karte_2` | Knet Butter und Salz ein. Lass den Teig zugedeckt aufgehen. |
 | `striezel_karte_3` | Roll drei Stränge. Sie sollen gleich lang sein. |
 | `striezel_karte_4` | Leg den linken Strang über den mittleren, dann den rechten. |

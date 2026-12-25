@@ -49,6 +49,7 @@ The developer works on Ubuntu.
   page does the same upwards with more than eight.
 - A dish with other names in other states has `regions` (`RecipeRegion`): the recipe card shows them with flags.
   Kasnocken is the only one: Kasnocken (Salzburg), Kasspatzln (Tirol), Käsknöpfle or Kässpätzle (Vorarlberg).
+- Amounts (`amount`, `makes`) stand only on the recipe card. Count things or spoons where possible, otherwise g, l or ml, no cups.
 - `FoodStack` draws layers on top of a base picture and clips them to its shape.
 
 ## Adding a dish

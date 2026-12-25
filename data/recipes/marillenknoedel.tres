@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="Recipe" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
@@ -7,27 +7,38 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Topfen"
+amount = "250 g"
 image = "topfen"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "150 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Ei"
+amount = "1"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Marillen"
+amount = "8"
 image = "marille"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Brösel"
+amount = "100 g"
 image = "teller_broesel"
+
+[sub_resource type="Resource" id="zutat_6"]
+script = ExtResource("3")
+text = "Butter"
+amount = "80 g"
+image = "butterstueck"
 
 [sub_resource type="Resource" id="schritt_1"]
 script = ExtResource("2")
@@ -121,5 +132,6 @@ in_bowl = true
 sticker_image = "pickerl_marillenknoedel"
 finish_text = "Mahlzeit! Poldi isst deine Marillenknödel."
 finish_voice = "marillenknoedel_fertig"
-ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+makes = "für 8 Knödel"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

@@ -7,31 +7,37 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Nudelblätter"
+amount = "12"
 image = "lasagneblatt"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Sugo"
+amount = "1 Topf"
 image = "sugo_schuessel"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Butter"
+amount = "40 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "40 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Milch"
+amount = "½ l"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_6"]
 script = ExtResource("3")
 text = "Parmesan"
+amount = "6 Löffel"
 image = "parmesan"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -130,5 +136,6 @@ in_bowl = true
 sticker_image = "pickerl_lasagne"
 finish_text = "Mahlzeit! Poldi isst deine Lasagne."
 finish_voice = "lasagne_fertig"
+makes = "für 1 Form"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

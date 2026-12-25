@@ -16,5 +16,7 @@ extends Resource
 @export var sticker_image := ""
 @export_multiline var finish_text := ""
 @export var finish_voice := ""
+## What the amounts are for, for example "für 4" or "für 8 Knödel".
+@export var makes := ""
 @export var ingredients: Array[RecipeIngredient] = []
 @export var steps: Array[RecipeStep] = []

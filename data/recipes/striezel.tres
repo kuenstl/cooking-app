@@ -7,31 +7,37 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Mehl"
+amount = "350 g"
 image = "mehl"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Milch"
+amount = "190 ml"
 image = "milch"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Germ"
+amount = "30 g"
 image = "germ"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Eier"
+amount = "3"
 image = "ei"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Butter"
+amount = "30 g"
 image = "butterstueck"
 
 [sub_resource type="Resource" id="zutat_6"]
 script = ExtResource("3")
 text = "Hagelzucker"
+amount = "2 Löffel"
 image = "schuessel_hagelzucker"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -45,7 +51,7 @@ ingredient_image = "krug_teig"
 piece_image = "teigtropfen"
 result_image = "striezelmilch_in_schuessel"
 card_images = PackedStringArray("schuessel", "striezelmilch_in_schuessel")
-card_text = "Verrühr warme Milch, Germ, Mehl, Dotter und Zucker."
+card_text = "Verrühr warme Milch, Germ, Mehl, zwei Dotter und 30 Gramm Zucker."
 card_voice = "striezel_karte_1"
 
 [sub_resource type="Resource" id="schritt_2"]
@@ -125,5 +131,6 @@ in_bowl = true
 sticker_image = "pickerl_striezel"
 finish_text = "Mahlzeit! Poldi isst deinen Striezel."
 finish_voice = "striezel_fertig"
+makes = "für 1 Striezel"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])

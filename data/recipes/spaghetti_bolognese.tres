@@ -7,31 +7,37 @@
 [sub_resource type="Resource" id="zutat_1"]
 script = ExtResource("3")
 text = "Spaghetti"
+amount = "500 g"
 image = "spaghetti_roh"
 
 [sub_resource type="Resource" id="zutat_2"]
 script = ExtResource("3")
 text = "Faschiertes"
+amount = "500 g"
 image = "faschiertes_teller"
 
 [sub_resource type="Resource" id="zutat_3"]
 script = ExtResource("3")
 text = "Karotten"
+amount = "150 g"
 image = "karotte"
 
 [sub_resource type="Resource" id="zutat_4"]
 script = ExtResource("3")
 text = "Zwiebel"
+amount = "½"
 image = "zwiebel"
 
 [sub_resource type="Resource" id="zutat_5"]
 script = ExtResource("3")
 text = "Paradeiser"
+amount = "1 Dose"
 image = "paradeiser"
 
 [sub_resource type="Resource" id="zutat_6"]
 script = ExtResource("3")
 text = "Parmesan"
+amount = "50 g"
 image = "parmesan"
 
 [sub_resource type="Resource" id="schritt_1"]
@@ -130,5 +136,6 @@ in_bowl = true
 sticker_image = "pickerl_spaghetti_bolognese"
 finish_text = "Mahlzeit! Poldi isst deine Spaghetti."
 finish_voice = "spaghetti_bolognese_fertig"
+makes = "für 5"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])
 steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
