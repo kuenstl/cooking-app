@@ -1,0 +1,30 @@
+#!/bin/sh
+# Stops publishing when something personal may have come into the repository: the website and the downloads are public.
+# 1. Voice recordings   2. pictures and sounds that nobody has allowed yet, for example scanned drawings
+# 3. words from the GitHub secret PRIVATE_WORDS (one per line, for example a name). They are never printed.
+# After looking at new pictures or sounds yourself, allow them with: tests/check_private.sh --allow
+cd "$(dirname "$0")/.." || exit 1
+list=tests/public_files.sha256
+media() { git ls-files -co --exclude-standard | grep -iE '\.(png|jpe?g|webp|gif|bmp|svg|heic|pdf|ogg|mp3|wav|m4a|flac|opus|mp4|mov)$' | LC_ALL=C sort; }
+if [ "$1" = "--allow" ]; then
+	media | grep -v '^audio/voice/' | tr '\n' '\0' | xargs -0 sha256sum >"$list"
+	echo "$(wc -l <"$list") pictures and sounds are allowed."
+	exit 0
+fi
+found=0
+voices="$(media | grep '^audio/voice/')"
+if [ -n "$voices" ]; then echo "PRIVATE? Voice recordings:"; echo "$voices"; found=1; fi
+new="$(media | grep -v '^audio/voice/' | tr '\n' '\0' | xargs -0 sha256sum | LC_ALL=C sort | { LC_ALL=C sort "$list" >"${TMPDIR:-/tmp}/allowed.$$"; LC_ALL=C comm -23 - "${TMPDIR:-/tmp}/allowed.$$"; rm "${TMPDIR:-/tmp}/allowed.$$"; } | cut -c 67-)"
+if [ -n "$new" ]; then echo "PRIVATE? New or changed pictures and sounds:"; echo "$new"; found=1; fi
+if [ -n "$PRIVATE_WORDS" ]; then
+	words="$(mktemp)"
+	printf '%s\n' "$PRIVATE_WORDS" | tr -d '\r' | sed 's/^ *//; s/ *$//; /^$/d' >"$words"
+	if [ -s "$words" ]; then
+		files="$(git ls-files -co --exclude-standard | tr '\n' '\0' | xargs -0 grep -ilwF -f "$words" 2>/dev/null)"
+		names="$(git ls-files -co --exclude-standard | grep -iF -f "$words" | sed 's/.*/(a file name contains it)/')"
+		if [ -n "$files$names" ]; then echo "PRIVATE? A word from PRIVATE_WORDS is in:"; echo "$files$names"; found=1; fi
+	fi
+	rm "$words"
+fi
+[ "$found" = 0 ] && echo "Nothing private found: no recordings, no unknown pictures or sounds."
+exit "$found"
