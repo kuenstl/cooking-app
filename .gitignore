@@ -1,0 +1,11 @@
+# Godot
+.godot/
+# Android: generated build template, exported apps, signing keys
+/android/
+/build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+export_credentials.cfg

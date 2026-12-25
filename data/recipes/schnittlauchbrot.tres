@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Schwarzbrot"
+image = "brot"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Butter"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Schnittlauch"
+image = "schnittlauch"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Leg das Brot aufs Brett!"
+voice = "schnittlauchbrot_schritt_1"
+icon = "symbol_tippen"
+ingredient_image = "brot"
+card_images = PackedStringArray("brot")
+card_text = "Leg ein Stück Schwarzbrot aufs Brett."
+card_voice = "schnittlauchbrot_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "spread"
+text = "Streich die Butter aufs Brot!"
+voice = "schnittlauchbrot_schritt_2"
+icon = "symbol_streichen"
+base_images = PackedStringArray("brot")
+ingredient_image = "butter"
+tool_image = "buttermesser"
+card_images = PackedStringArray("brot", "butter")
+card_text = "Streich Butter aufs Brot."
+card_voice = "schnittlauchbrot_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid den Schnittlauch klein!"
+voice = "schnittlauchbrot_schritt_3"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "schnittlauch"
+tool_image = "messer"
+result_image = "schnittlauch_geschnitten"
+card_images = PackedStringArray("schnittlauch_geschnitten")
+card_text = "Schneidet den Schnittlauch zusammen klein."
+card_voice = "schnittlauchbrot_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu den Schnittlauch aufs Brot!"
+voice = "schnittlauchbrot_schritt_4"
+icon = "symbol_streuen"
+base_images = PackedStringArray("brot", "butter")
+ingredient_image = "schuessel_schnittlauch"
+tool_image = "schnittlauch_prise"
+piece_image = "schnittlauch_ringerl"
+result_image = "schnittlauch_gestreut"
+card_images = PackedStringArray("brot", "butter", "schnittlauch_gestreut")
+card_text = "Streu den Schnittlauch drauf. Mahlzeit!"
+card_voice = "schnittlauchbrot_karte_4"
+
+[resource]
+script = ExtResource("1")
+id = "schnittlauchbrot"
+title = "Schnittlauchbrot"
+order = 10
+dish_images = PackedStringArray("brot", "butter", "schnittlauch_gestreut")
+sticker_image = "pickerl_schnittlauchbrot"
+finish_text = "Mahlzeit! Murmel isst dein Schnittlauchbrot."
+finish_voice = "schnittlauchbrot_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4")])

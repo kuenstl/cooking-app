@@ -1,0 +1,112 @@
+[gd_resource type="Theme" load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://fonts/Andika-Bold.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(1, 0.85, 0.353, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.294, 0.165, 0.118, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(1, 0.945, 0.7, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.294, 0.165, 0.118, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 28.0
+content_margin_top = 16.0
+content_margin_right = 28.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.294, 0.165, 0.118, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+corner_detail = 12
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.294, 0.165, 0.118, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="sticker"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.737, 0.867, 0.894, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.294, 0.165, 0.118, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+corner_detail = 12
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 50
+Button/colors/font_color = Color(0.294, 0.165, 0.118, 1)
+Button/colors/font_hover_color = Color(0.294, 0.165, 0.118, 1)
+Button/colors/font_pressed_color = Color(0.294, 0.165, 0.118, 1)
+Button/styles/focus = SubResource("empty")
+Button/styles/hover = SubResource("normal")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+CardButton/base_type = &"Button"
+CardButton/styles/hover = SubResource("card")
+CardButton/styles/normal = SubResource("card")
+CardButton/styles/pressed = SubResource("pressed")
+Label/colors/font_color = Color(0.294, 0.165, 0.118, 1)
+PanelContainer/styles/panel = SubResource("panel")
+Panel/styles/panel = SubResource("panel")
+StickerButton/base_type = &"Button"
+StickerButton/styles/hover = SubResource("sticker")
+StickerButton/styles/normal = SubResource("sticker")
+StickerButton/styles/pressed = SubResource("pressed")

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs all checks, partly at the same time. Usage: tests/run_all.sh [path to godot]
+# The export check needs the Android export templates and is skipped without them.
+godot="$(command -v "${1:-godot}")" || { echo "Godot not found"; exit 1; }
+cd "$(dirname "$0")/.." || exit 1
+tests="$PWD/tests"
+"$godot" --headless --import >/dev/null 2>&1
+"$godot" --headless res://tests/run_tests.tscn -- --part=units & units=$!
+"$godot" --headless res://tests/run_tests.tscn -- --part=game & game=$!
+folder="$(mktemp -d)"
+"$godot" --headless --export-pack Android "$folder/game.pck" >"$folder/log.txt" 2>&1
+if [ -f "$folder/game.pck" ]; then
+	(cd "$folder" && "$godot" --headless --main-pack game.pck --script "$tests/check_export.gd"); c=$?
+else
+	echo "Export check skipped: no pack could be exported"; c=0
+fi
+rm -r "$folder"
+wait $units; a=$?
+wait $game; b=$?
+exit $((a + b + c))
