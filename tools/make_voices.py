@@ -20,6 +20,10 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 VOICE = "de-DE-Klaus:MAI-Voice-2.1"
+STYLE = "joyful"
+# How words are written for the voice when it says them wrong. Klaus shouts every sentence with an exclamation mark,
+# so he gets a full stop instead.
+SAY = {"Palatschinke": "Palačinke", "!": "."}
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "audio" / "voice"
 LIST = ROOT / "tests" / "generated_voices.sha256"
@@ -31,9 +35,12 @@ def sentences():
 
 
 def speak(words, token):
-    # Klaus shouts every sentence with an exclamation mark, so he gets a full stop instead.
-    ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-AT">'
-            f'<voice name="{VOICE}">{escape(words.replace("!", "."))}</voice></speak>')
+    for written, spoken in SAY.items():
+        words = words.replace(written, spoken)
+    ssml = (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
+            f'xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="de-AT">'
+            f'<voice name="{VOICE}"><mstts:express-as style="{STYLE}">'
+            f'{escape(words)}</mstts:express-as></voice></speak>')
     request = urllib.request.Request(
         f"https://{os.environ['AZURE_SPEECH_REGION']}.tts.speech.microsoft.com/cognitiveservices/v1", ssml.encode(),
         {"Authorization": f"Bearer aad#{os.environ['AZURE_SPEECH_ID']}#{token}", "Content-Type": "application/ssml+xml",
