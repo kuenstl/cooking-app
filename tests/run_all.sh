@@ -35,6 +35,8 @@ EOF
 jobs="$(($(nproc 2>/dev/null || echo 2) * 2))"
 xargs -P "$jobs" -L 1 sh "$logs/one.sh" "$godot" "$logs" <"$logs/parts.txt"
 
+sh tests/test_check_private.sh >"$logs/check_private.log" 2>&1 || touch "$logs/check_private.log.failed"
+
 "$godot" --headless --export-pack Android "$logs/game.pck" >"$logs/export.log" 2>&1
 if [ -f "$logs/game.pck" ]; then
 	(cd "$logs" && "$godot" --headless --main-pack game.pck --script "$tests/check_export.gd") >"$logs/export_check.log" 2>&1 \
