@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Fleisch"
+image = "schnitzel_dick"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Mehl"
+image = "mehl"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Ei"
+image = "ei"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Brösel"
+image = "teller_broesel"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Zitrone"
+image = "zitrone"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "pound"
+text = "Klopf das Fleisch flach!"
+voice = "wiener_schnitzel_schritt_1"
+icon = "symbol_klopfen"
+ingredient_image = "schnitzel_dick"
+tool_image = "fleischklopfer"
+result_image = "schnitzel_roh"
+card_images = PackedStringArray("schnitzel_roh")
+card_text = "Klopf das Kalbfleisch dünn. Salz es."
+card_voice = "wiener_schnitzel_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "coat"
+text = "Zieh es durch Mehl, Ei und Brösel!"
+voice = "wiener_schnitzel_schritt_2"
+icon = "symbol_panieren"
+base_images = PackedStringArray("teller_mehl", "teller_ei", "teller_broesel")
+ingredient_image = "schnitzel_roh"
+stage_images = PackedStringArray("schnitzel_mehl", "schnitzel_ei", "schnitzel_paniert")
+card_images = PackedStringArray("schnitzel_paniert")
+card_text = "Zieh es zuerst durch Mehl, dann durch Ei, dann durch Brösel."
+card_voice = "wiener_schnitzel_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "shake"
+text = "Schwenk die Pfanne!"
+voice = "wiener_schnitzel_schritt_3"
+icon = "symbol_ruetteln"
+needs_adult = true
+base_images = PackedStringArray("pfanne", "schmalz_in_pfanne")
+ingredient_image = "schnitzel_hell_in_pfanne"
+result_image = "schnitzel_in_pfanne"
+card_images = PackedStringArray("pfanne", "schmalz_in_pfanne", "schnitzel_in_pfanne")
+card_text = "Backt es in viel heißem Butterschmalz goldbraun."
+card_voice = "wiener_schnitzel_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Leg das Schnitzel auf den Teller!"
+voice = "wiener_schnitzel_schritt_4"
+icon = "symbol_tippen"
+base_images = PackedStringArray("teller")
+ingredient_image = "schnitzel_fertig"
+result_image = "schnitzel_am_teller"
+card_images = PackedStringArray("teller", "schnitzel_am_teller")
+card_text = "Lass es abtropfen. Dazu passen Erdäpfel."
+card_voice = "wiener_schnitzel_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "pour"
+text = "Tropf Zitrone drauf!"
+voice = "wiener_schnitzel_schritt_5"
+icon = "symbol_giessen"
+base_images = PackedStringArray("teller", "schnitzel_am_teller")
+ingredient_image = "zitrone"
+piece_image = "zitronentropfen"
+result_image = "zitronensaft_am_teller"
+card_images = PackedStringArray("teller", "schnitzel_am_teller", "zitronensaft_am_teller")
+card_text = "Tropf Zitrone drauf. Mahlzeit!"
+card_voice = "wiener_schnitzel_karte_5"
+
+[resource]
+script = ExtResource("1")
+id = "wiener_schnitzel"
+title = "Wiener Schnitzel"
+order = 100
+dish_images = PackedStringArray("teller", "schnitzel_am_teller", "zitronensaft_am_teller")
+in_bowl = true
+sticker_image = "pickerl_wiener_schnitzel"
+finish_text = "Mahlzeit! Poldi isst dein Wiener Schnitzel."
+finish_voice = "wiener_schnitzel_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5")])

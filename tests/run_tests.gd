@@ -122,6 +122,8 @@ func _test_recipes() -> void:
 			_check(not step.text.is_empty() and not step.icon.is_empty(), "step has text and icon")
 			pictures.append_array([step.icon, step.ingredient_image, step.tool_image, step.piece_image, step.result_image])
 			pictures.append_array(step.base_images)
+			pictures.append_array(step.stage_images)
+			_check(step.gesture != "coat" or step.stage_images.size() == step.base_images.size(), "every plate has its picture")
 			pictures.append_array(step.card_images)
 		for picture in pictures:
 			_check(picture.is_empty() or ResourceLoader.exists("res://art/%s.png" % picture), "picture exists: " + picture)
@@ -372,6 +374,70 @@ func _test_new_gestures() -> void:
 	_check(rubbed[0] >= 900.0 and rubbed[2] == 0.0 and shape.is_running, "one lump is ready, the others still wait")
 	shape.queue_free()
 
+	# Whisk: circles work as well as going back and forth.
+	var whisk := await _open_gesture("whisk", steps["whisk"])
+	var whisked := _count_completed(whisk)
+	_swipe([Vector2(1750, 900), Vector2(1850, 1000), Vector2(1750, 900)])
+	_check((whisk.get("_travelled") as float) == 0.0, "whisking beside the bowl does nothing")
+	for i in 60:
+		_swipe([food + Vector2.from_angle(i * 0.5) * 170.0, food + Vector2.from_angle(i * 0.5 + 0.5) * 170.0])
+	await _wait(1.0)
+	_check(whisked[0] == 1, "circles also make foam")
+	whisk.queue_free()
+
+	# Tear: tapping is not enough, one long scribble tears it all.
+	var tear := await _open_gesture("tear", steps["tear"])
+	var torn := _count_completed(tear)
+	for i in 10:
+		_swipe([food])
+	_check((tear.get("_is_loose") as PackedByteArray).count(1) == 0, "tapping does not tear")
+	for i in 10:
+		_swipe([food, food + Vector2(0, 130)])
+	await _wait(1.6)
+	_check(torn[0] == 1, "pulling at the same place again also tears the rest")
+	tear.queue_free()
+
+	# Shake: a second finger does not disturb, the pan goes back.
+	var shake := await _open_gesture("shake", steps["shake"])
+	_touch(0, food, true)
+	_drag(0, food + Vector2(400, 0))
+	_touch(1, food, true)
+	_drag(1, food + Vector2(-300, 0))
+	var pan := shake.get("_food") as Control
+	_check(pan.position.x - GestureBase.FOOD_RECT.position.x == 130.0, "the pan stays on the board")
+	_check((shake.get("_travelled") as float) == 400.0, "only one finger holds the pan")
+	_touch(1, food, false)
+	_touch(0, food, false)
+	await _wait(0.5)
+	_check(pan.position.is_equal_approx(GestureBase.FOOD_RECT.position), "the pan goes back")
+	shake.queue_free()
+
+	# Pound: fast tapping is fine, beside the meat nothing happens.
+	var pound := await _open_gesture("pound", steps["pound"])
+	var pounded := _count_completed(pound)
+	_swipe([Vector2(100, 1000)])
+	_check((pound.get("_taps") as int) == 0, "pounding the table does nothing")
+	for i in 12:
+		_swipe([food])
+	await _wait(0.9)
+	_check(pounded[0] == 1, "fast tapping makes it flat, once")
+	pound.queue_free()
+
+	# Coat: the order counts, and she can let go in between.
+	var coat := await _open_gesture("coat", steps["coat"])
+	var coated := _count_completed(coat)
+	var plate := func(index: int) -> Vector2: return coat.call("_plate_centre", index) as Vector2
+	# Below the first two plates, straight to the crumbs.
+	_swipe([source, Vector2(source.x, 1120), Vector2(1450, 1120), plate.call(2) as Vector2, plate.call(2) as Vector2 + Vector2(100, 0)])
+	_check((coat.get("_stage") as int) == 0, "crumbs do not stick before flour and egg")
+	for i in 3:
+		var at := plate.call(i) as Vector2
+		_swipe([coat.call("_food_centre") as Vector2, at - Vector2(100, 0), at + Vector2(100, 0), at - Vector2(100, 0), at])
+		_check((coat.get("_stage") as int) == i + 1, "covered on plate %d" % i)
+	await _wait(1.2)
+	_check(coated[0] == 1, "covered with everything")
+	coat.queue_free()
+
 	# Put in: two at once, one falls beside and comes back.
 	var drag := await _open_gesture("drag_into", steps["drag_into"])
 	var homes := drag.get("_homes") as PackedVector2Array
@@ -438,6 +504,8 @@ func _test_play_through(recipe: Recipe) -> void:
 	await _wait_for_screen(&"cookbook")
 	await _shot("9_kochbuch")
 	_check_screen("cookbook")
+	var page := _game.get("current").get_node("%PageScroll") as ScrollContainer
+	_check(page.get_global_rect().grow(1.0).encloses(_find_button(recipe.title).get_global_rect()), "the new sticker is in view")
 	_game.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
@@ -540,6 +608,42 @@ func _play_step(step: RecipeStep, index: int) -> void:
 				await _mouse_up()
 				if i == 1:
 					await _shot(middle)
+		"whisk":
+			await _mouse_down(food - Vector2(160, 0))
+			for i in 16:
+				await _path([food + Vector2(160, 10), food - Vector2(160, 10)])
+				if i == 4:
+					await _shot(middle)
+			await _mouse_up()
+		"tear":
+			await _mouse_down(food)
+			for i in 12:
+				await _path([food + Vector2.from_angle(TAU * i / 12.0) * 200.0])
+				if i == 4:
+					await _wait(0.3)
+					await _shot(middle)
+			await _mouse_up()
+		"shake":
+			await _mouse_down(food)
+			for i in 16:
+				await _path([food + Vector2(120, 0), food - Vector2(120, 0)])
+				if i == 4:
+					await _shot(middle)
+			await _mouse_up()
+		"pound":
+			for i in 8:
+				await _click(food + Vector2(40 * (i % 3) - 40, 0))
+				await _wait(0.1)
+				if i == 4:
+					await _shot(middle)
+		"coat":
+			await _mouse_down(source)
+			for i in 3:
+				var plate := _gesture().call("_plate_centre", i) as Vector2
+				await _path([plate - Vector2(150, 0), plate + Vector2(140, 0)])
+				if i == 1:
+					await _shot(middle)
+			await _mouse_up()
 		"sprinkle":
 			await _mouse_down(source)
 			await _path([Vector2(900, 600), Vector2(1200, 640)])
@@ -650,12 +754,15 @@ func _swipe_into_view(button: Button) -> void:
 		if view.grow(5.0).encloses(button.get_global_rect()):
 			return
 		var at := view.get_center() - _origin
-		await _mouse_down(at + Vector2(250, 0))
-		await _path_free([at - Vector2(250, 0)])
+		var name_before := _game.get("current_name") as StringName
+		# The kitchen shelf goes sideways, the cookbook page up and down.
+		var way := Vector2(0, 220) if scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED else Vector2(250, 0)
+		await _mouse_down(at + way)
+		await _path_free([at - way])
 		await _mouse_up()
 		await _wait(0.6)
-		_check(_game.get("current_name") as StringName == &"kitchen", "swiping the shelf does not start a dish")
-		await _shot("0_kueche_gewischt")
+		_check(_game.get("current_name") as StringName == name_before, "swiping does not open a dish")
+		await _shot("0_gewischt_" + name_before)
 
 
 func _path_free(points: PackedVector2Array) -> void:
@@ -685,15 +792,18 @@ func _check_screen(screen: String) -> void:
 		var label := node as Label
 		if not label.is_visible_in_tree() or label.get_parent_control().get_global_rect().size.x < 1.0:
 			continue
-		_check(label.get_minimum_size().y <= label.size.y + 1.0 and label.get_line_count() == label.get_visible_line_count(),
-				"%s: text fits: %s" % [screen, label.text])
+		# A label grows with its text, so it is compared with the box around it.
+		_check(label.get_parent_control().get_global_rect().grow(1.0).encloses(label.get_global_rect())
+				and label.get_line_count() == label.get_visible_line_count(), "%s: text fits: %s" % [screen, label.text])
+		_check(label.name != &"StepText" or label.get_line_count() == 1, "%s: one line: %s" % [screen, label.text])
 		_texts[label.text] = true
 	for button in _buttons():
 		var smallest := minf(button.size.x, button.size.y)
 		_check(smallest >= MIN_TOUCH, "%s: %s is large enough (%d px)" % [screen, button.name, smallest])
 		if button.get_parent() is GridContainer:
-			# Inside of a scroll area only the height has to fit.
-			_check(button.get_global_rect().end.y <= area.end.y, "%s: tile is on the screen" % screen)
+			# The rest can be reached by swiping.
+			var view := button.get_parent().get_parent() as ScrollContainer
+			_check(button.size.y <= view.size.y and button.size.x <= view.size.x, "%s: tile fits into the view" % screen)
 		else:
 			_check(area.encloses(button.get_global_rect()), "%s: %s is on the screen" % [screen, button.name])
 
