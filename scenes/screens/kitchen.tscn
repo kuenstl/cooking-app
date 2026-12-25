@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/screens/kitchen.gd" id="1"]
 [ext_resource type="Texture2D" path="res://art/hintergrund_kueche.png" id="2"]
 [ext_resource type="Script" path="res://scenes/ui/big_button.gd" id="3"]
-[ext_resource type="Texture2D" path="res://art/murmel_froh.png" id="6"]
+[ext_resource type="Texture2D" path="res://art/regal.png" id="6"]
 
 [node name="Kitchen" type="Control"]
 layout_mode = 3
@@ -37,42 +37,74 @@ offset_right = 960.0
 offset_bottom = 600.0
 mouse_filter = 2
 
-[node name="Murmel" type="TextureRect" parent="Stage"]
+[node name="Title" type="Label" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 30.0
-offset_top = 268.0
-offset_right = 550.0
-offset_bottom = 853.0
+offset_left = 220.0
+offset_top = 24.0
+offset_right = 1700.0
+offset_bottom = 174.0
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shelf" type="TextureRect" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 610.0
+offset_top = 460.0
+offset_right = 1910.0
+offset_bottom = 580.0
 mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
 texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Baer" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 520.0
+offset_right = 610.0
+offset_bottom = 1200.0
+theme_type_variation = &"PlainButton"
+script = ExtResource("3")
+picture = "baer_froh"
 
 [node name="DishScroll" type="ScrollContainer" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 560.0
-offset_top = 520.0
-offset_right = 1900.0
-offset_bottom = 1100.0
+offset_left = 610.0
+offset_top = 205.0
+offset_right = 1910.0
+offset_bottom = 950.0
+scroll_deadzone = 30
 vertical_scroll_mode = 0
 horizontal_scroll_mode = 3
 
-[node name="Dishes" type="HBoxContainer" parent="Stage/DishScroll"]
+[node name="Dishes" type="GridContainer" parent="Stage/DishScroll"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 50
-alignment = 1
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
 
 [node name="Cookbook" type="Button" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1620.0
-offset_top = 60.0
-offset_right = 1860.0
-offset_bottom = 300.0
+offset_left = 1576.0
+offset_top = 950.0
+offset_right = 1796.0
+offset_bottom = 1170.0
 script = ExtResource("3")
 picture = "symbol_kochbuch"
+
+[node name="Speaker" type="Button" parent="Stage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1726.0
+offset_top = 24.0
+offset_right = 1896.0
+offset_bottom = 194.0
+script = ExtResource("3")
+picture = "symbol_vorlesen"

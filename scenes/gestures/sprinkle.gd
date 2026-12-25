@@ -85,16 +85,8 @@ func _drop(at: Vector2) -> void:
 		if _food.is_on_food(candidate - _food.position):
 			target = candidate
 			break
-	var bit := TextureRect.new()
-	bit.texture = Art.texture(step.piece_image)
-	bit.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bit.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	bit.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bit.size = BIT_SIZE
-	bit.pivot_offset = BIT_SIZE / 2.0
-	bit.position = target - BIT_SIZE / 2.0 - Vector2(0, 60)
+	var bit := _add_picture(step.piece_image, BIT_SIZE, target - Vector2(0, 60))
 	bit.scale = Vector2(1.5, 1.5)
-	add_child(bit)
 	_bits.append(bit)
 	var tween := bit.create_tween().set_parallel()
 	tween.tween_property(bit, "position:y", target.y - BIT_SIZE.y / 2.0, 0.2).set_ease(Tween.EASE_IN)
@@ -114,12 +106,4 @@ func _play_finish() -> void:
 	_holding.clear()
 	if _tool != null:
 		_tool.visible = false
-	# Blend into the finished picture, so that the dish looks the same everywhere.
-	var finished := _food.add_picture(step.result_image)
-	finished.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_interval(0.25)
-	tween.tween_property(finished, "modulate:a", 1.0, 0.4)
-	for bit in _bits:
-		tween.parallel().tween_property(bit, "modulate:a", 0.0, 0.4)
-	await tween.finished
+	await _blend_into_result(_food, _bits)

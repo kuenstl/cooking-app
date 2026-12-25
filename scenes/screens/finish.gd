@@ -1,9 +1,9 @@
 extends Screen
-## Murmel eats the dish, then the sticker flies in.
+## Poldi the bear eats the dish, then the sticker flies in.
 
 const BITES: PackedVector3Array = [Vector3(0.3, 0.08, 0.34), Vector3(0.7, 0.06, 0.36), Vector3(0.5, 0.42, 0.36)]
 
-@onready var _murmel: TextureRect = %Murmel
+@onready var _bear: TextureRect = %Baer
 @onready var _dish: FoodStack = %Dish
 @onready var _sticker: TextureRect = %Sticker
 @onready var _next: BigButton = %Next
@@ -17,6 +17,7 @@ func _ready() -> void:
 	%Speaker.pressed.connect(func() -> void: Voice.say(recipe.finish_text, recipe.finish_voice))
 	_next.pressed.connect(go.bind(&"recipe_card", recipe))
 	_dish.set_pictures(recipe.dish_images)
+	_dish.first_bite_layer = 1 if recipe.in_bowl else 0
 	_sticker.texture = Art.texture(recipe.sticker_image)
 	_text.text = recipe.finish_text
 	Voice.say(recipe.finish_text, recipe.finish_voice)
@@ -30,7 +31,7 @@ func _play() -> void:
 	var tween := create_tween()
 	tween.tween_interval(1.0)
 	for bite in BITES:
-		tween.tween_callback(_show_murmel.bind("murmel_offen"))
+		tween.tween_callback(_show_bear.bind("baer_offen"))
 		tween.tween_property(_dish, "position", mouth, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.tween_callback(_take_bite.bind(bite))
 		tween.tween_interval(0.15)
@@ -38,34 +39,40 @@ func _play() -> void:
 		tween.tween_interval(0.55)
 	# The last piece disappears in one go.
 	_dish.pivot_offset = Vector2(_dish.size.x / 2.0, 0.0)
-	tween.tween_callback(_show_murmel.bind("murmel_offen"))
+	tween.tween_callback(_show_bear.bind("baer_offen"))
 	tween.tween_property(_dish, "position", mouth, 0.3)
-	tween.tween_property(_dish, "scale", Vector2.ZERO, 0.25)
-	tween.tween_callback(_show_murmel.bind("murmel_kaut"))
+	if recipe.in_bowl:
+		tween.tween_interval(0.25)
+		for layer in _dish.layers_from(1):
+			tween.parallel().tween_property(layer, "modulate:a", 0.0, 0.25)
+	else:
+		tween.tween_property(_dish, "scale", Vector2.ZERO, 0.25)
+	tween.tween_callback(_show_bear.bind("baer_kaut"))
 	tween.tween_callback(Sfx.play.bind("mampfen"))
-	tween.tween_interval(0.7)
-	tween.tween_callback(_show_murmel.bind("murmel_froh"))
+	tween.tween_property(_dish, "position", rest, 0.3)
+	tween.tween_interval(0.4)
+	tween.tween_callback(_show_bear.bind("baer_froh"))
 	tween.tween_callback(_hop)
 	tween.tween_interval(0.9)
 	tween.tween_callback(_show_sticker)
 
 
-func _show_murmel(picture: String) -> void:
-	_murmel.texture = Art.texture(picture)
+func _show_bear(picture: String) -> void:
+	_bear.texture = Art.texture(picture)
 
 
 func _take_bite(bite: Vector3) -> void:
-	_show_murmel("murmel_kaut")
+	_show_bear("baer_kaut")
 	_dish.bite(Vector2(bite.x, bite.y), bite.z)
 	Sfx.play("mampfen", 0.08)
 
 
 func _hop() -> void:
-	var ground := _murmel.position.y
+	var ground := _bear.position.y
 	var tween := create_tween()
 	for height: float in [50.0, 30.0]:
-		tween.tween_property(_murmel, "position:y", ground - height, 0.16).set_ease(Tween.EASE_OUT)
-		tween.tween_property(_murmel, "position:y", ground, 0.16).set_ease(Tween.EASE_IN)
+		tween.tween_property(_bear, "position:y", ground - height, 0.16).set_ease(Tween.EASE_OUT)
+		tween.tween_property(_bear, "position:y", ground, 0.16).set_ease(Tween.EASE_IN)
 
 
 func _show_sticker() -> void:

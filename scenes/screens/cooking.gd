@@ -11,12 +11,13 @@ var gesture: GestureBase
 @onready var _icon: TextureRect = %StepIcon
 @onready var _text: Label = %StepText
 @onready var _dots: StepDots = %Dots
-@onready var _badge: Control = %AdultBadge
+@onready var _badge: BigButton = %AdultBadge
 
 
 func _ready() -> void:
 	%Home.pressed.connect(go.bind(&"kitchen"))
 	%Speaker.pressed.connect(_read_step)
+	_badge.pressed.connect(Voice.say_phrase.bind("mit_erwachsenen"))
 	_next_step()
 
 

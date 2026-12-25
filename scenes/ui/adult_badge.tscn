@@ -1,31 +1,35 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Texture2D" path="res://art/symbol_erwachsene.png" id="1"]
+[ext_resource type="Script" path="res://scenes/ui/big_button.gd" id="2"]
 
-[node name="AdultBadge" type="PanelContainer"]
-custom_minimum_size = Vector2(250, 270)
+[node name="AdultBadge" type="Button"]
+custom_minimum_size = Vector2(250, 280)
 offset_right = 250.0
-offset_bottom = 270.0
-mouse_filter = 2
+offset_bottom = 280.0
+theme_type_variation = &"CardButton"
+script = ExtResource("2")
 
-[node name="Box" type="VBoxContainer" parent="."]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = -4
-alignment = 1
-
-[node name="Picture" type="TextureRect" parent="Box"]
-custom_minimum_size = Vector2(0, 140)
-layout_mode = 2
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 18.0
+offset_right = 205.0
+offset_bottom = 168.0
 mouse_filter = 2
 texture = ExtResource("1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Text" type="Label" parent="Box"]
-layout_mode = 2
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 160.0
+offset_right = 240.0
+offset_bottom = 262.0
 theme_override_constants/line_spacing = -22
 theme_override_font_sizes/font_size = 32
 text = "Mit
 Erwachsenen"
 horizontal_alignment = 1
+vertical_alignment = 1

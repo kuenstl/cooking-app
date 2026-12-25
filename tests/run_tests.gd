@@ -1,7 +1,7 @@
 extends Node
 ## Checks the building blocks and plays the whole dish with a simulated mouse.
 ## godot --headless res://tests/run_tests.tscn
-## Two independent parts can run at the same time: -- --part=units   and   -- --part=game
+## Parts can run at the same time: -- --part=units   or the id of one recipe: -- --part=schnittlauchbrot
 ## With pictures: godot res://tests/run_tests.tscn -- --shots=/some/folder
 
 const GAME := preload("res://scenes/main.tscn")
@@ -10,35 +10,43 @@ const MIN_TOUCH := 160.0
 var _failures := 0
 var _checks := 0
 var _shots := ""
+var _print_texts := false
 var _part := ""
 var _save_path := ""
 var _game: Control
 var _mouse := Vector2.ZERO
 ## Where the 1920x1200 stage begins. Not zero in headless mode, because that window is square.
 var _origin := Vector2.ZERO
+## All texts seen on the screen, printed with -- --texts
+var _texts: Dictionary[String, bool] = {}
 
 
 func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--shots="):
 			_shots = argument.trim_prefix("--shots=")
+		elif argument == "--texts":
+			_print_texts = true
 		elif argument.begins_with("--part="):
 			_part = argument.trim_prefix("--part=")
 	_save_path = "user://test_fortschritt_%d.json" % OS.get_process_id()
 	SaveGame.path = _save_path
 	_remove_save()
 	SaveGame.load_progress()
-	if _part != "game":
+	if _part in ["", "units"]:
 		_test_mask()
 		_test_voice_choice()
 		_test_save()
 		_test_recipes()
 		await _test_foreign_pictures()
 		await _test_gestures()
-	if _part != "units":
-		await _test_play_through()
+	for recipe in RecipeCatalog.load_all():
+		if _part in ["", recipe.id]:
+			await _test_play_through(recipe)
 	_remove_save()
-	print("%d checks, %d failed" % [_checks, _failures])
+	if _print_texts:
+		print("\n".join(_texts.keys()))
+	print("%s: %d checks, %d failed" % [_part if not _part.is_empty() else "all", _checks, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
@@ -237,6 +245,9 @@ func _test_gestures() -> void:
 	_touch(0, food, false)
 	sprinkle.queue_free()
 
+	await _test_new_gestures()
+	_test_long_names()
+
 	# Stuck: the hand appears by itself, a touch hides it, and it comes back even after wrong touches.
 	var stuck := await _open_gesture("cut_swipe", recipe.steps[2])
 	stuck.hint_delay = 0.3
@@ -252,6 +263,93 @@ func _test_gestures() -> void:
 	await get_tree().process_frame
 
 
+func _test_long_names() -> void:
+	var label := Label.new()
+	add_child(label)
+	for words: String in ["Liptauer", "Grießnockerlsuppe", "Marillenknödel"]:
+		label.text = words
+		FitText.apply(label, 46, 360.0)
+		_check(label.get_minimum_size().x <= 360.0, "long name fits: " + words)
+	label.text = "Liptauer"
+	FitText.apply(label, 46, 360.0)
+	_check(label.get_theme_font_size("font_size") == 46, "a short name keeps its size")
+	label.queue_free()
+
+
+func _test_new_gestures() -> void:
+	var steps: Dictionary[String, RecipeStep] = {}
+	for recipe in RecipeCatalog.load_all():
+		for step in recipe.steps:
+			if not steps.has(step.gesture):
+				steps[step.gesture] = step
+	var source := GestureBase.SOURCE_RECT.get_center()
+	var food := GestureBase.FOOD_RECT.get_center()
+
+	# Peel: only along the cucumber, both directions count.
+	var peel := await _open_gesture("peel", steps["peel"])
+	var peeled := func() -> int: return (peel.get("_is_cut") as PackedByteArray).count(1)
+	_swipe([Vector2(900, 540), Vector2(900, 900)])
+	_check(peeled.call() == 0, "swiping across does not peel")
+	_swipe([Vector2(700, 640), Vector2(1400, 660), Vector2(700, 680)])
+	_check(peeled.call() == 2, "back and forth peels two strips")
+	peel.queue_free()
+
+	# Slice: tiny movements add up, beside the slicer nothing happens.
+	var grate := await _open_gesture("grate", steps["grate"])
+	_swipe([Vector2(1300, 500), Vector2(1300, 1000)])
+	_check((grate.get("_slices") as Array).is_empty(), "rubbing the bowl does not slice")
+	for i in 10:
+		_swipe([Vector2(730, 700), Vector2(730, 760)])
+	_check((grate.get("_slices") as Array).size() == 2, "short strokes add up")
+	grate.queue_free()
+
+	# Stir: scribbling works as well as circles.
+	var stir := await _open_gesture("stir", steps["stir"])
+	var stirred := _count_completed(stir)
+	for i in 14:
+		_swipe([food + Vector2(-150, -40), food + Vector2(150, 40)])
+	await _wait(0.9)
+	_check(stirred[0] == 1, "scribbling in the bowl also stirs")
+	stir.queue_free()
+
+	# Pour: letting go keeps what is in the bowl, a second finger does not disturb.
+	var pour := await _open_gesture("pour", steps["pour"])
+	_touch(0, food, true)
+	await _wait(0.2)
+	_check(pour.get("_poured") as float == 0.0, "nothing pours without the jug")
+	_touch(0, food, false)
+	_touch(0, source, true)
+	_drag(0, food)
+	_touch(1, Vector2(1800, 1000), true)
+	await _wait(0.3)
+	_touch(1, Vector2(1800, 1000), false)
+	_touch(0, food, false)
+	var poured := pour.get("_poured") as float
+	_check(poured > 0.1, "the jug pours above the bowl")
+	await _wait(0.3)
+	_check(pour.get("_poured") as float == poured, "it stops after letting go and keeps the amount")
+	pour.queue_free()
+
+	# Put in: two at once, one falls beside and comes back.
+	var drag := await _open_gesture("drag_into", steps["drag_into"])
+	var homes := drag.get("_homes") as PackedVector2Array
+	var waiting := drag.get("_waiting") as Array
+	_touch(0, homes[0], true)
+	_touch(1, homes[1], true)
+	_drag(0, food)
+	_drag(1, food + Vector2(100, 0))
+	_touch(0, food, false)
+	_touch(1, food + Vector2(100, 0), false)
+	_check(waiting.size() == 2, "two fingers put in two things")
+	_swipe([homes[2], Vector2(300, 1150)])
+	await _wait(0.5)
+	_check(waiting.size() == 2, "dropping it beside the pot is no problem")
+	_swipe([homes[2], food])
+	_swipe([homes[3], food])
+	_check(not drag.is_running, "all in the pot")
+	drag.queue_free()
+
+
 func _swipe(points: PackedVector2Array) -> void:
 	_touch(0, points[0], true)
 	for i in range(1, points.size()):
@@ -262,75 +360,125 @@ func _swipe(points: PackedVector2Array) -> void:
 
 # --- The whole game with the mouse ---
 
-func _test_play_through() -> void:
+func _test_play_through(recipe: Recipe) -> void:
 	_game = GAME.instantiate() as Control
 	add_child(_game)
 	await _wait(0.6)
 	_origin = (_game.get("current").get_node("%Stage") as Control).global_position
-	_check_buttons("kitchen")
-	await _shot("1_kueche")
-	await _click_button(_find_button("Schnittlauchbrot"))
+	_check_screen("kitchen")
+	await _shot("0_kueche")
+	await _click_button(_find_button(recipe.title))
 	await _wait_for_screen(&"cooking")
-
-	await _shot("2_tippen")
-	await _wait(5.1)
-	_check(_gesture().is_hint_visible(), "the hint appears after about 5 seconds")
-	await _shot("2_tippen_hilfe")
-	_check_buttons("cooking")
-	await _click(GestureBase.SOURCE_RECT.get_center())
-	await _wait_for_step(1)
-
-	await _mouse_down(Vector2(740, 520))
-	for row in 5:
-		var y := 520.0 + row * 110.0
-		await _mouse_to(Vector2(740 if row % 2 == 1 else 1380, y))
-		if row == 2:
-			await _shot("3_streichen")
-		if row < 4 and _step() == 1 and _gesture().is_running:
-			await _mouse_to(Vector2(_mouse.x, y + 110.0))
-	await _mouse_up()
-	await _wait_for_step(2)
-
-	await _shot("4_schneiden")
-	for i in 6:
-		var x := 620.0 + i * 170.0
-		await _mouse_down(Vector2(x, 480))
-		await _mouse_to(Vector2(x + 40, 900))
-		await _mouse_up()
-		if i == 2:
-			await _wait(0.3)
-			await _shot("4_schneiden_halb")
-	await _wait_for_step(3)
-
-	await _mouse_down(GestureBase.SOURCE_RECT.get_center())
-	await _mouse_to(Vector2(800, 560))
-	await _mouse_to(Vector2(1300, 600))
-	await _shot("5_streuen")
-	for target: Vector2 in [Vector2(780, 700), Vector2(1330, 760), Vector2(800, 850), Vector2(1300, 880), Vector2(800, 600)]:
-		if _step() == 3 and _gesture().is_running:
-			await _mouse_to(target)
-	await _mouse_up()
+	for i in recipe.steps.size():
+		await _wait_for_step(i)
+		_check_screen("cooking")
+		await _shot("%d_%s" % [i + 1, recipe.steps[i].gesture])
+		await _play_step(recipe.steps[i], i)
 
 	await _wait_for_screen(&"finish")
-	_check(SaveGame.has_sticker("schnittlauchbrot"), "sticker is saved")
-	await _wait(2.4)
-	await _shot("6_essen")
-	await _wait(5.2)
-	await _shot("6_pickerl")
-	_check_buttons("finish")
-	await _click_button(_game.get("current").get_node("%Next") as Button)
+	_check(SaveGame.has_sticker(recipe.id), "sticker is saved")
+	_check_screen("finish")
+	await _wait(2.2)
+	await _shot("7_essen")
+	var next := _game.get("current").get_node("%Next") as Button
+	for i in 80:
+		if next.visible:
+			break
+		await _wait(0.1)
+	await _wait(0.2)
+	await _shot("7_pickerl")
+	_check_screen("finish")
+	await _click_button(next)
 	await _wait_for_screen(&"recipe_card")
-	await _shot("7_rezeptkarte")
-	_check_buttons("recipe_card")
+	await _shot("8_rezeptkarte")
+	_check_screen("recipe_card")
 	await _click_button(_game.get("current").get_node("%Cookbook") as Button)
 	await _wait_for_screen(&"cookbook")
-	await _shot("8_kochbuch")
-	_check_buttons("cookbook")
+	await _shot("9_kochbuch")
+	_check_screen("cookbook")
 	_game.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
-	_check(SaveGame.has_sticker("schnittlauchbrot"), "sticker survives a restart")
+	_check(SaveGame.has_sticker(recipe.id), "sticker survives a restart")
 	_game.queue_free()
+
+
+## Plays one step the way a child would. Takes a picture in the middle.
+func _play_step(step: RecipeStep, index: int) -> void:
+	var source := GestureBase.SOURCE_RECT.get_center()
+	var food := GestureBase.FOOD_RECT.get_center()
+	var middle := "%d_%s_mitte" % [index + 1, step.gesture]
+	match step.gesture:
+		"tap_place":
+			await _click(source)
+		"spread":
+			await _mouse_down(Vector2(740, 520))
+			await _path([Vector2(1380, 520), Vector2(1380, 630), Vector2(740, 630), Vector2(740, 740), Vector2(1380, 740)])
+			await _shot(middle)
+			await _path([Vector2(1380, 850), Vector2(740, 850), Vector2(740, 960), Vector2(1380, 960)])
+			await _mouse_up()
+		"cut_swipe":
+			for i in 6:
+				var x := 640.0 + i * 160.0
+				await _mouse_down(Vector2(x, 480))
+				await _path([Vector2(x + 30, 940)])
+				await _mouse_up()
+				if i == 2:
+					await _wait(0.3)
+					await _shot(middle)
+		"peel":
+			for i in 5:
+				var y := 580.0 + i * 65.0
+				await _mouse_down(Vector2(620, y))
+				await _path([Vector2(1500, y + 20)])
+				await _mouse_up()
+				if i == 2:
+					await _shot(middle)
+		"grate":
+			await _mouse_down(Vector2(730, 500))
+			for i in 4:
+				await _path([Vector2(730, 950), Vector2(730, 500)])
+				if i == 1:
+					await _shot(middle)
+			await _mouse_up()
+		"stir":
+			await _mouse_down(food + Vector2(0, -180))
+			for i in 60:
+				await _path([food + Vector2.from_angle(TAU * (i + 1) / 14.0 - PI / 2.0) * 180.0])
+				if i == 20:
+					await _shot(middle)
+			await _mouse_up()
+		"pour":
+			await _mouse_down(source)
+			await _path([food])
+			await _wait(1.2)
+			await _shot(middle)
+			await _wait(1.5)
+			await _mouse_up()
+		"drag_into":
+			for i in step.amount:
+				await _mouse_down((_gesture().get("_homes") as PackedVector2Array)[i])
+				await _path([food + Vector2(40 * i, 0)])
+				await _mouse_up()
+				if i == 1:
+					await _wait(0.3)
+					await _shot(middle)
+		"sprinkle":
+			await _mouse_down(source)
+			await _path([Vector2(900, 600), Vector2(1200, 640)])
+			await _shot(middle)
+			await _path([Vector2(900, 720), Vector2(1220, 780), Vector2(920, 840), Vector2(1200, 880), Vector2(900, 640), Vector2(1200, 700)])
+			await _mouse_up()
+		_:
+			_check(false, "the test does not know the gesture " + step.gesture)
+
+
+## Moves on through the points, but stops when the step is finished.
+func _path(points: PackedVector2Array) -> void:
+	for point in points:
+		if _gesture() == null or not _gesture().is_running:
+			return
+		await _mouse_to(point)
 
 
 func _gesture() -> GestureBase:
@@ -430,19 +578,30 @@ func _find_button(title: String) -> Button:
 	return null
 
 
-func _check_buttons(screen: String) -> void:
+func _check_screen(screen: String) -> void:
 	var area := get_viewport().get_visible_rect()
+	for node in _game.find_children("*", "Label", true, false):
+		var label := node as Label
+		if not label.is_visible_in_tree() or label.get_parent_control().get_global_rect().size.x < 1.0:
+			continue
+		_check(label.get_minimum_size().y <= label.size.y + 1.0 and label.get_line_count() == label.get_visible_line_count(),
+				"%s: text fits: %s" % [screen, label.text])
+		_texts[label.text] = true
 	for button in _buttons():
 		var smallest := minf(button.size.x, button.size.y)
 		_check(smallest >= MIN_TOUCH, "%s: %s is large enough (%d px)" % [screen, button.name, smallest])
-		_check(area.encloses(button.get_global_rect()), "%s: %s is on the screen" % [screen, button.name])
+		if button.get_parent() is GridContainer:
+			# Inside of a scroll area only the height has to fit.
+			_check(button.get_global_rect().end.y <= area.end.y, "%s: tile is on the screen" % screen)
+		else:
+			_check(area.encloses(button.get_global_rect()), "%s: %s is on the screen" % [screen, button.name])
 
 
 func _shot(shot_name: String) -> void:
 	if _shots.is_empty():
 		return
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(_shots.path_join(shot_name + ".png"))
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(_part + "_" + shot_name + ".png"))
 
 
 func _remove_save() -> void:

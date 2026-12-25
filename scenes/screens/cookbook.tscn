@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/screens/cookbook.gd" id="1"]
 [ext_resource type="Texture2D" path="res://art/hintergrund_tisch.png" id="2"]
 [ext_resource type="Script" path="res://scenes/ui/big_button.gd" id="3"]
+[ext_resource type="Texture2D" path="res://art/buch_offen.png" id="4"]
 
 [node name="Cookbook" type="Control"]
 layout_mode = 3
@@ -36,38 +37,55 @@ offset_right = 960.0
 offset_bottom = 600.0
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Stage"]
+[node name="Banner" type="Panel" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 220.0
+offset_left = 520.0
 offset_top = 24.0
-offset_right = 1700.0
+offset_right = 1400.0
 offset_bottom = 174.0
-theme_override_font_sizes/font_size = 84
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Stage/Banner"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 860.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 80
 text = "Mein Kochbuch"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Page" type="PanelContainer" parent="Stage"]
+[node name="Book" type="TextureRect" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 60.0
-offset_top = 220.0
+offset_top = 215.0
 offset_right = 1860.0
-offset_bottom = 1160.0
+offset_bottom = 1185.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
 
-[node name="PageScroll" type="ScrollContainer" parent="Stage/Page"]
+[node name="PageScroll" type="ScrollContainer" parent="Stage"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 130.0
+offset_top = 285.0
+offset_right = 1790.0
+offset_bottom = 1115.0
 horizontal_scroll_mode = 0
+scroll_deadzone = 30
 vertical_scroll_mode = 3
 
-[node name="Stickers" type="GridContainer" parent="Stage/Page/PageScroll"]
+[node name="Stickers" type="GridContainer" parent="Stage/PageScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 30
-theme_override_constants/v_separation = 30
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
 columns = 4
 
 [node name="Home" type="Button" parent="Stage"]

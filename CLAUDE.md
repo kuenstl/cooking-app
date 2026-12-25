@@ -12,7 +12,9 @@ The developer works on Ubuntu.
 
 ## Design for age 7
 - All player-facing text is simple **Austrian** German (Erdäpfel, Schlagobers, Topfen, Pickerl).
-- Every step has an icon and is read aloud.
+- The look is **Austrian, not Bavarian**: red-white-red, green and wood. No blue-and-white checks, cloths or dishes.
+- Everything she can tap has a thick lower edge or is yellow (`BigButton`, `SignLabel`). Plain boxes have a thin border.
+- Every step has an icon and is read aloud. Step icons show the movement and never one certain ingredient.
 - Voice: a file from `audio/voice/` if present, otherwise German text-to-speech, otherwise silence. Never crash.
 - Touch targets at least 160 px. Generous gesture tolerance. Instant picture and sound feedback.
 - If she makes no progress for a few seconds, an animated hand shows the gesture.
@@ -35,17 +37,26 @@ The developer works on Ubuntu.
   `completed`. Subclasses override only the `_build`, `_touch_*`, `_hint_points` and `_play_finish` hooks.
 - Pictures are named without folder or extension (`"brot"` is `res://art/brot.png`) and loaded through `Art`.
   Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
+- Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`. Cutting and
+  peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
+- The character is Poldi, a bear (`baer_*`).
+- The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
+  pictures share their heights. One-line names go through `FitText`, because names get long.
 - `FoodStack` draws layers on top of a base picture and clips them to its shape.
 
 ## Adding a dish
 1. Add the pictures to `art/`.
 2. Copy a file in `data/recipes/` and edit it. Give it a new `id`.
 3. Only if a gesture is missing: add `scenes/gestures/<name>.gd` and `.tscn` extending `GestureBase`.
-4. Run the tests.
+4. A new gesture also needs a case in `_play_step` in `tests/run_tests.gd`.
+5. Add the texts and pictures to the tables in `README.md`, then run the tests.
 
-Planned later, each with 1-2 new gestures. **Do not build one until asked:** Gurkensalat, Liptauer, Erdäpfelsalat,
-Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel,
+Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat.
+Planned later, each with 1-2 new gestures. **Do not build one until asked:** Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel,
 Vanillekipferl, Apfelstrudel.
+
+## Design review
+`.impeccable/critique/` holds the last design critique with open points.
 
 ## Commands
 ```bash
@@ -61,7 +72,8 @@ godot --headless --export-debug "Android" build/kueche.apk
   with the Gradle build, so keep `use_gradle_build` on.
 - **Never write `@export var x: PackedStringArray = []`** (or any other Packed*Array). Godot 4.8 then silently drops the
   values during export, while everything looks fine in the editor. Leave out the `= []`. `tests/check_export.gd` checks it.
-- Voices are looked up in a thread, because a speech service that does not answer would freeze the game.
+- Every text-to-speech call runs in the worker thread of `voice.gd`. A speech service that does not answer blocks its
+  caller, so one call on the main thread is enough to freeze the game.
 - Network voices are skipped in `voice.gd`, because the tablet may be offline.
 
 ## Working style

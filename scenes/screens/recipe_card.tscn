@@ -36,48 +36,48 @@ offset_right = 960.0
 offset_bottom = 600.0
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Stage"]
+[node name="IngredientPanel" type="PanelContainer" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 220.0
 offset_top = 24.0
 offset_right = 1700.0
-offset_bottom = 134.0
-theme_override_font_sizes/font_size = 80
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_bottom = 384.0
 
-[node name="IngredientPanel" type="PanelContainer" parent="Stage"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 220.0
-offset_top = 150.0
-offset_right = 1700.0
-offset_bottom = 370.0
+[node name="Header" type="VBoxContainer" parent="Stage/IngredientPanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="Ingredients" type="HBoxContainer" parent="Stage/IngredientPanel"]
+[node name="Title" type="Label" parent="Stage/IngredientPanel/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 36
+theme_override_font_sizes/font_size = 76
+horizontal_alignment = 1
+
+[node name="Ingredients" type="HBoxContainer" parent="Stage/IngredientPanel/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="StepScroll" type="ScrollContainer" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 30.0
-offset_top = 400.0
+offset_top = 404.0
 offset_right = 1890.0
-offset_bottom = 990.0
+offset_bottom = 1190.0
 vertical_scroll_mode = 0
 horizontal_scroll_mode = 3
+scroll_deadzone = 30
 
-[node name="Steps" type="HBoxContainer" parent="Stage/StepScroll"]
+[node name="Steps" type="VBoxContainer" parent="Stage/StepScroll"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 20
-alignment = 1
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_constants/separation = 18
 
 [node name="Home" type="Button" parent="Stage"]
 unique_name_in_owner = true
@@ -102,19 +102,19 @@ picture = "symbol_vorlesen"
 [node name="Cookbook" type="Button" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 765.0
-offset_top = 1010.0
-offset_right = 935.0
-offset_bottom = 1180.0
+offset_left = 24.0
+offset_top = 214.0
+offset_right = 194.0
+offset_bottom = 384.0
 script = ExtResource("3")
 picture = "symbol_kochbuch"
 
 [node name="Again" type="Button" parent="Stage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 985.0
-offset_top = 1010.0
-offset_right = 1155.0
-offset_bottom = 1180.0
+offset_left = 1726.0
+offset_top = 214.0
+offset_right = 1896.0
+offset_bottom = 384.0
 script = ExtResource("3")
 picture = "symbol_nochmal"

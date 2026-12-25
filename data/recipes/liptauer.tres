@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/recipe_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="3"]
+
+[sub_resource type="Resource" id="zutat_1"]
+script = ExtResource("3")
+text = "Topfen"
+image = "topfen"
+
+[sub_resource type="Resource" id="zutat_2"]
+script = ExtResource("3")
+text = "Butter"
+image = "butterstueck"
+
+[sub_resource type="Resource" id="zutat_3"]
+script = ExtResource("3")
+text = "Gurkerl"
+image = "gurkerl"
+
+[sub_resource type="Resource" id="zutat_4"]
+script = ExtResource("3")
+text = "Paprika"
+image = "paprikapulver"
+
+[sub_resource type="Resource" id="zutat_5"]
+script = ExtResource("3")
+text = "Brot"
+image = "brot"
+
+[sub_resource type="Resource" id="schritt_1"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib den Topfen in die Schüssel!"
+voice = "liptauer_schritt_1"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel")
+ingredient_image = "topfen"
+result_image = "topfen_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel")
+card_text = "Gib ein Packerl Topfen in eine Schüssel."
+card_voice = "liptauer_karte_1"
+
+[sub_resource type="Resource" id="schritt_2"]
+script = ExtResource("2")
+gesture = "tap_place"
+text = "Gib die Butter dazu!"
+voice = "liptauer_schritt_2"
+icon = "symbol_tippen"
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel")
+ingredient_image = "butterstueck"
+result_image = "butter_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel")
+card_text = "Gib weiche Butter dazu."
+card_voice = "liptauer_karte_2"
+
+[sub_resource type="Resource" id="schritt_3"]
+script = ExtResource("2")
+gesture = "cut_swipe"
+text = "Schneid das Gurkerl klein!"
+voice = "liptauer_schritt_3"
+icon = "symbol_schneiden"
+needs_adult = true
+ingredient_image = "gurkerl"
+tool_image = "messer"
+result_image = "gurkerl_geschnitten"
+card_images = PackedStringArray("gurkerl_geschnitten")
+card_text = "Schneidet ein Gurkerl zusammen klein."
+card_voice = "liptauer_karte_3"
+
+[sub_resource type="Resource" id="schritt_4"]
+script = ExtResource("2")
+gesture = "sprinkle"
+text = "Streu den Paprika drüber!"
+voice = "liptauer_schritt_4"
+icon = "symbol_streuen"
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "gurkerl_in_schuessel")
+ingredient_image = "paprikapulver"
+tool_image = "paprika_prise"
+piece_image = "paprika_stauberl"
+result_image = "paprika_in_schuessel"
+card_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "gurkerl_in_schuessel", "paprika_in_schuessel")
+card_text = "Streu milden Paprika und etwas Salz drüber."
+card_voice = "liptauer_karte_4"
+
+[sub_resource type="Resource" id="schritt_5"]
+script = ExtResource("2")
+gesture = "stir"
+text = "Rühr alles gut um!"
+voice = "liptauer_schritt_5"
+icon = "symbol_ruehren"
+base_images = PackedStringArray("schuessel", "topfen_in_schuessel", "butter_in_schuessel", "gurkerl_in_schuessel", "paprika_in_schuessel")
+tool_image = "kochloeffel"
+result_image = "liptauer_in_schuessel"
+card_images = PackedStringArray("schuessel", "liptauer_in_schuessel")
+card_text = "Rühr, bis alles orange ist."
+card_voice = "liptauer_karte_5"
+
+[sub_resource type="Resource" id="schritt_6"]
+script = ExtResource("2")
+gesture = "spread"
+text = "Streich den Liptauer aufs Brot!"
+voice = "liptauer_schritt_6"
+icon = "symbol_streichen"
+base_images = PackedStringArray("brot")
+ingredient_image = "liptauer"
+tool_image = "buttermesser"
+card_images = PackedStringArray("brot", "liptauer")
+card_text = "Streich den Liptauer aufs Brot. Mahlzeit!"
+card_voice = "liptauer_karte_6"
+
+[resource]
+script = ExtResource("1")
+id = "liptauer"
+title = "Liptauer"
+order = 30
+dish_images = PackedStringArray("brot", "liptauer")
+in_bowl = false
+sticker_image = "pickerl_liptauer"
+finish_text = "Mahlzeit! Poldi isst dein Liptauerbrot."
+finish_voice = "liptauer_fertig"
+ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5")])
+steps = Array[ExtResource("2")]([SubResource("schritt_1"), SubResource("schritt_2"), SubResource("schritt_3"), SubResource("schritt_4"), SubResource("schritt_5"), SubResource("schritt_6")])
