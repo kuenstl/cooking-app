@@ -40,10 +40,17 @@ func load_progress() -> void:
 func _save() -> void:
 	# Write to a second file first, so that a crash never damages the old progress.
 	var temporary := path + ".neu"
-	var file := FileAccess.open(temporary, FileAccess.WRITE)
-	if file == null:
+	var text := JSON.stringify({"version": VERSION, "stickers": _stickers}, "\t")
+	_write(temporary, text)
+	# On a full tablet the file stays empty or ends too early. Then the old progress has to stay.
+	if FileAccess.get_file_as_string(temporary) != text or DirAccess.rename_absolute(temporary, path) != OK:
 		push_warning("Spielstand konnte nicht gespeichert werden.")
-		return
-	file.store_string(JSON.stringify({"version": VERSION, "stickers": _stickers}, "\t"))
-	file.close()
-	DirAccess.rename_absolute(temporary, path)
+		DirAccess.remove_absolute(temporary)
+
+
+## The tests replace this to play a full tablet.
+func _write(file_path: String, text: String) -> void:
+	var file := FileAccess.open(file_path, FileAccess.WRITE)
+	if file != null:
+		file.store_string(text)
+		file.close()
