@@ -7,7 +7,7 @@ const SHADER := preload("res://scenes/ui/food.gdshader")
 const MAX_BITES := 4
 const PIXELS_HEIGHT := 128
 
-@export var pictures: PackedStringArray = []
+@export var pictures: PackedStringArray
 
 var _layers: Array[TextureRect] = []
 var _shape: Image

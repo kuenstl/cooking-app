@@ -76,7 +76,6 @@ card_voice = "schnittlauchbrot_karte_4"
 script = ExtResource("1")
 id = "schnittlauchbrot"
 title = "Schnittlauchbrot"
-title_voice = "schnittlauchbrot_titel"
 order = 10
 dish_images = PackedStringArray("brot", "butter", "schnittlauch_gestreut")
 sticker_image = "pickerl_schnittlauchbrot"

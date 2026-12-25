@@ -15,7 +15,7 @@ extends Resource
 
 @export_group("Pictures")
 ## What already lies on the board, from bottom to top. The first picture sets the shape.
-@export var base_images: PackedStringArray = []
+@export var base_images: PackedStringArray
 ## What this step works with (bread, butter layer, chives, bowl).
 @export var ingredient_image := ""
 ## What moves with the finger (knife, pinch of chives). Optional.
@@ -27,7 +27,7 @@ extends Resource
 
 @export_group("Recipe card")
 ## Picture on the recipe card, from bottom to top.
-@export var card_images: PackedStringArray = []
+@export var card_images: PackedStringArray
 ## Text for cooking in real life. Empty: same as text.
 @export_multiline var card_text := ""
 @export var card_voice := ""
