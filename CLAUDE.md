@@ -38,8 +38,8 @@ The developer works on Ubuntu.
 - Pictures are named without folder or extension (`"brot"` is `res://art/brot.png`) and loaded through `Art`.
   Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
 - Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`,
-  `crack`, `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`). Cutting and
-  peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
+  `crack`, `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
+  `wrap`, `knead`, `bend`, `stretch`, `bake`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
 - The character is Poldi, a bear (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
   pictures share their heights. One-line names go through `FitText`, because names get long. With more
@@ -55,8 +55,8 @@ The developer works on Ubuntu.
 5. Add the texts and pictures to the tables in `README.md`, then run the tests.
 
 Done: Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat, Palatschinken, Frittatensuppe, Grießnockerlsuppe,
-Kaiserschmarrn, Kasnocken, Wiener Schnitzel.
-Planned later, each with 1-2 new gestures. **Do not build one until asked:** Marillenknödel, Vanillekipferl, Apfelstrudel.
+Kaiserschmarrn, Kasnocken, Wiener Schnitzel, Marillenknödel, Vanillekipferl, Apfelstrudel.
+This was the whole list. **Do not build another dish until asked.**
 
 ## Design review
 `.impeccable/critique/` holds the last design critique with open points.

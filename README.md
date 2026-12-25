@@ -4,7 +4,8 @@ Ein Kochspiel für ein Kind ab etwa 7 Jahren. Es lernt echte österreichische Ge
 Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 
 Diese Gerichte sind fertig: **Schnittlauchbrot, Gurkensalat, Liptauer, Erdäpfelsalat,
-Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken** und **Wiener Schnitzel**. Gegessen wird mit Bär Poldi.
+Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel,
+Marillenknödel, Vanillekipferl** und **Apfelstrudel**. Gegessen wird mit Bär Poldi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -103,13 +104,13 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `schuessel_schnittlauch`, `schnittlauch_prise`, `schnittlauch_ringerl` | Schüssel, Prise, ein Ringerl | |
 | `messer`, `buttermesser` | Messer | Spitze nach oben |
 | `brett` | Schneidbrett | Quer |
-| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone` | Zutaten | |
+| `butterstueck`, `topfen`, `rahm`, `essig`, `oel`, `suppe`, `mehl`, `milch`, `marmelade`, `griess`, `kaese`, `zwiebel`, `zitrone`, `marille`, `nuesse`, `vanille`, `apfel`, `zimt` | Zutaten | |
 | `schuessel`, `topf`, `suppentopf`, `teller` | Schüssel, Töpfe, Teller | Genau von oben gezeichnet |
 | `..._in_schuessel`, `..._im_topf`, `palatschinken_am_teller` | Inhalt | Liegt genau auf der Schüssel oder dem Topf. Gleiche Bildgröße, mit durchsichtigem Rand |
 | `gurke`, `erdapfel` | ganz, mit Schale | Quer liegend |
 | `gurke_geschaelt`, `erdapfel_geschaelt`, `erdapfel_scheiben` | geschält, geschnitten | Gleiche Bildgröße und Form wie das ganze Stück |
 | `gurkerl`, `gurkerl_geschnitten` | Essiggurkerl ganz und geschnitten | Beide in gleicher Bildgröße |
-| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl` | kleine Teile, die fallen | |
+| `gurkenschale`, `erdapfelschale`, `gurkenscheibe`, `tropfen`, `teigtropfen`, `suppentropfen`, `zitronentropfen`, `schaumblase`, `zuckerstaub`, `nocke`, `kaesefaden`, `zwiebelringerl`, `apfelstueck` | kleine Teile, die fallen | |
 | `gurke_stueck`, `hobel` | halbe Gurke, Gurkenhobel | Hochkant |
 | `liptauer` | Aufstrich auf dem Brot | Gleiche Bildgröße wie `brot` |
 | `paprikapulver`, `paprika_prise`, `paprika_stauberl` | Schüssel, Prise, ein Stauberl | |
@@ -127,8 +128,17 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `nocken_in_pfanne`, `zwiebel_hell_in_pfanne`, `zwiebel_in_pfanne`, `schmalz_in_pfanne`, `schnitzel_hell_in_pfanne`, `schnitzel_in_pfanne`, `kaese_auf_nocken`, `zwiebel_auf_nocken` | Was in der Pfanne liegt | Gleiche Bildgröße wie `pfanne` |
 | `schnitzel_dick`, `schnitzel_roh`, `schnitzel_mehl`, `schnitzel_ei`, `schnitzel_paniert`, `schnitzel_fertig` | Schnitzel vom Fleisch bis zum fertigen Schnitzel | Alle in gleicher Bildgröße |
 | `teller_mehl`, `teller_ei`, `teller_broesel` | drei Teller zum Panieren | Alle in gleicher Bildgröße |
-| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft | Gleiche Bildgröße wie `teller` |
+| `..._am_teller` | Schmarrn, Zucker, Schnitzel, Zitronensaft, Knödel, Kipferl, Strudel | Gleiche Bildgröße wie `teller` |
 | `nockenteig`, `nockenhobel`, `reibe` | Teigkugel, Hobel für Nocken, Käsereibe | Hobel und Reibe hochkant |
+| `teigfleck`, `marille_auf_teig`, `knoedel_roh` | runder Teig, Marille darauf, rohes Knödel | `teigfleck` und `marille_auf_teig` in gleicher Bildgröße, quadratisch |
+| `broesel_in_pfanne`, `knoedel_hell_in_pfanne`, `knoedel_in_pfanne` | Brösel und Knödel in der Pfanne | Gleiche Bildgröße wie `pfanne` |
+| `muerbteig_broeselig`, `muerbteig` | Teig vor und nach dem Kneten | Gleiche Bildgröße, gleicher Umriss |
+| `teigrolle`, `kipferl_teig` | gerade Teigrolle, rohes Kipferl | `teigrolle` quer und gerade, das Spiel biegt sie selbst |
+| `blech`, `kipferl_am_blech`, `kipferl_blech_roh`, `kipferl_blech_fertig`, `strudel_blech_roh`, `strudel_blech_fertig` | Backblech leer und voll | Alle in gleicher Bildgröße |
+| `rohr_offen`, `rohr_zu` | Backrohr offen, nur die geschlossene Tür | Gleiche Bildgröße, das Fenster der Tür durchsichtig |
+| `strudeltuch`, `strudelteig_dick`, `strudelteig_duenn`, `apfelfuelle` | Tuch, Teig dick und dünn, Fülle | Alle in gleicher Bildgröße, `strudelteig_duenn` halb durchsichtig |
+| `strudel_hoch`, `strudel_roh` | gerollter Strudel | `strudel_hoch` hochkant, `strudel_roh` quer |
+| `aepfel_geschaelt`, `aepfel_geschnitten` | Äpfel vor und nach dem Schneiden | Gleiche Bildgröße, quer |
 | `schneebesen`, `gabel`, `fleischklopfer` | Werkzeuge | Kopf nach oben |
 | `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
 | `loeffel` | Löffel | Löffel nach oben |
@@ -274,6 +284,43 @@ Man kann also Satz für Satz ersetzen. Handyaufnahmen (`.m4a`) vorher umwandeln:
 | `wiener_schnitzel_karte_3` | Backt es in viel heißem Butterschmalz goldbraun. |
 | `wiener_schnitzel_karte_4` | Lass es abtropfen. Dazu passen Erdäpfel. |
 | `wiener_schnitzel_karte_5` | Tropf Zitrone drauf. Mahlzeit! |
+| `marillenknoedel_schritt_1` | Rühr den Topfenteig! |
+| `marillenknoedel_schritt_2` | Leg die Marille auf den Teig! |
+| `marillenknoedel_schritt_3` | Wickel die Marille ein! |
+| `marillenknoedel_schritt_4` | Gib die Knödel ins Wasser! |
+| `marillenknoedel_schritt_5` | Rüttel die Knödel in den Bröseln! |
+| `marillenknoedel_schritt_6` | Streu Staubzucker drüber! |
+| `marillenknoedel_fertig` | Mahlzeit! Poldi isst deine Marillenknödel. |
+| `marillenknoedel_karte_1` | Misch Topfen, Butter, Ei, Mehl und Salz. Lass den Teig rasten. |
+| `marillenknoedel_karte_2` | Nimm den Kern heraus. Leg die Marille auf den Teig. |
+| `marillenknoedel_karte_3` | Drück den Teig rundherum gut zu. |
+| `marillenknoedel_karte_4` | Lasst sie zwölf Minuten in heißem Wasser ziehen. |
+| `marillenknoedel_karte_5` | Röstet Brösel in Butter. Rollt die Knödel darin. |
+| `marillenknoedel_karte_6` | Streu Staubzucker drüber. Vorsicht, innen heiß! |
+| `vanillekipferl_schritt_1` | Knet den Teig! |
+| `vanillekipferl_schritt_2` | Bieg die Kipferl! |
+| `vanillekipferl_schritt_3` | Leg die Kipferl aufs Blech! |
+| `vanillekipferl_schritt_4` | Schieb das Blech ins Rohr! |
+| `vanillekipferl_schritt_5` | Streu Vanillezucker drüber! |
+| `vanillekipferl_fertig` | Mahlzeit! Poldi isst deine Vanillekipferl. |
+| `vanillekipferl_karte_1` | Knet Mehl, Butter, Nüsse und Zucker zu einem Teig. |
+| `vanillekipferl_karte_2` | Roll kleine Stücke und bieg sie zu Kipferln. |
+| `vanillekipferl_karte_3` | Leg sie auf ein Blech mit Backpapier. |
+| `vanillekipferl_karte_4` | Backt sie bei 175 Grad etwa zwölf Minuten. |
+| `vanillekipferl_karte_5` | Streu Vanillezucker drüber, solange sie warm sind. |
+| `apfelstrudel_schritt_1` | Zieh den Teig ganz dünn! |
+| `apfelstrudel_schritt_2` | Schneid die Äpfel! |
+| `apfelstrudel_schritt_3` | Streu die Äpfel auf den Teig! |
+| `apfelstrudel_schritt_4` | Roll den Strudel ein! |
+| `apfelstrudel_schritt_5` | Schieb den Strudel ins Rohr! |
+| `apfelstrudel_schritt_6` | Streu Staubzucker drüber! |
+| `apfelstrudel_fertig` | Mahlzeit! Poldi isst deinen Apfelstrudel. |
+| `apfelstrudel_karte_1` | Zieh den Strudelteig auf einem Tuch ganz dünn. |
+| `apfelstrudel_karte_2` | Schält die Äpfel und schneidet sie dünn. |
+| `apfelstrudel_karte_3` | Misch Äpfel, Zimt, Zucker, Rosinen und Brösel. Streu sie drauf. |
+| `apfelstrudel_karte_4` | Heb das Tuch und roll den Strudel ein. |
+| `apfelstrudel_karte_5` | Bestreicht ihn mit Butter und backt ihn goldbraun. |
+| `apfelstrudel_karte_6` | Streu Staubzucker drüber. Mahlzeit! |
 
 Texte ändern: Die Sätze zu einem Gericht stehen in seiner Datei in `data/recipes/`, die übrigen in `scripts/data/phrases.gd`.
 
@@ -304,6 +351,11 @@ Vorhandene Gesten:
 | `shake` | die Pfanne rütteln: festhalten und hin und her bewegen |
 | `pound` | Fleisch klopfen: oft antippen |
 | `coat` | panieren: der Reihe nach durch die Teller in `base_images` ziehen, `stage_images` zeigt das Schnitzel nach jedem Teller |
+| `wrap` | einwickeln: den Teigrand rundherum in die Mitte ziehen |
+| `knead` | kneten: drücken und schieben |
+| `bend` | Kipferl biegen: die Enden hinunterziehen, die Anzahl steht in `amount` |
+| `stretch` | Teig ausziehen: nach außen ziehen, seitlich und nach oben oder unten |
+| `bake` | backen: das Blech ins Rohr ziehen, der Rest geht von selbst |
 
 Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
 
