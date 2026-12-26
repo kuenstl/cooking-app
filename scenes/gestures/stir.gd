@@ -1,8 +1,10 @@
 extends GestureBase
 ## Stir: moving round in the bowl mixes the layers into the result. Any movement inside the bowl helps.
+## "ingredient_image" is optional: a second bowl that stands beside, so that nobody mixes up the two.
 
 const TOLERANCE := 60.0
 const SOUND_DISTANCE := 260.0
+const BESIDE_SIZE := Vector2(330, 330)
 
 ## About three rounds.
 @export var needed_distance := 3600.0
@@ -15,6 +17,8 @@ var _turned := 0.0
 
 
 func _build() -> void:
+	if not step.ingredient_image.is_empty():
+		_add_picture(step.ingredient_image, BESIDE_SIZE, SOURCE_RECT.get_center())
 	_food = _add_food(step.base_images, FOOD_RECT)
 	_result = _food.add_picture(step.result_image)
 	_result.modulate.a = 0.0

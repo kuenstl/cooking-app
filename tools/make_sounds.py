@@ -63,7 +63,7 @@ x = t(0.16)
 save("schnitt", noise(0.16, 2500, 9000) * np.exp(-34 * x) + 0.7 * np.sin(2 * np.pi * 240 * x) * np.exp(-40 * x), 0.5)
 x = t(0.07)
 save("streuen", noise(0.07, 3500, 10000) * np.exp(-60 * x), 0.25)
-# "mampfen" is not made here: it is cut from a real recording, see README.md.
+# "mampfen_1" to "mampfen_4" are not made here: they are real recordings, see README.md.
 save("fertig", mix(0.9, (0, bell(659, 0.6)), (0.11, bell(784, 0.6)), (0.22, bell(1047, 0.68))), 0.5)
 save("pickerl", mix(1.7, (0, bell(523, 0.7)), (0.13, bell(659, 0.7)), (0.26, bell(784, 0.7)), (0.42, bell(1047, 1.2, 3.5)), (0.42, 0.6 * bell(1319, 1.2, 3.5))), 0.55)
 x = t(0.2)

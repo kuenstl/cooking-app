@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://u7aiamkn4sbm"
-path="res://.godot/imported/mampfen.wav-589efdb3d6576331e2ffe7f35f16b632.sample"
+uid="uid://bmc0gsbki6py8"
+path="res://.godot/imported/mampfen_4.wav-714c092919708923d4a733f7d436fc1a.sample"
 
 [deps]
 
-source_file="res://audio/sfx/mampfen.wav"
-dest_files=["res://.godot/imported/mampfen.wav-589efdb3d6576331e2ffe7f35f16b632.sample"]
+source_file="res://audio/sfx/mampfen_4.wav"
+dest_files=["res://.godot/imported/mampfen_4.wav-714c092919708923d4a733f7d436fc1a.sample"]
 
 [params]
 

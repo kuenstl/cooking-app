@@ -18,7 +18,7 @@ The developer works on Ubuntu.
 - Everything she can tap has a thick lower edge or is yellow (`BigButton`, `SignLabel`). Plain boxes have a thin border.
 - Every step has an icon and is read aloud. Step icons show the movement and never one certain ingredient.
 - Voice: a file from `audio/voice/` if present, otherwise German text-to-speech, otherwise silence. Never crash.
-  The files are made by `tools/make_voices.py` (Azure, Austrian voice Ingrid). After changing a sentence, delete its file
+  The files are made by `tools/make_voices.py` (Azure, German voice Klaus). After changing a sentence, delete its file
   and run the tool. It costs a little money, so ask first.
 - Touch targets at least 160 px. Generous gesture tolerance. Instant picture and sound feedback.
 - If she makes no progress for a few seconds, an animated hand shows the gesture.
@@ -42,9 +42,9 @@ The developer works on Ubuntu.
 - Pictures are named without folder or extension (`"brot"` is `res://art/brot.png`) and loaded through `Art`.
   Code must cope with any picture size and shape, because placeholders get replaced by scanned drawings.
 - Gestures: `tap_place`, `drag_into`, `spread`, `cut_swipe`, `peel`, `grate`, `pour`, `stir`, `sprinkle`,
-  `crack`, `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
+  `crack`, `separate` (extends `crack`), `flip`, `roll`, `shape`, `whisk` (extends `stir`), `tear`, `shake`, `pound`, `coat` (uses `stage_images`),
   `wrap`, `knead`, `bend`, `stretch`, `bake`, `braid`. Cutting and peeling share `SwipeSections`. Bowl dishes stack `<name>_in_schuessel` pictures (640x640) on `schuessel`.
-- The character is Resi, a female bear with a headscarf and an apron (`baer_*`).
+- The character is Poldi, a male bear with a red-white-red scarf (`baer_*`).
 - The kitchen background has a counter, and `regal` is the shelf above it. Dishes stand on both, so `kitchen.gd` and the
   pictures share their heights. One-line names go through `FitText`, because names get long.
 - Nothing is ever cut off at an edge. Kitchen (6 dishes), cookbook (8) and recipe card (6 steps) have pages with arrows.

@@ -85,14 +85,14 @@ card_voice = "mohnnudeln_karte_3"
 
 [sub_resource type="Resource" id="schritt_4"]
 script = ExtResource("2")
-gesture = "crack"
+gesture = "separate"
 text = "Gib die Dotter dazu!"
 voice = "mohnnudeln_schritt_4"
-icon = "symbol_aufschlagen"
+icon = "symbol_trennen"
 amount = 2
 base_images = PackedStringArray("schuessel", "erdaepfelbrei_in_schuessel", "mehl_in_schuessel")
 ingredient_image = "ei"
-piece_image = "dotter"
+piece_image = "dotter_rein"
 result_image = "dotter_in_schuessel"
 card_images = PackedStringArray("schuessel", "erdaepfelbrei_in_schuessel", "mehl_in_schuessel", "dotter_in_schuessel")
 card_text = "Gib drei Dotter und weiche Butter dazu."
@@ -189,7 +189,7 @@ order = 160
 dish_images = PackedStringArray("teller", "mohnnudeln_am_teller", "zucker_am_teller")
 in_bowl = true
 sticker_image = "pickerl_mohnnudeln"
-finish_text = "Mahlzeit! Resi isst deine Mohnnudeln."
+finish_text = "Mahlzeit! Poldi isst deine Mohnnudeln."
 finish_voice = "mohnnudeln_fertig"
 makes = "für 4"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])

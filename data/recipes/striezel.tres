@@ -68,14 +68,14 @@ card_voice = "striezel_karte_2"
 
 [sub_resource type="Resource" id="schritt_3"]
 script = ExtResource("2")
-gesture = "crack"
+gesture = "separate"
 text = "Gib die Dotter dazu!"
 voice = "striezel_schritt_3"
-icon = "symbol_aufschlagen"
+icon = "symbol_trennen"
 amount = 2
 base_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel")
 ingredient_image = "ei"
-piece_image = "dotter"
+piece_image = "dotter_rein"
 result_image = "dotter_in_schuessel"
 card_images = PackedStringArray("schuessel", "mehl_in_schuessel", "germ_in_schuessel", "dotter_in_schuessel")
 card_text = "Gib zwei Dotter dazu."
@@ -170,7 +170,7 @@ order = 210
 dish_images = PackedStringArray("teller", "striezel_am_teller")
 in_bowl = true
 sticker_image = "pickerl_striezel"
-finish_text = "Mahlzeit! Resi isst deinen Striezel."
+finish_text = "Mahlzeit! Poldi isst deinen Striezel."
 finish_voice = "striezel_fertig"
 makes = "für 1 Striezel"
 ingredients = Array[ExtResource("3")]([SubResource("zutat_1"), SubResource("zutat_2"), SubResource("zutat_3"), SubResource("zutat_4"), SubResource("zutat_5"), SubResource("zutat_6")])

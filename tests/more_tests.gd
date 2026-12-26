@@ -25,6 +25,7 @@ const NEEDS: Dictionary[String, PackedStringArray] = {
 	"stir": ["base_images", "result_image", "tool_image"],
 	"sprinkle": ["base_images", "ingredient_image", "result_image", "tool_image", "piece_image"],
 	"crack": ["base_images", "ingredient_image", "result_image", "piece_image"],
+	"separate": ["base_images", "ingredient_image", "result_image", "piece_image"],
 	"flip": ["base_images", "ingredient_image", "result_image"],
 	"roll": ["base_images", "result_image", "piece_image"],
 	"shape": ["ingredient_image", "result_image", "tool_image"],
@@ -528,6 +529,8 @@ func _do_right(finger: int) -> void:
 			await _stroke(finger, points, 30.0)
 		"crack":
 			await _crack_eggs(finger, [Vector2.ZERO])
+		"separate":
+			await _separate_eggs(finger, Vector2.ZERO)
 		"flip":
 			for i in maxi(_now.step.amount, 1) + 1:
 				await _stroke(finger, [_food + Vector2(0, 130), _food - Vector2(0, 230)])
@@ -622,6 +625,8 @@ func _do_sloppy(finger: int) -> void:
 				await _stroke(finger, points, 60.0)
 		"crack":
 			await _crack_eggs(finger, [Vector2(150, 0), Vector2(-60, 200), Vector2(180, -160)])
+		"separate":
+			await _separate_eggs(finger, Vector2(60, 130))
 		"flip":
 			for i in 2:
 				await _stroke(finger, [_food + _shaky(60), _food + Vector2(60, 120), _food + Vector2(230, -130) + _shaky(40)], 60.0)
@@ -720,6 +725,9 @@ func _do_wrong(finger: int) -> void:
 			await _stroke(finger, [_source, Vector2(300, 1120)])
 		"crack":
 			await _tap(finger, Vector2(1800, 700))
+		"separate":
+			await _tap(finger, Vector2(1800, 700))
+			await _stroke(finger, [Vector2(1780, 900), Vector2(1880, 500)])
 		"flip":
 			await _stroke(finger, [_food - Vector2(0, 150), _food + Vector2(0, 200)])
 			await _stroke(finger, [_food - Vector2(250, 0), _food + Vector2(250, 0)])
@@ -812,6 +820,24 @@ func _crack_eggs(finger: int, offsets: PackedVector2Array) -> void:
 			if not _now.is_running or not (_now.get("_is_opening") as bool):
 				break
 			await _frame()
+
+
+func _separate_eggs(finger: int, offset: Vector2) -> void:
+	for i in (_now.get("_eggs") as Array).size():
+		for k in 3:
+			await _tap(finger, _source + offset)
+		await _until_egg_ready()
+		for k in 3:
+			var way := Vector2(100 if k % 2 == 0 else -100, offset.y / 2.0)
+			await _stroke(finger, [_source + offset - way, _source + offset + way])
+			await _until_egg_ready()
+
+
+func _until_egg_ready() -> void:
+	for k in 200:
+		if not _now.is_running or not (_now.get("_is_opening") as bool):
+			return
+		await _frame()
 
 
 # --- Buttons with a palm on the screen ---
@@ -916,11 +942,11 @@ func _test_quitting(recipe: Recipe) -> void:
 		_game.propagate_notification(NOTIFICATION_APPLICATION_RESUMED)
 		await _play_step(recipe.steps[i], i)
 	await _wait_for_screen(&"finish")
-	# Leaves while Resi is still eating: the sticker is saved.
+	# Leaves while Poldi is still eating: the sticker is saved.
 	await _click_button(home.call() as Button)
 	await _wait_for_screen(&"kitchen")
 	SaveGame.load_progress()
-	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Resi early" % recipe.id)
+	_check(SaveGame.has_sticker(recipe.id), "%s: sticker after leaving Poldi early" % recipe.id)
 	await _start_dish(recipe)
 	_game.queue_free()
 	await get_tree().process_frame

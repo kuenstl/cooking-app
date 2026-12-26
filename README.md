@@ -7,7 +7,7 @@ Privat, ohne Internet, ohne Werbung, ohne Zeitdruck und ohne Verlieren.
 Diese Gerichte sind fertig: **Liptauer, Erdäpfelsalat,
 Palatschinken, Frittatensuppe, Grießnockerlsuppe, Kaiserschmarrn, Kasnocken, Wiener Schnitzel,
 Marillenknödel, Vanillekipferl, Apfelstrudel, Semmelknödel, Gulasch, Mohnnudeln, Stephaniebraten,
-Blechpizza, Spaghetti Bolognese, Lasagne** und **Striezel**. Gegessen wird mit Bärin Resi.
+Blechpizza, Spaghetti Bolognese, Lasagne** und **Striezel**. Gegessen wird mit Bär Poldi.
 
 - Gebaut mit Godot 4.8 und GDScript
 - Für das Samsung Galaxy Tab A11+ (11 Zoll, 1920x1200, Querformat)
@@ -120,6 +120,8 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `buch_offen`, `pickerl_platz` | offenes Kochbuch, leerer Platz für ein Pickerl | |
 | `krug`, `krug_teig`, `krug_suppe` | Krüge | Ausguss nach rechts |
 | `ei`, `ei_sprung`, `ei_offen`, `dotter` | Ei ganz, angeschlagen, offen, Dotter | `ei` und `ei_sprung` in gleicher Bildgröße |
+| `schuessel_rot`, `schuessel_teig` | Zweite Schüssel fürs Eiklar, Schüssel mit Teig | Rot, damit man die beiden nicht verwechselt |
+| `ei_haelfte`, `dotter_rein`, `eiklartropfen` | Halbe Eierschale, Dotter ohne Eiklar, Tropfen | Zum Eiertrennen. Die Schale ist oben offen |
 | `pfanne`, `palatschinke_hell`, `palatschinke`, `marmelade_gestrichen` | Pfanne und was darin oder darauf liegt | Alle vier in gleicher Bildgröße, damit alles übereinander passt |
 | `rolle_hoch`, `palatschinke_rolle`, `palatschinke_rolle_marmelade` | gerollte Palatschinke | `rolle_hoch` hochkant, die anderen quer |
 | `frittaten_geschnitten`, `frittaten` | geschnittene Rolle, ein Häufchen Frittaten | `frittaten_geschnitten` in gleicher Bildgröße wie `palatschinke_rolle` |
@@ -141,7 +143,7 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `schneebesen`, `gabel`, `fleischklopfer` | Werkzeuge | Kopf nach oben |
 | `nockerl_teig`, `nockerl` | Teigpatzen und fertiges Nockerl | Beide in gleicher Bildgröße |
 | `loeffel` | Löffel | Löffel nach oben |
-| `baer_froh`, `baer_offen`, `baer_kaut` | Bärin Resi | Drei Bilder in gleicher Größe, damit nichts hüpft |
+| `baer_froh`, `baer_offen`, `baer_kaut` | Bär Poldi | Drei Bilder in gleicher Größe, damit nichts hüpft |
 | `semmeln`, `zwiebeln_geschaelt`, `karotten`, `erdaepfelrolle`, `braten_gebraten` | Was geschnitten wird | Quer liegend |
 | `semmeln_geschnitten`, `zwiebeln_geschnitten`, `karotten_geschnitten`, `erdaepfelrolle_geschnitten`, `braten_geschnitten` | das Gleiche geschnitten | Gleiche Bildgröße wie das ganze Stück |
 | `topf_leer` | leerer Topf | Gleiche Bildgröße wie `topf` |
@@ -161,7 +163,8 @@ Größe und Form sind egal, das Spiel passt jedes Bild ein und verkleinert groß
 | `striezel_am_blech`, `hagelzucker_am_blech`, `striezel_blech_roh`, `striezel_blech_fertig` | Striezel, Hagelzucker darauf, volles Backblech | Gleiche Bildgröße wie `blech` |
 | `schuessel_hagelzucker`, `hagelzucker_prise`, `hagelzucker_korn` | Schüssel, Prise, ein Korn | |
 | `hand`, `teigkarte` | Hand zum Formen, Karte zum Teilen vom Teig | Finger und Kante nach oben |
-| `flagge_salzburg`, `flagge_tirol`, `flagge_vorarlberg` | Fahnen auf der Rezeptkarte der Kasnocken | Landesfarben mit einem einfachen Wappen || `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
+| `flagge_salzburg`, `flagge_tirol`, `flagge_vorarlberg` | Fahnen auf der Rezeptkarte der Kasnocken | Landesfarben mit einem einfachen Wappen |
+| `pickerl_...` | Pickerl fürs Kochbuch, eines je Gericht | |
 | `hintergrund_kueche`, `hintergrund_tisch` | Hintergründe | 1920x1200, ohne Durchsichtigkeit |
 | `symbol_...`, `funkeln`, `app_symbol...` | Knöpfe, Stern, App-Symbol | Bei `symbol_hand` zeigt der Finger nach oben |
 
@@ -169,7 +172,7 @@ Die Originale der Platzhalter liegen als SVG in `art_source/`. Geräusche tausch
 
 ## 5. Stimme
 
-Alle Sätze liest **Ingrid** vor, eine österreichische Computerstimme von Microsoft Azure. Die fertigen Dateien liegen in
+Alle Sätze liest **Klaus** vor, eine deutsche Computerstimme von Microsoft Azure. Die fertigen Dateien liegen in
 `audio/voice/`, das Tablet braucht dafür kein Internet. Fehlt eine Datei, liest die deutsche Stimme des Geräts vor.
 Gibt es auch die nicht, bleibt es still und das Spiel läuft trotzdem.
 
@@ -180,9 +183,9 @@ az login
 AZURE_SPEECH_ID=<Ressourcen-ID> AZURE_SPEECH_REGION=swedencentral python3 tools/make_voices.py
 ```
 
-**Lieber selbst sprechen?** Die Datei von Ingrid löschen und eine Aufnahme mit demselben Namen hineinlegen (`.ogg`, `.mp3` oder
+**Lieber selbst sprechen?** Die Datei von Klaus löschen und eine Aufnahme mit demselben Namen hineinlegen (`.ogg`, `.mp3` oder
 `.wav`), auch nur für einzelne Sätze. Handyaufnahmen (`.m4a`) vorher umwandeln: `ffmpeg -i aufnahme.m4a liptauer_schritt_1.ogg`
-Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur die Dateien von Ingrid durch.
+Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur die Dateien von Klaus durch.
 
 | Dateiname | Text |
 |---|---|
@@ -199,7 +202,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `liptauer_schritt_4` | Streu den Paprika drüber! |
 | `liptauer_schritt_5` | Rühr alles gut um! |
 | `liptauer_schritt_6` | Streich den Liptauer aufs Brot! |
-| `liptauer_fertig` | Mahlzeit! Resi isst dein Liptauerbrot. |
+| `liptauer_fertig` | Mahlzeit! Poldi isst dein Liptauerbrot. |
 | `liptauer_karte_1` | Gib ein Packerl Topfen in eine Schüssel. |
 | `liptauer_karte_2` | Gib weiche Butter dazu. |
 | `liptauer_karte_3` | Schneidet ein Gurkerl zusammen klein. |
@@ -212,7 +215,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `erdaepfelsalat_schritt_4` | Gieß die Marinade drüber! |
 | `erdaepfelsalat_schritt_5` | Rühr alles vorsichtig um! |
 | `erdaepfelsalat_schritt_6` | Streu den Schnittlauch drüber! |
-| `erdaepfelsalat_fertig` | Mahlzeit! Resi isst deinen Erdäpfelsalat. |
+| `erdaepfelsalat_fertig` | Mahlzeit! Poldi isst deinen Erdäpfelsalat. |
 | `erdaepfelsalat_karte_1` | Kocht die Erdäpfel zusammen weich. |
 | `erdaepfelsalat_karte_2` | Lasst sie auskühlen und schält sie. |
 | `erdaepfelsalat_karte_3` | Schneidet sie zusammen in Scheiben. |
@@ -227,7 +230,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `palatschinken_schritt_6` | Wirf die Palatschinke hoch! |
 | `palatschinken_schritt_7` | Streich Marmelade drauf! |
 | `palatschinken_schritt_8` | Roll die Palatschinke ein! |
-| `palatschinken_fertig` | Mahlzeit! Resi isst deine Palatschinken. |
+| `palatschinken_fertig` | Mahlzeit! Poldi isst deine Palatschinken. |
 | `palatschinken_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `palatschinken_karte_2` | Gieß die Milch dazu. |
 | `palatschinken_karte_3` | Gib zwei Eier und einen Dotter dazu. |
@@ -246,7 +249,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `frittatensuppe_schritt_8` | Schneid dünne Streifen! |
 | `frittatensuppe_schritt_9` | Gib die Frittaten in die Schüssel! |
 | `frittatensuppe_schritt_10` | Gieß die Suppe drüber! |
-| `frittatensuppe_fertig` | Mahlzeit! Resi isst deine Frittatensuppe. |
+| `frittatensuppe_fertig` | Mahlzeit! Poldi isst deine Frittatensuppe. |
 | `frittatensuppe_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `frittatensuppe_karte_2` | Gieß die Milch dazu. |
 | `frittatensuppe_karte_3` | Schlag die Eier auf und gib sie dazu. |
@@ -263,7 +266,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `griessnockerlsuppe_schritt_4` | Rühr alles gut um! |
 | `griessnockerlsuppe_schritt_5` | Form die Nockerl! |
 | `griessnockerlsuppe_schritt_6` | Gib die Nockerl in die Suppe! |
-| `griessnockerlsuppe_fertig` | Mahlzeit! Resi isst deine Grießnockerlsuppe. |
+| `griessnockerlsuppe_fertig` | Mahlzeit! Poldi isst deine Grießnockerlsuppe. |
 | `griessnockerlsuppe_karte_1` | Rühr weiche Butter schaumig. |
 | `griessnockerlsuppe_karte_2` | Schlag das Ei auf und gib es dazu. |
 | `griessnockerlsuppe_karte_3` | Gib den Grieß und etwas Salz dazu. |
@@ -272,7 +275,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `griessnockerlsuppe_karte_6` | Kocht sie vier Minuten. Lasst sie zehn Minuten ziehen. |
 | `kaiserschmarrn_schritt_1` | Gib das Mehl in die Schüssel! |
 | `kaiserschmarrn_schritt_2` | Gieß die Milch dazu! |
-| `kaiserschmarrn_schritt_3` | Gib die Dotter dazu! |
+| `kaiserschmarrn_schritt_3` | Trenn die Eier! |
 | `kaiserschmarrn_schritt_4` | Rühr den Teig glatt! |
 | `kaiserschmarrn_schritt_5` | Schlag das Eiklar zu Schnee! |
 | `kaiserschmarrn_schritt_6` | Heb den Schnee in den Teig! |
@@ -281,7 +284,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `kaiserschmarrn_schritt_9` | Reiß den Schmarrn in Stücke! |
 | `kaiserschmarrn_schritt_10` | Gib den Schmarrn auf den Teller! |
 | `kaiserschmarrn_schritt_11` | Streu Staubzucker drüber! |
-| `kaiserschmarrn_fertig` | Mahlzeit! Resi isst deinen Kaiserschmarrn. |
+| `kaiserschmarrn_fertig` | Mahlzeit! Poldi isst deinen Kaiserschmarrn. |
 | `kaiserschmarrn_karte_1` | Gib Mehl, Zucker und etwas Salz in eine Schüssel. |
 | `kaiserschmarrn_karte_2` | Gieß die Milch dazu. |
 | `kaiserschmarrn_karte_3` | Trenn die Eier. Die Dotter kommen in den Teig. |
@@ -303,7 +306,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `kasnocken_schritt_8` | Gib die Nocken in die Pfanne! |
 | `kasnocken_schritt_9` | Reib den Käse drüber! |
 | `kasnocken_schritt_10` | Streu die Zwiebel drüber! |
-| `kasnocken_fertig` | Mahlzeit! Resi isst deine Kasnocken. |
+| `kasnocken_fertig` | Mahlzeit! Poldi isst deine Kasnocken. |
 | `kasnocken_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `kasnocken_karte_2` | Gieß die Milch dazu. |
 | `kasnocken_karte_3` | Gib drei Eier und drei Dotter dazu. |
@@ -319,7 +322,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `wiener_schnitzel_schritt_3` | Schwenk die Pfanne! |
 | `wiener_schnitzel_schritt_4` | Leg das Schnitzel auf den Teller! |
 | `wiener_schnitzel_schritt_5` | Tropf Zitrone drauf! |
-| `wiener_schnitzel_fertig` | Mahlzeit! Resi isst dein Wiener Schnitzel. |
+| `wiener_schnitzel_fertig` | Mahlzeit! Poldi isst dein Wiener Schnitzel. |
 | `wiener_schnitzel_karte_1` | Klopf das Kalbfleisch dünn. Salz es. |
 | `wiener_schnitzel_karte_2` | Zieh es zuerst durch Mehl, dann durch Ei, dann durch Brösel. |
 | `wiener_schnitzel_karte_3` | Backt es in viel Butterschmalz. Wendet es nur einmal. |
@@ -335,7 +338,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `marillenknoedel_schritt_8` | Gib die Knödel ins Wasser! |
 | `marillenknoedel_schritt_9` | Rüttel die Knödel in den Bröseln! |
 | `marillenknoedel_schritt_10` | Streu Staubzucker drüber! |
-| `marillenknoedel_fertig` | Mahlzeit! Resi isst deine Marillenknödel. |
+| `marillenknoedel_fertig` | Mahlzeit! Poldi isst deine Marillenknödel. |
 | `marillenknoedel_karte_1` | Gib den Topfen in eine Schüssel. |
 | `marillenknoedel_karte_2` | Gib weiche Butter dazu. |
 | `marillenknoedel_karte_3` | Schlag das Ei auf und gib es dazu. |
@@ -354,7 +357,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `vanillekipferl_schritt_6` | Leg die Kipferl aufs Blech! |
 | `vanillekipferl_schritt_7` | Schieb das Blech ins Rohr! |
 | `vanillekipferl_schritt_8` | Streu Vanillezucker drüber! |
-| `vanillekipferl_fertig` | Mahlzeit! Resi isst deine Vanillekipferl. |
+| `vanillekipferl_fertig` | Mahlzeit! Poldi isst deine Vanillekipferl. |
 | `vanillekipferl_karte_1` | Gib Mehl und Zucker in eine Schüssel. |
 | `vanillekipferl_karte_2` | Gib kalte Butter in kleinen Stücken dazu. |
 | `vanillekipferl_karte_3` | Gib geriebene Nüsse dazu. |
@@ -372,7 +375,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `apfelstrudel_schritt_7` | Roll den Strudel ein! |
 | `apfelstrudel_schritt_8` | Schieb den Strudel ins Rohr! |
 | `apfelstrudel_schritt_9` | Streu Staubzucker drüber! |
-| `apfelstrudel_fertig` | Mahlzeit! Resi isst deinen Apfelstrudel. |
+| `apfelstrudel_fertig` | Mahlzeit! Poldi isst deinen Apfelstrudel. |
 | `apfelstrudel_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `apfelstrudel_karte_2` | Gieß Öl und 125 ml lauwarmes Wasser dazu. |
 | `apfelstrudel_karte_3` | Knet den Teig glatt und lass ihn rasten. |
@@ -390,7 +393,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `semmelknoedel_schritt_6` | Form runde Knödel! |
 | `semmelknoedel_schritt_7` | Gib die Knödel ins Wasser! |
 | `semmelknoedel_schritt_8` | Streu Petersilie drüber! |
-| `semmelknoedel_fertig` | Mahlzeit! Resi isst deine Semmelknödel. |
+| `semmelknoedel_fertig` | Mahlzeit! Poldi isst deine Semmelknödel. |
 | `semmelknoedel_karte_1` | Schneidet Semmeln von gestern in kleine Würfel. |
 | `semmelknoedel_karte_2` | Schlag die Eier auf und gib sie dazu. |
 | `semmelknoedel_karte_3` | Gieß die Milch dazu. |
@@ -405,7 +408,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `gulasch_schritt_4` | Gib das Fleisch dazu! |
 | `gulasch_schritt_5` | Gieß die Suppe drüber! |
 | `gulasch_schritt_6` | Leg eine Semmel dazu! |
-| `gulasch_fertig` | Mahlzeit! Resi isst dein Gulasch. |
+| `gulasch_fertig` | Mahlzeit! Poldi isst dein Gulasch. |
 | `gulasch_karte_1` | Schält viele Zwiebeln und schneidet sie fein. |
 | `gulasch_karte_2` | Röstet die Zwiebeln in Öl braun. Rührt immer um. |
 | `gulasch_karte_3` | Weg vom Herd! Rührt Paprika und Essig ein. |
@@ -422,7 +425,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `mohnnudeln_schritt_8` | Gib die Nudeln ins Wasser! |
 | `mohnnudeln_schritt_9` | Schwenk die Nudeln im Mohn! |
 | `mohnnudeln_schritt_10` | Streu Staubzucker drüber! |
-| `mohnnudeln_fertig` | Mahlzeit! Resi isst deine Mohnnudeln. |
+| `mohnnudeln_fertig` | Mahlzeit! Poldi isst deine Mohnnudeln. |
 | `mohnnudeln_karte_1` | Kocht die Erdäpfel zusammen weich. |
 | `mohnnudeln_karte_2` | Schält die Erdäpfel und zerdrückt sie. |
 | `mohnnudeln_karte_3` | Gib Mehl und etwas Salz dazu. |
@@ -443,7 +446,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `stephaniebraten_schritt_8` | Schieb den Braten ins Rohr! |
 | `stephaniebraten_schritt_9` | Schneid den Braten auf! |
 | `stephaniebraten_schritt_10` | Gieß den Saft drüber! |
-| `stephaniebraten_fertig` | Mahlzeit! Resi isst deinen Stephaniebraten. |
+| `stephaniebraten_fertig` | Mahlzeit! Poldi isst deinen Stephaniebraten. |
 | `stephaniebraten_karte_1` | Schneidet die Zwiebel klein. |
 | `stephaniebraten_karte_2` | Gib Faschiertes, Zwiebel und Salz in eine Schüssel. |
 | `stephaniebraten_karte_3` | Schlag ein Ei auf und gib es dazu. |
@@ -463,7 +466,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `blechpizza_schritt_7` | Reib den Käse drüber! |
 | `blechpizza_schritt_8` | Leg die Salami drauf! |
 | `blechpizza_schritt_9` | Schieb die Pizza ins Rohr! |
-| `blechpizza_fertig` | Mahlzeit! Resi isst deine Blechpizza. |
+| `blechpizza_fertig` | Mahlzeit! Poldi isst deine Blechpizza. |
 | `blechpizza_karte_1` | Gib Mehl und etwas Salz in eine Schüssel. |
 | `blechpizza_karte_2` | Bröckel Germ dazu. |
 | `blechpizza_karte_3` | Gieß Öl und 150 ml lauwarmes Wasser dazu. |
@@ -481,7 +484,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `spaghetti_bolognese_schritt_6` | Gib die Spaghetti ins Wasser! |
 | `spaghetti_bolognese_schritt_7` | Gib das Sugo drauf! |
 | `spaghetti_bolognese_schritt_8` | Reib Parmesan drüber! |
-| `spaghetti_bolognese_fertig` | Mahlzeit! Resi isst deine Spaghetti. |
+| `spaghetti_bolognese_fertig` | Mahlzeit! Poldi isst deine Spaghetti. |
 | `spaghetti_bolognese_karte_1` | Schneidet Karotten und Sellerie klein. |
 | `spaghetti_bolognese_karte_2` | Schneidet die Zwiebel klein. |
 | `spaghetti_bolognese_karte_3` | Röstet das Gemüse in Öl, dann das Fleisch. |
@@ -499,7 +502,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `lasagne_schritt_7` | Gieß die weiße Sauce drüber! |
 | `lasagne_schritt_8` | Reib Parmesan drüber! |
 | `lasagne_schritt_9` | Schieb die Lasagne ins Rohr! |
-| `lasagne_fertig` | Mahlzeit! Resi isst deine Lasagne. |
+| `lasagne_fertig` | Mahlzeit! Poldi isst deine Lasagne. |
 | `lasagne_karte_1` | Schmelzt die Butter in einem Topf. |
 | `lasagne_karte_2` | Rührt das Mehl in die Butter. |
 | `lasagne_karte_3` | Gießt langsam die Milch dazu. |
@@ -518,7 +521,7 @@ Eigene Aufnahmen werden nie veröffentlicht: `tests/check_private.sh` lässt nur
 | `striezel_schritt_7` | Flicht den Striezel! |
 | `striezel_schritt_8` | Streu Hagelzucker drüber! |
 | `striezel_schritt_9` | Schieb den Striezel ins Rohr! |
-| `striezel_fertig` | Mahlzeit! Resi isst deinen Striezel. |
+| `striezel_fertig` | Mahlzeit! Poldi isst deinen Striezel. |
 | `striezel_karte_1` | Gib Mehl und 30 Gramm Zucker in eine Schüssel. |
 | `striezel_karte_2` | Bröckel Germ dazu. |
 | `striezel_karte_3` | Gib zwei Dotter dazu. |
@@ -547,9 +550,10 @@ Vorhandene Gesten:
 | `peel` | schälen: der Länge nach wischen |
 | `grate` | hobeln: auf und ab reiben |
 | `pour` | gießen: den Krug über die Schüssel halten |
-| `stir` | rühren |
+| `stir` | rühren, `ingredient_image` zeigt auf Wunsch eine zweite Schüssel daneben |
 | `sprinkle` | streuen |
 | `crack` | Eier aufschlagen: dreimal antippen, die Anzahl steht in `amount` |
+| `separate` | Eier trennen: dreimal antippen, dann den Dotter hin und her kippen, die Anzahl steht in `amount` |
 | `flip` | in der Pfanne wenden: nach oben wischen |
 | `roll` | einrollen: nach rechts wischen |
 | `shape` | Nockerl, Knödel oder Nudeln formen: über jeden Teigpatzen reiben, die Anzahl steht in `amount` |
@@ -565,7 +569,7 @@ Vorhandene Gesten:
 | `braid` | flechten: den äußeren Strang über den mittleren ziehen, einmal von oben, einmal von unten |
 | `bake` | backen: das Blech ins Rohr ziehen, der Rest geht von selbst |
 
-Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Resi nur den Inhalt und nicht das erste Bild.
+Wird aus einer Schüssel gegessen, `in_bowl` einschalten. Dann isst Poldi nur den Inhalt und nicht das erste Bild.
 
 ## 7. Automatisch getestet und veröffentlicht
 
@@ -586,5 +590,5 @@ die App deinstalliert werden, und die Pickerl wären weg.
 ## Lizenz der Schrift
 
 Die Schrift Andika von SIL International ist für Leseanfänger gemacht und steht unter der Open Font License (`fonts/OFL.txt`).
-Alle Bilder und Geräusche wurden eigens für dieses Spiel gemacht. Ausnahme ist das Schmatzen (`mampfen`): Es ist aus der
-gemeinfreien Aufnahme [Lip smack](https://commons.wikimedia.org/wiki/File:Lip_smack.ogg) von mastermesh (PDSounds) geschnitten.
+Alle Bilder und Geräusche wurden eigens für dieses Spiel gemacht. Ausnahme ist das Essen (`mampfen_1` bis `mampfen_4`): Das
+sind Aufnahmen aus [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) von Virtual Nomad und Tito (CC0).
